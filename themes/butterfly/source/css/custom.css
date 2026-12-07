@@ -175,36 +175,39 @@
   color: #000000 !important;
 }
 
-/* ---------- 8. 页面卡片：普通透明 + 模糊（毛玻璃效果），保留一圈边界 ---------- */
+/* ---------- 8. 页面卡片：普通半透明白 + 一圈边界（不用模糊） ---------- */
 html:not([data-theme='dark']) {
-  --card-bg: transparent !important;
+  --card-bg: rgba(255, 255, 255, .66) !important;
 }
 
 #recent-posts > .recent-post-item,
 #aside-content .card-widget,
-.layout > div:first-child:not(.recent-posts),
-.layout > .recent-posts .pagination {
-  background: transparent !important;
-  -webkit-backdrop-filter: blur(22px) saturate(.95) !important;
-  backdrop-filter: blur(22px) saturate(.95) !important;
-  border: 1px solid rgba(255, 255, 255, .35) !important;
+.layout > div:first-child:not(.recent-posts) {
+  border: 1px solid rgba(255, 255, 255, .50) !important;
   box-shadow: none !important;
-}
-/* 不支持背景模糊的浏览器：退回一层很淡的半透明白，保证文字可读 */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  #recent-posts > .recent-post-item,
-  #aside-content .card-widget,
-  .layout > div:first-child:not(.recent-posts),
-  .layout > .recent-posts .pagination {
-    background: rgba(255, 255, 255, .55) !important;
-  }
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
-/* ---------- 9. 控件悬停（鼠标放上去）也显示"选中"效果 ---------- */
-/* 翻页：悬停同当前页一样，给半透明白色圆角底 */
-.pagination > *:not(.space):hover,\n.pagination > *:not(.space):active,
+/* 翻页那一整条不要再有背景/边界（之前误加过，会成一条长条） */
+.pagination,
+.layout > .recent-posts .pagination,
+#pagination {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- 9. 控件悬停/按下也显示"选中"效果 ---------- */
+/* 翻页：鼠标悬停或手指按下，与"当前页"一样出现半透明白色圆角底 */
+.pagination > *:not(.space):hover,
+.pagination > *:not(.space):active,
 #pagination .page-number:hover,
+#pagination .page-number:active,
 #pagination .extend:hover,
+#pagination .extend:active,
 #pagination .prev:hover,
 #pagination .next:hover {
   border-radius: 4px !important;
@@ -214,23 +217,27 @@ html:not([data-theme='dark']) {
   box-shadow: none !important;
 }
 
-/* 个人名片 Follow Me：悬停给半透明白底 + 主题色文字 */
-#card-info-btn:hover,\n#card-info-btn:active {
+/* 个人名片 Follow Me：悬停/按下给半透明白底 + 主题色文字 */
+#card-info-btn:hover,
+#card-info-btn:active {
   border-radius: 8px !important;
   background: rgba(255, 255, 255, .45) !important;
   color: var(--theme-color, #49b1f5) !important;
 }
 
-/* 名片下方的社交图标：悬停给一个半透明圆底 */
+/* 名片下方的社交图标：悬停/按下给一个半透明圆底 */
 #card-info-social-icons .social-icon:hover,
-.card-info-social-icons .social-icon:hover {
+#card-info-social-icons .social-icon:active,
+.card-info-social-icons .social-icon:hover,
+.card-info-social-icons .social-icon:active {
   border-radius: 50% !important;
   background: rgba(255, 255, 255, .40) !important;
 }
 
-/* 右下角浮动控件悬停/按下（与之前一致，补上 :focus-visible 键盘可达） */
+/* 右下角浮动控件悬停/键盘聚焦/按下 */
 #rightside button:hover,
 #rightside button:focus-visible,
+#rightside button:active,
 #darkmode:hover,
 #rightside_config:hover,
 #go-up:hover {
