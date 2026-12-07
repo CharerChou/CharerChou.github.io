@@ -857,7 +857,7 @@ css_prefix: true
 # 插入代码到头部 </head> 之前 和 底部 </body> 之前
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261207b">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261207c">
   bottom:
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/GitHub用户名/GitHub用户名.github.io/css/Lete.css">
     - <script src="https://cdn.jsdelivr.net/gh/GitHub用户名/GitHub用户名.github.io/js/Lete.js"></script>
