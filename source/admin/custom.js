@@ -96,40 +96,44 @@
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list img {
       max-height: none !important;
     }
-    /* 紧凑卡片自己的一行：缩略图 + 标题 */
-    .jump-card {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 2px 12px;
+    /* 卡片标题栏：收起/展开都保留"箭头 + 缩略图 + 文字"，整条标题栏可点按切换 */
+    [data-lexical-editor="true"] .component.wrapper > .header {
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    [data-lexical-editor="true"] .component.wrapper.jump-compact > .jump-card { display: flex; }
-    .jump-card > img {
+    /* 隐藏 Sveltia 自带的展开/折叠小箭头（我们用自己注入的箭头，避免重复和状态冲突） */
+    [data-lexical-editor="true"] .component.wrapper > .header .start > button[aria-expanded] {
+      display: none !important;
+    }
+    .jump-chev {
       flex: none;
-      display: block;
-      width: 64px;
-      height: 48px;
+      width: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--sui-secondary-foreground-color, #888);
+    }
+    .jump-thumb {
+      flex: none;
+      display: none;
+      width: 52px;
+      height: 34px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 4px;
+      margin-right: 8px;
       background: rgba(127, 127, 127, .18);
     }
-    .jump-card > img:not([src]) { visibility: hidden; }
-    .jump-card-text {
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .header .jump-thumb { display: block; }
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .header { height: 46px; }
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .header .start { width: auto; flex: auto; }
+    .jump-headtext {
       flex: auto;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: 12px;
+      line-height: 1.3;
       color: var(--sui-secondary-foreground-color, #666);
-    }
-    .jump-card-hint { flex: none; font-size: 12px; color: #999; }
-    /* 紧凑时隐藏 Sveltia 自带的展开箭头，避免点了"没反应"的错觉（点卡片本身即可展开） */
-    [data-lexical-editor="true"] .component.wrapper.jump-compact > .header button[aria-expanded] {
-      display: none !important;
     }
     /* 展开后的字段区限高，内部滚动 */
     [data-lexical-editor="true"] .component.wrapper:not(.jump-compact).expanded > .item-list {
@@ -192,7 +196,6 @@
   const tools = document.createElement('div');
   tools.className = 'jump-tools';
   tools.innerHTML = `
-    <button type="button" data-jump="newline" title="在末尾新起一段" aria-label="在末尾新起一段">＋</button>
     <button type="button" data-jump="top" title="回到顶部" aria-label="回到顶部">↑</button>
     <button type="button" data-jump="outline" title="文章大纲" aria-label="文章大纲">≡</button>
     <button type="button" data-jump="bottom" title="跳到末尾" aria-label="跳到末尾">↓</button>`;
@@ -433,7 +436,7 @@
     });
   };
 
-  // ---------- 在正文末尾新起一段（解决图片结尾点不到光标） ----------
+  // ---------- 找正文编辑器（用于显示/隐藏工具、读取组件卡片内容） ----------
   const findBodyEditor = () => {
     const editors = [...document.querySelectorAll('[contenteditable="true"]')]
       .filter((el) => !el.closest('.jump-tools, .jump-sheet, .jump-bar, .jump-pct'))
@@ -443,82 +446,17 @@
     return editors[0];
   };
 
-  // 把光标放到正文最后，再向 Lexical 发一个 Enter（Lexical 会处理按键并在末尾新建段落）
-  const appendParagraph = () => {
-    const editor = findBodyEditor();
-    if (!editor) return;
-    const beforeCount = editor.children.length;
-    editor.focus({ preventScroll: true });
-
-    const placeCaretAtEnd = () => {
-      const sel = window.getSelection();
-      if (!sel) return false;
-      const last = editor.lastElementChild;
-      // 结尾是文字段落就放到段落末尾；结尾是图片等组件则放到编辑区末尾
-      const lastIsTextBlock = !!last && last.isContentEditable
-        && !last.querySelector('[contenteditable="false"], input, textarea');
-      const range = document.createRange();
-      if (lastIsTextBlock) {
-        range.selectNodeContents(last);
-      } else {
-        range.selectNodeContents(editor);
-      }
-      range.collapse(false);
-      sel.removeAllRanges();
-      sel.addRange(range);
-      return true;
-    };
-
-    const fireEnter = () => {
-      const makeEvent = (type) => new KeyboardEvent(type, {
-        key: 'Enter',
-        code: 'Enter',
-        keyCode: 13,
-        which: 13,
-        bubbles: true,
-        cancelable: true,
-      });
-      editor.dispatchEvent(makeEvent('keydown'));
-      editor.dispatchEvent(makeEvent('keyup'));
-    };
-    const createdNewBlock = () => {
-      const el = editor.lastElementChild;
-      return !!el && el.isContentEditable && el.tagName === 'P' && !el.textContent.trim()
-        && editor.children.length > beforeCount;
-    };
-    // 等 focus 稳定后再放光标，再等 Lexical 把 DOM 选区同步进自己的状态，按键才不会被忽略
-    setTimeout(() => {
-      if (!placeCaretAtEnd()) return;
-      setTimeout(() => {
-        fireEnter();
-        setTimeout(() => {
-          if (!createdNewBlock()) {
-            placeCaretAtEnd();
-            setTimeout(fireEnter, 120);
-          }
-          setTimeout(() => {
-            const scroller = state.scroller || findScroller();
-            if (scroller) smoothScrollTo(scroller, maxScroll(scroller));
-            refresh();
-          }, 260);
-        }, 380);
-      }, 180);
-    }, 90);
-  };
-
   tools.addEventListener('click', (event) => {
     const btn = event.target.closest('button');
     if (!btn) return;
     refresh();
     if (btn.dataset.jump === 'top') scrollToEdge('top');
     else if (btn.dataset.jump === 'bottom') scrollToEdge('bottom');
-    else if (btn.dataset.jump === 'newline') appendParagraph();
     else if (btn.dataset.jump === 'outline') openSheet();
   });
 
-  // ---------- 图片等组件卡片：默认紧凑（缩略图 + 标题），点一下展开字段 ----------
-  // Sveltia 让每个组件默认展开；这里改成打开文章时全部紧凑显示，
-  // 只有刚插入的那张保持展开，方便马上填替代文本等。
+  // ---------- 图片等组件卡片：默认紧凑（标题栏：箭头 + 缩略图 + 文字），点标题栏展开/收起 ----------
+  // 只切换我们自己的 jump-compact class，不动 Sveltia 的展开状态，避免重渲染造成的抖动。
   const compactCache = new Map(); // 组件路径 -> { src, alt, title, caption }
   const seenComponents = new Set();
   let sweepEditorEl = null;
@@ -542,7 +480,16 @@
     return { src, alt: val('alt'), title: val('title'), caption: val('caption') };
   };
 
-  const ensureCard = (w) => {
+  const getLabel = (props) => props.alt || props.title || props.caption
+    || (props.src ? props.src.split('/').pop().split('?')[0] : '')
+    || '图片';
+
+  const toggleCompact = (w) => {
+    w.classList.toggle('jump-compact');
+    ensureHeader(w);
+  };
+
+  const ensureHeader = (w) => {
     const path = compPath(w);
     const fieldsReady = !!w.querySelector('.item-list [data-key-path]');
     if (fieldsReady) {
@@ -550,39 +497,40 @@
       if (props.src || props.alt) compactCache.set(path, props);
     }
     const props = compactCache.get(path) || {};
-    let card = [...w.children].find((c) => c.classList && c.classList.contains('jump-card'));
-    if (!card) {
-      card = document.createElement('div');
-      card.className = 'jump-card';
-      card.setAttribute('role', 'button');
-      card.tabIndex = 0;
-      card.innerHTML = '<img alt="" loading="lazy"><span class="jump-card-text"></span>'
-        + '<span class="jump-card-hint">点按编辑</span>';
-      card.addEventListener('click', (event) => {
+    const header = [...w.children].find((c) => c.classList && c.classList.contains('header'));
+    if (!header) return;
+    const start = header.querySelector('.start') || header;
+    let chev = start.querySelector('.jump-chev');
+    let thumb = start.querySelector('.jump-thumb');
+    let text = start.querySelector('.jump-headtext');
+    if (!chev || !thumb || !text) {
+      chev = document.createElement('span');
+      chev.className = 'jump-chev';
+      thumb = document.createElement('img');
+      thumb.className = 'jump-thumb';
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      text = document.createElement('span');
+      text.className = 'jump-headtext';
+      start.prepend(chev, thumb, text);
+    }
+    if (!header.dataset.jumpHooked) {
+      header.dataset.jumpHooked = '1';
+      header.addEventListener('click', (event) => {
+        // 右侧的删除/更多按钮交给 Sveltia 自己处理
+        if (event.target.closest('.end, button[aria-label]')) return;
+        const wrap = header.closest('.component.wrapper');
+        if (!wrap) return;
         event.preventDefault();
         event.stopPropagation();
-        openCard(w);
+        toggleCompact(wrap);
       });
-      const list = [...w.children].find((c) => c.classList && c.classList.contains('item-list'));
-      w.insertBefore(card, list || null);
     }
-    const img = card.querySelector('img');
-    if (props.src && img.getAttribute('src') !== props.src) img.src = props.src;
-    const label = props.alt || props.title || props.caption
-      || (props.src ? props.src.split('/').pop().split('?')[0] : '')
-      || '图片';
-    const text = card.querySelector('.jump-card-text');
+    const compact = w.classList.contains('jump-compact');
+    chev.textContent = compact ? '▸' : '▾';
+    if (props.src && thumb.getAttribute('src') !== props.src) thumb.src = props.src;
+    const label = getLabel(props);
     if (text.textContent !== label) text.textContent = label;
-    return card;
-  };
-
-  const openCard = (w) => {
-    if (!w.classList.contains('expanded')) {
-      w.querySelector('button[aria-expanded="false"]')?.click();
-    }
-    w.classList.remove('jump-compact');
-    ensureCard(w);
-    setTimeout(componentSweep, 350);
   };
 
   const componentSweep = () => {
@@ -599,40 +547,25 @@
     }
     const wrappers = [...editor.querySelectorAll('.component.wrapper[data-component-path]')];
     if (!wrappers.length) return;
-    wrappers.forEach((w) => ensureCard(w));
+    wrappers.forEach((w) => ensureHeader(w));
     const newOnes = wrappers.filter((w) => !seenComponents.has(compPath(w)));
     newOnes.forEach((w) => seenComponents.add(compPath(w)));
     if (firstSweep) {
       firstSweep = false;
-      wrappers.forEach((w) => w.classList.add('jump-compact'));
+      wrappers.forEach((w) => {
+        w.classList.add('jump-compact');
+        ensureHeader(w);
+      });
       return;
     }
     if (newOnes.length) {
       // 新插入的组件保持展开，其它收回紧凑
       wrappers.forEach((w) => {
-        if (newOnes.includes(w)) w.classList.remove('jump-compact');
-        else w.classList.add('jump-compact');
+        w.classList.toggle('jump-compact', !newOnes.includes(w));
+        ensureHeader(w);
       });
-      return;
     }
-    // 用户点了 Sveltia 自带箭头折叠时，回到紧凑
-    wrappers.forEach((w) => {
-      if (!w.classList.contains('expanded')) w.classList.add('jump-compact');
-    });
   };
-
-  // Sveltia 自带展开/折叠箭头：展开后要真正显示字段（去掉紧凑状态）
-  document.addEventListener('click', (event) => {
-    const wrap = event.target.closest?.('.component.wrapper');
-    if (!wrap || !event.target.closest('button[aria-expanded]')) return;
-    setTimeout(() => {
-      if (wrap.classList.contains('expanded')) wrap.classList.remove('jump-compact');
-      else {
-        ensureCard(wrap);
-        wrap.classList.add('jump-compact');
-      }
-    }, 160);
-  });
 
   // ---------- 生命周期 ----------
   addEventListener('resize', refresh, { passive: true });
@@ -660,7 +593,6 @@
     edge: scrollToEdge,
     jump: jumpTo,
     outline: collectOutline,
-    appendParagraph,
   };
 })();
 
