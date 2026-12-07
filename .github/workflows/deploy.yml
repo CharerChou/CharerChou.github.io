@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # 云端按上海时区构建，和本机 hexo deploy / 手机上填的文章日期保持一致
+      TZ: Asia/Shanghai
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
