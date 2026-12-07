@@ -2,20 +2,20 @@
 title: introduction
 date: 2022-10-05 09:32:36
 tags: 前言
-cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbedtag.jpg
+cover: https://charerchou-imgbed.s3.bitiful.net/zjhimgbedtag.jpg
 ---
 
 # 自我介绍
 
 本人 2003 年出生，现在河南农业大学（HAU）读本科，目前在读大二。大一专业是计算机，奈何时运不济，大二被分到了人工智能。由于是个半吊子大学生，本蒟蒻的编程也仅算刚入门。
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed1.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed1.jpg)
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed3.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed3.jpg)
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed2.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed2.jpg)
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed4.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed4.jpg)
 
 以上几张图片是本人在校园内（外）用手机拍的
 
@@ -35,6 +35,6 @@ cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/z
 
 所以目前还是努力学习安心考研吧。
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed8EF368E3EC78ED08D221C0F682CAA9A3.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed8EF368E3EC78ED08D221C0F682CAA9A3.jpg)
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed2816DDD95964C1CA98212551E9C7A4C5.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed2816DDD95964C1CA98212551E9C7A4C5.jpg)

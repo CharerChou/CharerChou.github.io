@@ -2,7 +2,7 @@
 title: 原神官服B服切换方法
 date: 2023-01-30 16:38:45
 tags: 其他
-cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20170144.png
+cover: https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20170144.png
 ---
 
 原神官服 B 服切换方法
@@ -23,35 +23,35 @@ cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/z
 
 2.在桌面上找到原神启动器，右键单击，点击“打开文件所在的位置”
 
-![屏幕截图 2023-01-30 162904](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162904.png)
+![屏幕截图 2023-01-30 162904](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162904.png)
 
 3.点开“Genshin Impact Game”文件夹
 
-![屏幕截图 2023-01-30 163003](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163003.png)
+![屏幕截图 2023-01-30 163003](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163003.png)
 
 4.将第 1 步下载的文件夹中的这三个文件放入“Genshin Impact Game”文件夹中
 
-![屏幕截图 2023-01-30 163112](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163112.png)
+![屏幕截图 2023-01-30 163112](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163112.png)
 
 5.点击“YuanShen_Data”文件夹
 
-![屏幕截图 2023-01-30 163135](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163135.png)
+![屏幕截图 2023-01-30 163135](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163135.png)
 
 6.点击“Plugins”文件夹
 
-![屏幕截图 2023-01-30 163158](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163158.png)
+![屏幕截图 2023-01-30 163158](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20163158.png)
 
 7.将第 1 步下载的文件夹中的这两个文件放入“Plugins”文件夹中
 
-![image-20250730124311263](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/image-20250730124311263.png)
+![image-20250730124311263](https://charerchou-imgbed.s3.bitiful.net/image-20250730124311263.png)
 
 8.将“Genshin Impact Game”文件夹下的这三个文件快捷方式发送到桌面
 
-![屏幕截图 2023-01-30 180855](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20180855.png)
+![屏幕截图 2023-01-30 180855](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20180855.png)
 
 9.在桌面上双击对应的文件即可启动对应服务器
 
-![屏幕截图 2023-01-30 170144](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20170144.png)
+![屏幕截图 2023-01-30 170144](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20170144.png)
 
 ## Ⅱ.原理
 
@@ -63,9 +63,9 @@ bat 批处理文件原理
 使用“ren”命令对文件进行重命名，不会对游戏其他文件产生影响，右键文件编辑可查看和修改
 例：ren（空格）源文件名（空格）改后文件名
 
-![屏幕截图 2023-01-30 162735](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162735.png)
+![屏幕截图 2023-01-30 162735](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162735.png)
 
-![屏幕截图 2023-01-30 162800](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162800.png)
+![屏幕截图 2023-01-30 162800](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20162800.png)
 
 config.ini.b 文件中存放的是 b 服所需配置文件，而 Genshin Impact Game 文件夹中的 config.ini 的初始文件中存放的是官服所需配置文件，游戏需要读取名为 config.ini 的文件中的内容。
 
@@ -79,7 +79,7 @@ config.ini.b 文件中存放的是 b 服所需配置文件，而 Genshin Impact 
 
 下面这张图片将会为你解开迷惑
 
-![屏幕截图 2023-01-30 161151](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20161151.png)
+![屏幕截图 2023-01-30 161151](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-01-30%20161151.png)
 
 批处理时，如果存在与要输出的文件的文件名相同的文件，程序将不执行/跳过该命令（上图的第一个指令）；
 
@@ -99,10 +99,10 @@ config.ini.b 文件中存放的是 b 服所需配置文件，而 Genshin Impact 
 
 我把图标放在下面了
 
-![QQ图片20230130170044](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbedQQ%E5%9B%BE%E7%89%8720230130170044.jpg)
+![QQ图片20230130170044](https://charerchou-imgbed.s3.bitiful.net/zjhimgbedQQ%E5%9B%BE%E7%89%8720230130170044.jpg)
 
-![QQ图片20230130164306](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbedQQ%E5%9B%BE%E7%89%8720230130164306.jpg)
+![QQ图片20230130164306](https://charerchou-imgbed.s3.bitiful.net/zjhimgbedQQ%E5%9B%BE%E7%89%8720230130164306.jpg)
 
-![img](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbedzjhimgbedzjhimgbedf77dbb45e7ab9ea2052528b7379622eb52786664.png@100w_100h.ico)
+![img](https://charerchou-imgbed.s3.bitiful.net/zjhimgbedzjhimgbedzjhimgbedf77dbb45e7ab9ea2052528b7379622eb52786664.png@100w_100h.ico)
 
 教程完。

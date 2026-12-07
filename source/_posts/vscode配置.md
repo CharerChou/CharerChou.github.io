@@ -2,7 +2,7 @@
 title: vscode配置
 date: 2023-08-13 17:15:40
 tags: vscode
-cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20165925.png
+cover: https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20165925.png
 ---
 
 本文用于记录 vscode 配置数据
@@ -21,15 +21,15 @@ cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/z
 
 ## 1.在扩展栏中找到 Code Runner，点击齿轮标志，点击扩展设置
 
-![屏幕截图 2023-08-13 194139](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194139.png)
+![屏幕截图 2023-08-13 194139](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194139.png)
 
 ## 2.在打开的页面中点击如下图所示的选项
 
-![屏幕截图 2023-08-13 194347](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194347.png)
+![屏幕截图 2023-08-13 194347](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194347.png)
 
 ## 3.找到如下图所示的两行，将其替换为如图所示的语句。（图后附代码）
 
-![屏幕截图 2023-08-13 194754](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194754.png)
+![屏幕截图 2023-08-13 194754](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-08-13%20194754.png)
 
 ```
 "c": "cd $dir && gcc -fexec-charset=GBK $fileName -o $fileNameWithoutExt && start cmd \"/c ; $fileNameWithoutExt &pause\""

@@ -2,7 +2,7 @@
 title: test
 date: 2022-10-04 15:45:24
 tags: 其他
-cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed2.png
+cover: https://charerchou-imgbed.s3.bitiful.net/zjhimgbed2.png
 ---
 
 # test
@@ -13,7 +13,7 @@ cover: https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/z
 
 666666666
 
-![](https://charerchou-imgbed.oss-cn-beijing.aliyuncs.com/CharerChou-imgBed/zjhimgbed1.jpg)
+![](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed1.jpg)
 
 ```c++
 #include<iostream>
