@@ -71,24 +71,24 @@
     }
     /* 图片等编辑器组件的卡片在手机上太高（展开后占满整屏）：
        把字段区限制高度并可内部滚动，缩略图也限制大小，方便在卡片后点回正文 */
-    [data-lexical-editor="true"] .component.block.wrapper.expanded > .item-list,
-    [data-lexical-editor="true"] .component.block.wrapper.expanded .fields {
+    [data-lexical-editor="true"] .component.wrapper.expanded > .item-list {
       max-height: 34vh;
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
-    [data-lexical-editor="true"] .component.block.wrapper.expanded > .item-list img,
-    [data-lexical-editor="true"] .component.block.wrapper.expanded .fields img {
+    [data-lexical-editor="true"] .component.wrapper.expanded > .item-list img {
       max-height: 104px !important;
       width: auto !important;
     }
     /* 卡片左右不要再贴边：缩到 88% 居中，两侧留出可点正文的空隙 */
-    [data-lexical-editor="true"] .component.block.wrapper {
+    [data-lexical-editor="true"] .component.wrapper {
+      width: 88% !important;
       max-width: 88% !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
+      margin-left: 6% !important;
+      margin-right: 0 !important;
       box-sizing: border-box;
+      vertical-align: top;
     }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
@@ -483,7 +483,7 @@
       seenComponents.clear();
       firstSweep = true;
     }
-    const wrappers = [...editor.querySelectorAll('.component.block.wrapper[data-component-path]')];
+    const wrappers = [...editor.querySelectorAll('.component.wrapper[data-component-path]')];
     if (!wrappers.length) return;
     const newOnes = wrappers.filter((w) => !seenComponents.has(w.dataset.componentPath));
     if (!newOnes.length) return;
