@@ -23,7 +23,7 @@ media_libraries:
     bucket: charerchou-imgbed
     prefix: cms-uploads/
     public_url: https://charerchou-imgbed.s3.bitiful.net
-    access_key_id: REPLACE_WITH_BITIFUL_ACCESS_KEY_ID
+    access_key_id: rwA34il2WP3zLvXqRyjOfhaF
     default: true
 
 # 当前网络下 unpkg 不可达，所以关掉只从 CDN 拉取的 emoji 补全
