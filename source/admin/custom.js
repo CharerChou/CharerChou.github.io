@@ -69,6 +69,18 @@
       font-size: 13px;
       pointer-events: none;
     }
+    /* 图片等编辑器组件的卡片在手机上太高（展开后占满整屏），
+       把字段区限制高度并可内部滚动，缩略图也限制大小，方便在卡片后点回正文 */
+    [data-lexical-editor="true"] .component.block.wrapper.expanded .fields {
+      max-height: 36vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-lexical-editor="true"] .component.block.wrapper.expanded .fields img {
+      max-height: 112px;
+      width: auto;
+    }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
       .jump-sheet-head button { color: #bbb; }
@@ -164,13 +176,22 @@
 
   const syncBar = () => {
     const el = state.scroller;
+    // 只在编辑界面（有正文编辑器）显示这些控件；弹窗打开时也隐藏
+    const inEditor = !!findBodyEditor();
+    const modalOpen = [...document.querySelectorAll('dialog[open]')]
+      .some((dialog) => !dialog.closest('.jump-sheet') && dialog.getBoundingClientRect().height > 0);
+    if (!inEditor || modalOpen) {
+      tools.style.display = 'none';
+      bar.style.display = 'none';
+      pct.style.display = 'none';
+      return;
+    }
+    tools.style.display = 'flex';
     if (!el || !el.isConnected || maxScroll(el) < 40) {
       bar.style.display = 'none';
       pct.style.display = 'none';
-      tools.style.visibility = 'hidden';
       return;
     }
-    tools.style.visibility = 'visible';
     bar.style.display = 'block';
     const trackH = bar.clientHeight;
     const ratio = el.clientHeight / el.scrollHeight;
@@ -461,3 +482,4 @@
     appendParagraph,
   };
 })();
+
