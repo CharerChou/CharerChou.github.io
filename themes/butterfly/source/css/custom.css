@@ -379,3 +379,25 @@ html:not([data-theme='dark']) {
   font-weight: 800 !important;
   letter-spacing: .5px;
 }
+
+/* ---------- 15. 时间轴 / 标签 / 分类等内页的页头：与首页一致（背景透明复用全局背景），但保留原高度不占全屏 ---------- */
+#page-header.not-home-page,
+#page-header.not-top-img {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#page-header.not-home-page::before,
+#page-header.not-top-img::before {
+  background: transparent !important;
+}
+
+/* 内页页头的大标题与首页标题同款：透明黑 + 加粗 */
+#page-header.not-home-page #page-site-info .page-title,
+#page-header.not-home-page #page-site-info h1,
+#page-header.not-top-img #page-site-info .page-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
