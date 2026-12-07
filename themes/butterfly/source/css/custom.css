@@ -177,7 +177,7 @@
 /* ---------- 8. 页面卡片：普通半透明白 + 一圈边界（不用模糊） ---------- */
 html:not([data-theme='dark']) {
   /* 普通半透明：用中性灰（不是白色）薄纱，背景能透出来 */
-  --card-bg: rgba(20, 22, 28, .14) !important;
+  --card-bg: rgba(16, 18, 24, .55) !important;
 }
 
 #recent-posts > .recent-post-item,
@@ -242,4 +242,87 @@ html:not([data-theme='dark']) {
   color: #000000 !important;
   text-shadow: none !important;
   background: transparent !important;
+}
+/* ---------- 11. 半透明卡片里的文字统一改成白色（提高对比），并保持边界 ---------- */
+#recent-posts > .recent-post-item,
+#recent-posts > .recent-post-item a,
+#recent-posts > .recent-post-item .content,
+#recent-posts > .recent-post-item time,
+#recent-posts > .recent-post-item .article-meta-label,
+#recent-posts > .recent-post-item .article-meta-separator,
+#aside-content .card-widget,
+#aside-content .card-widget a,
+#aside-content .card-widget time,
+#aside-content .card-widget .author-info__name,
+#aside-content .card-widget .headline,
+#aside-content .card-widget .length-num,
+#aside-content .card-widget .item-headline,
+#aside-content .card-widget .aside-list-item .content,
+#aside-content .card-widget .item-name,
+#aside-content .card-widget .item-count,
+.layout > div:first-child:not(.recent-posts) {
+  color: rgba(255, 255, 255, .94) !important;
+}
+
+/* 次要信息（时间、分隔符、摘要）淡一点 */
+#recent-posts > .recent-post-item time,
+#recent-posts > .recent-post-item .article-meta-label,
+#recent-posts > .recent-post-item .article-meta-separator,
+#aside-content .card-widget time,
+#aside-content .card-widget .aside-list-item .content,
+#aside-content .card-widget .headline {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+/* 卡片标题白色加粗 */
+#recent-posts > .recent-post-item .article-title,
+#recent-posts > .recent-post-item .article-title:hover {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* 正文卡片（文章页）里的文字也改白色 */
+#post,
+#page,
+#article-container,
+#article-container p,
+#article-container li,
+#article-container blockquote {
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+#article-container a {
+  color: #8ecdfa !important;
+}
+
+/* 归档/标签/分类页的列表文字 */
+#archive .post-title a,
+#archive .post-meta,
+#archive time,
+#tag .post-title a,
+#category .post-title a {
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+/* 卡片边界保持细白线 */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+/* 正文卡片内的标题/加粗/图片说明也改白色，避免深色卡片上看不清 */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6,
+#article-container strong,
+#article-container b {
+  color: #ffffff !important;
+}
+
+#article-container .img-caption {
+  color: rgba(255, 255, 255, .62) !important;
 }
