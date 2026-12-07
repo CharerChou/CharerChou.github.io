@@ -331,3 +331,16 @@ html:not([data-theme='dark']) {
 #article-container .img-caption {
   color: rgba(255, 255, 255, .62) !important;
 }
+
+/* ---------- 12. 首页 banner 背景改为透明（复用全局背景图），消除滚动时 banner 与页面背景的图案接缝/边界 ---------- */
+#page-header.full_page {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* banner 下方的页面背景保持固定覆盖整屏，避免滚动时露底 */
+#web_bg {
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
