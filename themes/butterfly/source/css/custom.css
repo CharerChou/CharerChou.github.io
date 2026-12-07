@@ -126,18 +126,37 @@
   text-shadow: none !important;
 }
 
-/* 翻页按钮：去掉底色；底色没了，白字会看不见，所以用深色加粗 */
+/* 翻页按钮：白字加粗；当前页给一个半透明白色底作为“选中”效果 */
 #pagination .page-number,
-#pagination .page-number.current,
 #pagination .prev,
-#pagination .next {
+#pagination .next,
+.pagination .page-number,
+.pagination .prev,
+.pagination .next {
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
   border: 0 !important;
-  color: #2b2b2b !important;
+  color: #ffffff !important;
   font-weight: 700 !important;
   text-shadow: none !important;
+}
+
+#pagination .page-number.current,
+.pagination .page-number.current {
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, .30) !important;
+  color: #ffffff !important;
+}
+
+/* 右下角控件：悬停/按下时给一个半透明白色圆底作为“选中”反馈 */
+#rightside button:hover,
+#rightside button:active,
+#darkmode:hover,
+#rightside_config:hover,
+#go-up:hover {
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .28) !important;
 }
 
 /* 侧栏卡片里的 Follow Me 按钮：去掉蓝底（卡片是白底，文字用深色） */
@@ -149,4 +168,21 @@
   color: #2b2b2b !important;
   font-weight: 700 !important;
   text-shadow: none !important;
+}
+
+/* ---------- 7. 首页中间的大标题改成黑色 ---------- */
+#page-header.full_page #site-title {
+  color: #000000 !important;
+}
+
+/* ---------- 8. 页面卡片：白色背景改成半透明白，并加一圈边界 ---------- */
+html:not([data-theme='dark']) {
+  --card-bg: rgba(255, 255, 255, .72) !important;
+}
+
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border: 1px solid rgba(255, 255, 255, .62) !important;
+  box-shadow: none !important;
 }
