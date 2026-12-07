@@ -202,3 +202,5 @@ sticky: 2
 # 2026.12.07
 
 这会把博客搞成了线上部署，看看效果如何
+
+![测试在线图片插入](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/Screenshot_2026-11-29-18-12-11-000_mark.via.jpg)
