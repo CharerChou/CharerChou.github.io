@@ -63,14 +63,47 @@
   background: none !important;
 }
 
-/* 背景透明后文字改成与页头导航一致的正文色，保证可读 */
+/* 背景透明后文字改成深色 + 白色光晕，保证在背景图上清晰可读 */
 #footer-wrap,
 #footer-wrap a,
 #footer-wrap .footer-separator {
-  color: var(--font-color, #4c4948) !important;
+  color: #2b2b2b !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, .95), 0 1px 2px rgba(255, 255, 255, .9) !important;
 }
 
 #footer-wrap a:hover {
   color: var(--theme-color, #49b1f5) !important;
   text-decoration: underline;
+}
+
+/* ---------- 4. 首页 banner：去掉暗色遮罩，文字改深色高对比 ---------- */
+#page-header.full_page::before {
+  background: transparent !important;
+}
+
+#page-header.full_page #site-title,
+#page-header.full_page #site-subtitle,
+#page-header.full_page #site_social_icons .social-icon,
+#page-header.full_page #scroll-down .scroll-down-effects,
+#page-header.full_page #nav a,
+#page-header.full_page #nav #site-name,
+#page-header.full_page #nav .site-page {
+  color: #2b2b2b !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, .92), 0 1px 2px rgba(255, 255, 255, .85) !important;
+}
+
+/* ---------- 5. 滚动后的固定导航：深色字 + 白色光晕，任何背景上都清晰 ---------- */
+#page-header.nav-fixed #nav a,
+#page-header.nav-fixed #nav #site-name,
+#page-header.nav-fixed #nav .site-page,
+#page-header.nav-fixed #nav #toggle-menu,
+#page-header.nav-visible #nav a,
+#page-header.nav-visible #nav #site-name,
+#page-header.nav-visible #nav .site-page,
+#page-header.nav-visible #nav #toggle-menu {
+  color: #2b2b2b !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, .92), 0 1px 2px rgba(255, 255, 255, .85) !important;
 }
