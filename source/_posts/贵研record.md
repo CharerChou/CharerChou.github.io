@@ -208,3 +208,5 @@ sticky: 2
 晚上下完课和舍友去双馨园旁边的东北菜馆吃了东北菜，量大味道也还行
 
 ![锅包肉](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180203.jpg)![地三鲜](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180606.jpg)![尖椒干豆腐](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180837.jpg)
+
+效果非常之好😋![](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189569.jpg)
