@@ -84,7 +84,6 @@
 
 #page-header.full_page #site-title,
 #page-header.full_page #site-subtitle,
-#page-header.full_page #site_social_icons .social-icon,
 #page-header.full_page #scroll-down .scroll-down-effects,
 #page-header.full_page #nav a,
 #page-header.full_page #nav #site-name,
@@ -225,14 +224,6 @@ html:not([data-theme='dark']) {
   color: var(--theme-color, #49b1f5) !important;
 }
 
-/* 名片下方的社交图标：悬停/按下给一个半透明圆底 */
-#card-info-social-icons .social-icon:hover,
-#card-info-social-icons .social-icon:active,
-.card-info-social-icons .social-icon:hover,
-.card-info-social-icons .social-icon:active {
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, .40) !important;
-}
 
 /* 右下角浮动控件悬停/键盘聚焦/按下 */
 #rightside button:hover,
@@ -243,4 +234,11 @@ html:not([data-theme='dark']) {
 #go-up:hover {
   border-radius: 50% !important;
   background: rgba(255, 255, 255, .28) !important;
+}
+/* ---------- 10. 首页 banner 上的三个社交图标：与中间标题同色（黑色），不加悬停底色 ---------- */
+#page-header.full_page #site_social_icons .social-icon,
+#page-header.full_page #site_social_icons .social-icon i {
+  color: #000000 !important;
+  text-shadow: none !important;
+  background: transparent !important;
 }
