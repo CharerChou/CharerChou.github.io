@@ -12,6 +12,9 @@
     "version": "6.3.0"
   },
   "dependencies": {
+    "@fancyapps/ui": "4.0.31",
+    "butterfly-extsrc": "1.1.3",
+    "flickr-justified-gallery": "2.1.2",
     "hexo": "6.3.0",
     "hexo-asset-image": "https://codeload.github.com/CodeFalling/hexo-asset-image/tar.gz/3c114cf0c0343ab28469635085b225fcae7fb9d3",
     "hexo-deployer-git": "3.0.0",

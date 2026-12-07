@@ -401,3 +401,14 @@ html:not([data-theme='dark']) {
   font-weight: 800 !important;
   text-shadow: none !important;
 }
+
+/* ---------- 16. 所有内页页头标题统一成与首页标题完全同款（颜色/字重/字距） ---------- */
+#page-header #site-title,
+#page-header .page-title,
+#page-header #page-site-info h1,
+#page-header #page-site-info .page-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  letter-spacing: .5px !important;
+  text-shadow: none !important;
+}
