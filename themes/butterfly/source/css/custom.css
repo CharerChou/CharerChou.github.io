@@ -63,13 +63,13 @@
   background: none !important;
 }
 
-/* 背景透明后文字改成深色 + 白色光晕，保证在背景图上清晰可读 */
+/* 背景透明后文字改成白色加粗，不加光晕（按站点偏好） */
 #footer-wrap,
 #footer-wrap a,
 #footer-wrap .footer-separator {
-  color: #2b2b2b !important;
-  font-weight: 600 !important;
-  text-shadow: 0 0 8px rgba(255, 255, 255, .95), 0 1px 2px rgba(255, 255, 255, .9) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
 }
 
 #footer-wrap a:hover {
@@ -77,7 +77,7 @@
   text-decoration: underline;
 }
 
-/* ---------- 4. 首页 banner：去掉暗色遮罩，文字改深色高对比 ---------- */
+/* ---------- 4. 首页 banner：去掉暗色遮罩，文字改白色加粗 ---------- */
 #page-header.full_page::before {
   background: transparent !important;
 }
@@ -89,12 +89,12 @@
 #page-header.full_page #nav a,
 #page-header.full_page #nav #site-name,
 #page-header.full_page #nav .site-page {
-  color: #2b2b2b !important;
-  font-weight: 600 !important;
-  text-shadow: 0 0 8px rgba(255, 255, 255, .92), 0 1px 2px rgba(255, 255, 255, .85) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
 }
 
-/* ---------- 5. 滚动后的固定导航：深色字 + 白色光晕，任何背景上都清晰 ---------- */
+/* ---------- 5. 滚动后的固定导航：白色加粗 ---------- */
 #page-header.nav-fixed #nav a,
 #page-header.nav-fixed #nav #site-name,
 #page-header.nav-fixed #nav .site-page,
@@ -103,7 +103,50 @@
 #page-header.nav-visible #nav #site-name,
 #page-header.nav-visible #nav .site-page,
 #page-header.nav-visible #nav #toggle-menu {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 6. 界面上的有色控件统一改成透明 ---------- */
+/* 右下角浮动按钮：去掉蓝色圆底，只留白色加粗图标 */
+#rightside > div > button,
+#rightside > div > a,
+#rightside button,
+#darkmode,
+#rightside_config,
+#go-up {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* 翻页按钮：去掉底色；底色没了，白字会看不见，所以用深色加粗 */
+#pagination .page-number,
+#pagination .page-number.current,
+#pagination .prev,
+#pagination .next {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
   color: #2b2b2b !important;
-  font-weight: 600 !important;
-  text-shadow: 0 0 8px rgba(255, 255, 255, .92), 0 1px 2px rgba(255, 255, 255, .85) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* 侧栏卡片里的 Follow Me 按钮：去掉蓝底（卡片是白底，文字用深色） */
+#card-info-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #2b2b2b !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
 }
