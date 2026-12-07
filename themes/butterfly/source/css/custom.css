@@ -344,3 +344,31 @@ html:not([data-theme='dark']) {
   background-size: cover !important;
   background-position: center center !important;
 }
+
+/* ---------- 13. 归档 / 标签 / 分类等列表页：卡片内文字与链接统一白色（与首页一致） ---------- */
+.layout > div:first-child:not(.recent-posts) a,
+.layout > div:first-child:not(.recent-posts) .post-meta,
+.layout > div:first-child:not(.recent-posts) .post-meta a,
+.layout > div:first-child:not(.recent-posts) time,
+.layout > div:first-child:not(.recent-posts) .tag-cloud-title,
+.layout > div:first-child:not(.recent-posts) .article-sort-title,
+.layout > div:first-child:not(.recent-posts) .article-sort-item,
+#archive .article-sort-item-title,
+#tag .tag-cloud-list a,
+#category .category-list a {
+  color: rgba(255, 255, 255, .94) !important;
+}
+
+/* 链接悬停时用主题色，hover 更明确 */
+#archive .article-sort-item-title:hover,
+#tag .tag-cloud-list a:hover,
+#category .category-list a:hover,
+.layout > div:first-child:not(.recent-posts) a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+/* 归档时间轴的圆点/竖线颜色跟主题走，这里只保证不出现浅灰看不清 */
+#archive .article-sort-item:before,
+#archive .article-sort-title:before {
+  border-color: rgba(255, 255, 255, .6) !important;
+}
