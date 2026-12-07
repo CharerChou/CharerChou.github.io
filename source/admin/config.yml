@@ -1,0 +1,72 @@
+# Sveltia CMS 后台配置（手机发文用）
+# 打开 https://charerchou.github.io/admin/ 使用
+#
+# 安全说明：
+# - 缤纷云的 Secret Key 与手机登录用的 GitHub Token 都只在后台界面里输入，
+#   只保存在手机浏览器本地，绝不写进本文件或提交到 Git。
+# - access_key_id 不是密钥，可以提交；下面那行需要替换成在缤纷云控制台
+#   「对象存储 → 子账户与密钥」里新建子账户后拿到的 Access Key ID。
+
+backend:
+  name: github
+  repo: CharerChou/CharerChou.github.io
+  branch: source
+  auth_methods: [token]
+
+# 图床：缤纷云 S4（S3 兼容）
+# endpoint 用 S3 API 域名；public_url 才是读者访问图片用的公开域名（防盗链放行 charerchou.github.io）
+media_libraries:
+  aws_s3:
+    label: 缤纷云图床
+    endpoint: https://s3.bitiful.net
+    region: cn-east-1
+    bucket: charerchou-imgbed
+    prefix: cms-uploads/
+    public_url: https://charerchou-imgbed.s3.bitiful.net
+    access_key_id: REPLACE_WITH_BITIFUL_ACCESS_KEY_ID
+    default: true
+
+# 当前网络下 unpkg 不可达，所以关掉只从 CDN 拉取的 emoji 补全
+field_defaults:
+  richtext:
+    use_emoji_autocomplete: false
+
+collections:
+  - name: posts
+    label: 博客文章
+    label_singular: 文章
+    description: 手机发新文章用这个。改旧文章前请点编辑器右上角切到「原始 Markdown（raw）」模式，避免格式被富文本重写。
+    folder: source/_posts
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    sortable_fields: [date, title]
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+      - label: 发布日期
+        name: date
+        widget: datetime
+        # 与现有文章保持一致：2023-01-30 16:38:45
+        format: 'YYYY-MM-DD HH:mm:ss'
+        default: '{{now}}'
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: 封面图
+        name: cover
+        widget: image
+        required: false
+        hint: 从图床选图或点上传，手机可直接从相册选
+      - label: 置顶权重
+        name: sticky
+        widget: number
+        value_type: int
+        required: false
+      - label: 正文
+        name: body
+        widget: richtext
+        modes: [rich_text, raw]
