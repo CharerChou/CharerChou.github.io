@@ -69,19 +69,8 @@
       font-size: 13px;
       pointer-events: none;
     }
-    /* 图片等编辑器组件的卡片在手机上太高（展开后占满整屏）：
-       把字段区限制高度并可内部滚动，缩略图也限制大小，方便在卡片后点回正文 */
-    [data-lexical-editor="true"] .component.wrapper.expanded > .item-list {
-      max-height: 34vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-    }
-    [data-lexical-editor="true"] .component.wrapper.expanded > .item-list img {
-      max-height: 104px !important;
-      width: auto !important;
-    }
-    /* 卡片左右不要再贴边：缩到 88% 居中，两侧留出可点正文的空隙 */
+    /* ===== 图片等编辑器组件卡片：默认紧凑（缩略图 + 标题），点一下才展开字段 ===== */
+    /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
       width: 88% !important;
       max-width: 88% !important;
@@ -89,6 +78,69 @@
       margin-right: 0 !important;
       box-sizing: border-box;
       vertical-align: top;
+    }
+    /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
+      position: fixed !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 640px !important;
+      max-width: 100vw !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -9999 !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list img {
+      max-height: none !important;
+    }
+    /* 紧凑卡片自己的一行：缩略图 + 标题 */
+    .jump-card {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 2px 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .jump-card { display: flex; }
+    .jump-card > img {
+      flex: none;
+      display: block;
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: rgba(127, 127, 127, .18);
+    }
+    .jump-card > img:not([src]) { visibility: hidden; }
+    .jump-card-text {
+      flex: auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--sui-secondary-foreground-color, #666);
+    }
+    .jump-card-hint { flex: none; font-size: 12px; color: #999; }
+    /* 紧凑时隐藏 Sveltia 自带的展开箭头，避免点了"没反应"的错觉（点卡片本身即可展开） */
+    [data-lexical-editor="true"] .component.wrapper.jump-compact > .header button[aria-expanded] {
+      display: none !important;
+    }
+    /* 展开后的字段区限高，内部滚动 */
+    [data-lexical-editor="true"] .component.wrapper:not(.jump-compact).expanded > .item-list {
+      max-height: 40vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-lexical-editor="true"] .component.wrapper:not(.jump-compact).expanded > .item-list img {
+      max-height: 104px !important;
+      width: auto !important;
     }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
@@ -464,12 +516,74 @@
     else if (btn.dataset.jump === 'outline') openSheet();
   });
 
-  // ---------- 图片等组件卡片的折叠策略 ----------
-  // Sveltia 的内置组件默认展开；这里改成：打开文章时全部折叠，
-  // 只有刚插入的那张保持展开（方便马上填替代文本等）。
+  // ---------- 图片等组件卡片：默认紧凑（缩略图 + 标题），点一下展开字段 ----------
+  // Sveltia 让每个组件默认展开；这里改成打开文章时全部紧凑显示，
+  // 只有刚插入的那张保持展开，方便马上填替代文本等。
+  const compactCache = new Map(); // 组件路径 -> { src, alt, title, caption }
   const seenComponents = new Set();
   let sweepEditorEl = null;
   let firstSweep = true;
+
+  // 每个组件用唯一的键做缓存（data-component-path 对所有图片组件都是 ["linked-image"]，
+  // 必须用带节点前缀的 data-key-path-prefix，否则两张图会串数据）
+  const compPath = (w) => w.getAttribute('data-key-path-prefix')
+    || w.getAttribute('data-component-path') || '';
+
+  const fieldEl = (w, name) => [...w.querySelectorAll('.item-list [data-key-path]')]
+    .find((el) => (el.getAttribute('data-key-path') || '').endsWith(`:${name}`));
+
+  const readImageProps = (w) => {
+    const srcEl = fieldEl(w, 'src');
+    const img = srcEl?.querySelector('img[src]');
+    const src = img?.getAttribute('src')
+      || (srcEl?.textContent || '').match(/https?:\/\/[^\s"']+/)?.[0]
+      || '';
+    const val = (name) => (fieldEl(w, name)?.querySelector('input, textarea, select')?.value || '').trim();
+    return { src, alt: val('alt'), title: val('title'), caption: val('caption') };
+  };
+
+  const ensureCard = (w) => {
+    const path = compPath(w);
+    const fieldsReady = !!w.querySelector('.item-list [data-key-path]');
+    if (fieldsReady) {
+      const props = readImageProps(w);
+      if (props.src || props.alt) compactCache.set(path, props);
+    }
+    const props = compactCache.get(path) || {};
+    let card = [...w.children].find((c) => c.classList && c.classList.contains('jump-card'));
+    if (!card) {
+      card = document.createElement('div');
+      card.className = 'jump-card';
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.innerHTML = '<img alt="" loading="lazy"><span class="jump-card-text"></span>'
+        + '<span class="jump-card-hint">点按编辑</span>';
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        openCard(w);
+      });
+      const list = [...w.children].find((c) => c.classList && c.classList.contains('item-list'));
+      w.insertBefore(card, list || null);
+    }
+    const img = card.querySelector('img');
+    if (props.src && img.getAttribute('src') !== props.src) img.src = props.src;
+    const label = props.alt || props.title || props.caption
+      || (props.src ? props.src.split('/').pop().split('?')[0] : '')
+      || '图片';
+    const text = card.querySelector('.jump-card-text');
+    if (text.textContent !== label) text.textContent = label;
+    return card;
+  };
+
+  const openCard = (w) => {
+    if (!w.classList.contains('expanded')) {
+      w.querySelector('button[aria-expanded="false"]')?.click();
+    }
+    w.classList.remove('jump-compact');
+    ensureCard(w);
+    setTimeout(componentSweep, 350);
+  };
 
   const componentSweep = () => {
     const editor = findBodyEditor();
@@ -478,32 +592,47 @@
       return;
     }
     if (editor !== sweepEditorEl) {
-      // 换文章或编辑器重新挂载：重新开始，首次整理时全部折叠
+      // 换文章或编辑器重新挂载：重新开始，首次整理时全部紧凑
       sweepEditorEl = editor;
       seenComponents.clear();
       firstSweep = true;
     }
     const wrappers = [...editor.querySelectorAll('.component.wrapper[data-component-path]')];
     if (!wrappers.length) return;
-    const newOnes = wrappers.filter((w) => !seenComponents.has(w.dataset.componentPath));
-    if (!newOnes.length) return;
-    newOnes.forEach((w) => seenComponents.add(w.dataset.componentPath));
-    const collapse = (w) => {
-      if (!w.classList.contains('expanded')) return;
-      const toggle = w.querySelector('button[aria-expanded="true"]');
-      if (toggle) toggle.click();
-    };
+    wrappers.forEach((w) => ensureCard(w));
+    const newOnes = wrappers.filter((w) => !seenComponents.has(compPath(w)));
+    newOnes.forEach((w) => seenComponents.add(compPath(w)));
     if (firstSweep) {
       firstSweep = false;
-      wrappers.forEach(collapse);
+      wrappers.forEach((w) => w.classList.add('jump-compact'));
       return;
     }
-    // 新插入的组件保留展开，其它已展开的折叠起来
-    const keep = new Set(newOnes);
+    if (newOnes.length) {
+      // 新插入的组件保持展开，其它收回紧凑
+      wrappers.forEach((w) => {
+        if (newOnes.includes(w)) w.classList.remove('jump-compact');
+        else w.classList.add('jump-compact');
+      });
+      return;
+    }
+    // 用户点了 Sveltia 自带箭头折叠时，回到紧凑
     wrappers.forEach((w) => {
-      if (!keep.has(w)) collapse(w);
+      if (!w.classList.contains('expanded')) w.classList.add('jump-compact');
     });
   };
+
+  // Sveltia 自带展开/折叠箭头：展开后要真正显示字段（去掉紧凑状态）
+  document.addEventListener('click', (event) => {
+    const wrap = event.target.closest?.('.component.wrapper');
+    if (!wrap || !event.target.closest('button[aria-expanded]')) return;
+    setTimeout(() => {
+      if (wrap.classList.contains('expanded')) wrap.classList.remove('jump-compact');
+      else {
+        ensureCard(wrap);
+        wrap.classList.add('jump-compact');
+      }
+    }, 160);
+  });
 
   // ---------- 生命周期 ----------
   addEventListener('resize', refresh, { passive: true });
