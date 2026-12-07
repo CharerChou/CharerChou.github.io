@@ -144,7 +144,8 @@
 #pagination .page-number.current,
 .pagination .page-number.current {
   border-radius: 4px !important;
-  background: rgba(255, 255, 255, .30) !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
   color: #ffffff !important;
 }
 
@@ -155,7 +156,8 @@
 #rightside_config:hover,
 #go-up:hover {
   border-radius: 50% !important;
-  background: rgba(255, 255, 255, .28) !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
 /* 侧栏卡片里的 Follow Me 按钮：去掉蓝底（卡片是白底，文字用深色） */
@@ -164,7 +166,7 @@
   background-color: transparent !important;
   box-shadow: none !important;
   border: 0 !important;
-  color: #2b2b2b !important;
+  color: #ffffff !important;
   font-weight: 700 !important;
   text-shadow: none !important;
 }
@@ -177,7 +179,7 @@
 /* ---------- 8. 页面卡片：普通半透明白 + 一圈边界（不用模糊） ---------- */
 html:not([data-theme='dark']) {
   /* 普通半透明：用中性灰（不是白色）薄纱，背景能透出来 */
-  --card-bg: rgba(16, 18, 24, .55) !important;
+  --card-bg: rgba(16, 18, 24, .38) !important;
 }
 
 #recent-posts > .recent-post-item,
@@ -211,7 +213,8 @@ html:not([data-theme='dark']) {
 #pagination .prev:hover,
 #pagination .next:hover {
   border-radius: 4px !important;
-  background: rgba(255, 255, 255, .30) !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   box-shadow: none !important;
@@ -221,8 +224,9 @@ html:not([data-theme='dark']) {
 #card-info-btn:hover,
 #card-info-btn:active {
   border-radius: 8px !important;
-  background: rgba(255, 255, 255, .45) !important;
-  color: var(--theme-color, #49b1f5) !important;
+  background: rgba(16, 18, 24, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
 }
 
 
@@ -234,7 +238,8 @@ html:not([data-theme='dark']) {
 #rightside_config:hover,
 #go-up:hover {
   border-radius: 50% !important;
-  background: rgba(255, 255, 255, .28) !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 /* ---------- 10. 首页 banner 上的三个社交图标：与中间标题同色（黑色），不加悬停底色 ---------- */
 #page-header.full_page #site_social_icons .social-icon,
