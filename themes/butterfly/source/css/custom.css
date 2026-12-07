@@ -372,3 +372,10 @@ html:not([data-theme='dark']) {
 #archive .article-sort-title:before {
   border-color: rgba(255, 255, 255, .6) !important;
 }
+
+/* ---------- 14. 首页中间大标题：更粗的透明黑 ---------- */
+#page-header.full_page #site-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  letter-spacing: .5px;
+}
