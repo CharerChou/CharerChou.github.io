@@ -47,33 +47,33 @@ sticky: 2
 
 ![纵横论坛手提包](https://charerchou-imgbed.s3.bitiful.net/1794584074720.jpg)
 
-![1794584074731](https://charerchou-imgbed.s3.bitiful.net/1794584074731.jpg)
+![纵横论坛上午讲座](https://charerchou-imgbed.s3.bitiful.net/1794584074731.jpg)
 
  再到后面就到了中秋节，期间还进行了数模竞赛，和舍友组队，所以一直在东校区宿舍搞数模比赛。比赛期间又去找老师汇报新的论文调研情况，看了一个论文作者的github主页整理的论文list，他又说我觉得你要不改成LLM服务（这是第二个研究方向）。转眼中秋节过去，09.30又找他汇报，他才发现我的方向和最初定的方向不同，这才给我定了目前的研究方向智能体工作流调度（这是第三个研究方向)，一个月换了三个方向，忍俊不禁又无可奈何。
 
  然后国庆节来了，期间什么工作也没干也不想干，10.01下午去了贵阳壹号芙宁娜生日会，10.02一天去了奥体中心漫展，两天很开心。10.06晚上和舍友去吃了自助，也还不赖。
 
-![1794583032056](https://charerchou-imgbed.s3.bitiful.net/1794583032056.jpg)![1794583057149](https://charerchou-imgbed.s3.bitiful.net/1794583057149.jpg)![1794583067253](https://charerchou-imgbed.s3.bitiful.net/1794583067253.jpg)![1794583154193](https://charerchou-imgbed.s3.bitiful.net/1794583154193.jpg)![1794583178784](https://charerchou-imgbed.s3.bitiful.net/1794583178784.jpg) 国庆收假后就是看新方向的论文（老师直接给了一篇baseline）。
+![贵阳壹号芙宁娜生日会](https://charerchou-imgbed.s3.bitiful.net/1794583032056.jpg)![芙宁娜生日会](https://charerchou-imgbed.s3.bitiful.net/1794583057149.jpg)![芙宁娜生日会🎂](https://charerchou-imgbed.s3.bitiful.net/1794583067253.jpg)![贵阳嘉年华漫展](https://charerchou-imgbed.s3.bitiful.net/1794583154193.jpg)![贵阳小巨蛋](https://charerchou-imgbed.s3.bitiful.net/1794583178784.jpg) 国庆收假后就是看新方向的论文（老师直接给了一篇baseline）。
 
- 10.11组里组织去久安乡团建，也还行，不太好的就是去的时候晕车了。![10.11早随拍](https://charerchou-imgbed.s3.bitiful.net/1794584074779.jpg)![1794584074801](https://charerchou-imgbed.s3.bitiful.net/1794584074801.jpg)
+ 10.11组里组织去久安乡团建，也还行，不太好的就是去的时候晕车了。![10.11早随拍](https://charerchou-imgbed.s3.bitiful.net/1794584074779.jpg)![久安乡九龙山景色](https://charerchou-imgbed.s3.bitiful.net/1794584074801.jpg)
 
-![1794584074791](https://charerchou-imgbed.s3.bitiful.net/1794584074791.jpg)
+![九龙山景色](https://charerchou-imgbed.s3.bitiful.net/1794584074791.jpg)
 
 ![篝火晚会](https://charerchou-imgbed.s3.bitiful.net/1794584074811.jpg) 再后来就是复现论文代码，不少烧token。后面开了一次论文分享组会，依旧压力这一块。
 
- 10.17过生日，中午吃了碗面，晚上和舍友两人去吃了朝阳村的牛肉爆大虾。![1794585660087](https://charerchou-imgbed.s3.bitiful.net/1794585660087.jpg)
+ 10.17过生日，中午吃了碗面，晚上和舍友两人去吃了朝阳村的牛肉爆大虾。![中山园食堂粉面区豌杂面](https://charerchou-imgbed.s3.bitiful.net/1794585660087.jpg)
 
-![1794585660105](https://charerchou-imgbed.s3.bitiful.net/1794585660105.jpg)
+![牛肉爆大虾](https://charerchou-imgbed.s3.bitiful.net/1794585660105.jpg)
 
- 10.22老师找我，汇报最新进展，我提出了baseline结合几篇其他论文的模块优化（我觉得是优化)，他看了看觉得可以，让我写结合想法，一周后再找他。10.27中午找他汇报结合思路，轮到我时他大概看了一下就说可以，让我按这个工作进行。中间10.13还干了一个重点项目申报申请书的杂活，不管怎么样有一些劳务费。![1794584074761](https://charerchou-imgbed.s3.bitiful.net/1794584074761.jpg)
+ 10.22老师找我，汇报最新进展，我提出了baseline结合几篇其他论文的模块优化（我觉得是优化)，他看了看觉得可以，让我写结合想法，一周后再找他。10.27中午找他汇报结合思路，轮到我时他大概看了一下就说可以，让我按这个工作进行。中间10.13还干了一个重点项目申报申请书的杂活，不管怎么样有一些劳务费。![朝阳村校门出口景色](https://charerchou-imgbed.s3.bitiful.net/1794584074761.jpg)
 
  然后就是一直到昨天都是在进行我的方向的代码结合，昨天（11.04)上午实验室停电没来工位，下午又来了一个基金申报书的杂活，晚上同门拉我打了一会球。
 
- 2026.11.13补：忘了11.01那天和室友去了趟贵州省博物馆和花果园，还不赖。![1794583532034](https://charerchou-imgbed.s3.bitiful.net/1794583532034.jpg)
+ 2026.11.13补：忘了11.01那天和室友去了趟贵州省博物馆和花果园，还不赖。![贵州省博物馆](https://charerchou-imgbed.s3.bitiful.net/1794583532034.jpg)
 
-![1794583532058](https://charerchou-imgbed.s3.bitiful.net/1794583532058.jpg)
+![海豚广场](https://charerchou-imgbed.s3.bitiful.net/1794583532058.jpg)
 
-![1794583532073](https://charerchou-imgbed.s3.bitiful.net/1794583532073.jpg)
+![花果园](https://charerchou-imgbed.s3.bitiful.net/1794583532073.jpg)
 
  今天上午（2026.11.05）就是在写这篇blog。
 
@@ -91,9 +91,9 @@ sticky: 2
 
  这个基金项目书要求还挺高的，昨天改了好几版，今天老师才大体上认可，里面的内容还需要修改，明天（周日）上午9点还要来开会改这个东西。。
 
- 今天下午参加了一个澳大利亚教授的讲座，讲的是关于AI的发展和展望。
+ 今天下午参加了一个澳大利亚教授的讲座，讲的是关于AI的发展和展望。![11.07学术讲座](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189570.png)
 
-![1794044701767](https://charerchou-imgbed.s3.bitiful.net/1794044701767.jpg)
+![Leon Sterling教授](https://charerchou-imgbed.s3.bitiful.net/1794044701767.jpg)
 
  我提前准备了个问题，第一遍问的时候可能教授没听清，又问了第二遍。我自认为我的发音还是可以的。
 
@@ -111,7 +111,7 @@ sticky: 2
 
  周二（2026.11.10）休息了一天，肝完了原神新地图，天挺冷的，最低温已经到个位数了。
 
- 然后就是今天（2026.11.11），这会在工位，准备今天把论文项目再改进一下，不知道下次找我聊进度是什么时候。。晚上可能会早点回去，一是取快递，二是看看幻视任务（vision quest）大结局。
+ 然后就是今天（2026.11.11），这会在工位，准备今天把论文项目再改进一下，不知道下次找我聊进度是什么时候。。晚上可能会早点回去，一是取快递，二是看看幻视任务（vision quest）大结局。![白幻视变红幻视](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000185247.jpg)![幻视和他的两个孩子](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000185249.jpg)![幻视任务](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000185251.jpg)
 
 # 2026.11.12
 
@@ -127,7 +127,7 @@ sticky: 2
 
  今天下午上了算法课，结课作业要求还挺高，这老师把你所有想投机取巧的想法都堵死了，这老师整学生真有一手。。
 
- 中午吃了毕节小炒，三个人两个菜24元，现炒的，味道挺好吃的，已经吃过好几次了。![1794585784613](https://charerchou-imgbed.s3.bitiful.net/1794585784613.jpg)
+ 中午吃了毕节小炒，三个人两个菜24元，现炒的，味道挺好吃的，已经吃过好几次了。![中山园毕节小炒宫爆鸡丁+麻辣土豆片](https://charerchou-imgbed.s3.bitiful.net/1794585784613.jpg)
 
  给前面的blog插了点图，丰富一下内容。
 
@@ -141,11 +141,11 @@ sticky: 2
 
 # 2026.11.16
 
-昨天（2026.11.15）英雄联盟总决赛，醒的时候已经2：1了，看了一会，BLG直接3：1拿下了冠军。上次夺冠还是在2021年大一上学期，中间几年一直都有看，但始终没夺冠，看得还是很难受的。这次夺冠隔了5年，终于看爽了一次。![Screenshot_2026-11-15-08-02-06-728_tv.danmaku.bili](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-02-06-728_tv.danmaku.bili.jpg)
+昨天（2026.11.15）英雄联盟总决赛，醒的时候已经2：1了，看了一会，BLG直接3：1拿下了冠军。上次夺冠还是在2021年大一上学期，中间几年一直都有看，但始终没夺冠，看得还是很难受的。这次夺冠隔了5年，终于看爽了一次。![BLG夺冠](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-02-06-728_tv.danmaku.bili.jpg)
 
-![Screenshot_2026-11-15-08-02-09-446_tv.danmaku.bili](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-02-09-446_tv.danmaku.bili.jpg)
+![BLG夺冠](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-02-09-446_tv.danmaku.bili.jpg)
 
-![Screenshot_2026-11-15-08-03-21-041_tv.danmaku.bili](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-03-21-041_tv.danmaku.bili.jpg)
+![BLG夺冠](https://charerchou-imgbed.s3.bitiful.net/Screenshot_2026-11-15-08-03-21-041_tv.danmaku.bili.jpg)
 
 今天一天课，这会刚上台汇报完。
 
@@ -165,21 +165,21 @@ sticky: 2
 
 周五周六周日（11.20-11.22）在宿舍一边让AI改进代码，一边通关了塞尔达时之笛。真是一部好作品，自从2023年通关了塞尔达王国之泪以后好久没有这么沉浸地玩一款游戏了。时间穿越类型的作品剧情总是让人惆怅且充满遗憾。。
 
-![屏幕截图 2026-11-22 183612](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183612.png)
+![时之笛](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183612.png)
 
-![屏幕截图 2026-11-22 183619](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183619.png)
+![时之笛](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183619.png)
 
-![屏幕截图 2026-11-22 183626](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183626.png)
+![时之笛](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183626.png)
 
-![屏幕截图 2026-11-22 183651](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183651.png)
+![时之笛](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183651.png)
 
-![屏幕截图 2026-11-22 183708](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183708.png)
+![塞尔达吹响时之笛](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20183708.png)
 
-![屏幕截图 2026-11-22 184311](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184311.png)
+![时之神殿](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184311.png)
 
-![屏幕截图 2026-11-22 184344](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184344.png)
+![大师之剑](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184344.png)
 
-![屏幕截图 2026-11-22 184427](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184427.png)
+![塞尔达林克在过去的时间线重逢](https://charerchou-imgbed.s3.bitiful.net/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-22%20184427.png)
 
 最终boss战录像： [【时之笛：讨伐魔王拯救公主&海拉鲁-哔哩哔哩】](https://b23.tv/yChUFEC)
 
@@ -191,9 +191,9 @@ sticky: 2
 
 周三上午搞了一会现代化结课论文，论文内容和格式大概定了下来。中午去西区四食堂吃完饭后绕着学校逛了一大圈，和朋友打了打电话。天气不错，在明义楼旁边的广场坐了一会。
 
-![cdf12861e72db172b442c663d8785199](https://charerchou-imgbed.s3.bitiful.net/cdf12861e72db172b442c663d8785199.jpg)
+![明义楼旁广场](https://charerchou-imgbed.s3.bitiful.net/cdf12861e72db172b442c663d8785199.jpg)
 
-![61cd4882cc5d42d9021c2f5b19ea5ada](https://charerchou-imgbed.s3.bitiful.net/61cd4882cc5d42d9021c2f5b19ea5ada.jpg)
+![崇文楼门前小道](https://charerchou-imgbed.s3.bitiful.net/61cd4882cc5d42d9021c2f5b19ea5ada.jpg)
 
 晚上吃完饭在操场看台上坐了一会，回去太早也是在等AI生成。
 
@@ -211,4 +211,4 @@ sticky: 2
 
 ![锅包肉](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180203.jpg)![地三鲜](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180606.jpg)![尖椒干豆腐](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/IMG_20261207_180837.jpg)
 
-效果非常之好😋![](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189569.jpg)
+效果非常之好😋![博客在线控制台](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189569.jpg)
