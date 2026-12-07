@@ -202,7 +202,7 @@ html:not([data-theme='dark']) {
 
 /* ---------- 9. 控件悬停（鼠标放上去）也显示"选中"效果 ---------- */
 /* 翻页：悬停同当前页一样，给半透明白色圆角底 */
-.pagination > *:not(.space):hover,
+.pagination > *:not(.space):hover,\n.pagination > *:not(.space):active,
 #pagination .page-number:hover,
 #pagination .extend:hover,
 #pagination .prev:hover,
@@ -215,7 +215,7 @@ html:not([data-theme='dark']) {
 }
 
 /* 个人名片 Follow Me：悬停给半透明白底 + 主题色文字 */
-#card-info-btn:hover {
+#card-info-btn:hover,\n#card-info-btn:active {
   border-radius: 8px !important;
   background: rgba(255, 255, 255, .45) !important;
   color: var(--theme-color, #49b1f5) !important;
