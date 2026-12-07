@@ -69,17 +69,19 @@
       font-size: 13px;
       pointer-events: none;
     }
-    /* 图片等编辑器组件的卡片在手机上太高（展开后占满整屏），
+    /* 图片等编辑器组件的卡片在手机上太高（展开后占满整屏）：
        把字段区限制高度并可内部滚动，缩略图也限制大小，方便在卡片后点回正文 */
+    [data-lexical-editor="true"] .component.block.wrapper.expanded > .item-list,
     [data-lexical-editor="true"] .component.block.wrapper.expanded .fields {
-      max-height: 36vh;
+      max-height: 34vh;
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
+    [data-lexical-editor="true"] .component.block.wrapper.expanded > .item-list img,
     [data-lexical-editor="true"] .component.block.wrapper.expanded .fields img {
-      max-height: 112px;
-      width: auto;
+      max-height: 104px !important;
+      width: auto !important;
     }
     /* 卡片左右不要再贴边：缩到 88% 居中，两侧留出可点正文的空隙 */
     [data-lexical-editor="true"] .component.block.wrapper {
