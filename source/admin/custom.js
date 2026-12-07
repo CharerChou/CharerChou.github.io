@@ -81,6 +81,13 @@
       max-height: 112px;
       width: auto;
     }
+    /* 卡片左右不要再贴边：缩到 88% 居中，两侧留出可点正文的空隙 */
+    [data-lexical-editor="true"] .component.block.wrapper {
+      max-width: 88% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-sizing: border-box;
+    }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
       .jump-sheet-head button { color: #bbb; }
@@ -455,12 +462,55 @@
     else if (btn.dataset.jump === 'outline') openSheet();
   });
 
+  // ---------- 图片等组件卡片的折叠策略 ----------
+  // Sveltia 的内置组件默认展开；这里改成：打开文章时全部折叠，
+  // 只有刚插入的那张保持展开（方便马上填替代文本等）。
+  const seenComponents = new Set();
+  let sweepEditorEl = null;
+  let firstSweep = true;
+
+  const componentSweep = () => {
+    const editor = findBodyEditor();
+    if (!editor) {
+      sweepEditorEl = null;
+      return;
+    }
+    if (editor !== sweepEditorEl) {
+      // 换文章或编辑器重新挂载：重新开始，首次整理时全部折叠
+      sweepEditorEl = editor;
+      seenComponents.clear();
+      firstSweep = true;
+    }
+    const wrappers = [...editor.querySelectorAll('.component.block.wrapper[data-component-path]')];
+    if (!wrappers.length) return;
+    const newOnes = wrappers.filter((w) => !seenComponents.has(w.dataset.componentPath));
+    if (!newOnes.length) return;
+    newOnes.forEach((w) => seenComponents.add(w.dataset.componentPath));
+    const collapse = (w) => {
+      if (!w.classList.contains('expanded')) return;
+      const toggle = w.querySelector('button[aria-expanded="true"]');
+      if (toggle) toggle.click();
+    };
+    if (firstSweep) {
+      firstSweep = false;
+      wrappers.forEach(collapse);
+      return;
+    }
+    // 新插入的组件保留展开，其它已展开的折叠起来
+    const keep = new Set(newOnes);
+    wrappers.forEach((w) => {
+      if (!keep.has(w)) collapse(w);
+    });
+  };
+
   // ---------- 生命周期 ----------
   addEventListener('resize', refresh, { passive: true });
   addEventListener('scroll', refresh, { passive: true, capture: true });
-  new MutationObserver(() => { clearTimeout(refresh._t); refresh._t = setTimeout(refresh, 120); })
-    .observe(document.body, { childList: true, subtree: true });
-  setInterval(refresh, 700);
+  new MutationObserver(() => {
+    clearTimeout(refresh._t);
+    refresh._t = setTimeout(() => { refresh(); componentSweep(); }, 120);
+  }).observe(document.body, { childList: true, subtree: true });
+  setInterval(() => { refresh(); componentSweep(); }, 700);
 
   // Sveltia 重新渲染时保证按钮还在
   setInterval(() => {
