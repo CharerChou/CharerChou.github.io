@@ -175,14 +175,27 @@
   color: #000000 !important;
 }
 
-/* ---------- 8. 页面卡片：白色背景改成半透明白，并加一圈边界 ---------- */
+/* ---------- 8. 页面卡片：普通透明 + 模糊（毛玻璃效果），保留一圈边界 ---------- */
 html:not([data-theme='dark']) {
-  --card-bg: rgba(255, 255, 255, .72) !important;
+  --card-bg: transparent !important;
 }
 
 #recent-posts > .recent-post-item,
 #aside-content .card-widget,
-.layout > div:first-child:not(.recent-posts) {
-  border: 1px solid rgba(255, 255, 255, .62) !important;
+.layout > div:first-child:not(.recent-posts),
+.layout > .recent-posts .pagination {
+  background: transparent !important;
+  -webkit-backdrop-filter: blur(22px) saturate(.95) !important;
+  backdrop-filter: blur(22px) saturate(.95) !important;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
   box-shadow: none !important;
+}
+/* 不支持背景模糊的浏览器：退回一层很淡的半透明白，保证文字可读 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #recent-posts > .recent-post-item,
+  #aside-content .card-widget,
+  .layout > div:first-child:not(.recent-posts),
+  .layout > .recent-posts .pagination {
+    background: rgba(255, 255, 255, .55) !important;
+  }
 }
