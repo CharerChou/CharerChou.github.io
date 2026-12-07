@@ -1,4 +1,76 @@
-/* 页脚透明 */
+/* ============================================================
+ * 站点自定义样式（主题通过 inject.head 引入 /css/custom.css）
+ * ============================================================ */
+
+/* ---------- 1. 正文图片下方的“图片名” ---------- */
+#article-container .img-caption-wrap {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  text-align: center;
+}
+
+/* 图片可能被 fancybox 包了一层 <a>，所以用后代选择器 */
+#article-container .img-caption-wrap img {
+  display: block;
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+
+#article-container .img-caption-wrap > a {
+  display: block;
+  max-width: 100%;
+}
+
+#article-container .img-caption {
+  display: block;
+  margin-top: 4px;
+  color: var(--second-text-color, #858585);
+  font-size: 0.82em;
+  line-height: 1.4;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* ---------- 2. 页头（导航栏）：透明、无边界线 ---------- */
+#page-header.not-top-img #nav,
+#page-header.nav-fixed #nav,
+#page-header.nav-visible #nav,
+#nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+
+/* 页头自身也不要有分隔线/阴影 */
+#page-header {
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+
+/* ---------- 3. 页脚：与页头一致透明、无边界线 ---------- */
 #footer {
-    background: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-top: 0 !important;
+}
+
+/* 主题给页脚加过的深色半透明遮罩一并去掉 */
+#footer::before,
+#footer::after {
+  display: none !important;
+  background: none !important;
+}
+
+/* 背景透明后文字改成与页头导航一致的正文色，保证可读 */
+#footer-wrap,
+#footer-wrap a,
+#footer-wrap .footer-separator {
+  color: var(--font-color, #4c4948) !important;
+}
+
+#footer-wrap a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+  text-decoration: underline;
 }
