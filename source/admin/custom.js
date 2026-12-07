@@ -1,11 +1,12 @@
 /* 后台编辑器的"长文定位"工具（本站自加的增强，不属于 Sveltia CMS 本体）
- * - 右侧可拖动的滚动条（显示当前阅读位置百分比）
- * - 右下角：一键到顶 / 一键到底 / 文章大纲（按标题跳转，含"跳到正文"）
+ * - 右侧可拖动的滚动条（拖动即定位，显示百分比）
+ * - 右下角：一键到顶 / 文章大纲 / 一键到底
+ * - 大纲按标题层级折叠：默认只显示最外层标题，点箭头展开下一级，点标题跳转并高亮
  * 若 Sveltia 后续改版导致按钮位置不合适，改这里的样式即可，不影响文章数据。
  */
 (() => {
   const BAR_W = 14;
-  const state = { scroller: null, syncing: false };
+  const state = { scroller: null };
 
   const style = document.createElement('style');
   style.textContent = `
@@ -17,7 +18,6 @@
       padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.28);
       -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .jump-tools button:active { transform: scale(.94); }
-    .jump-tools button[disabled] { opacity: .35; }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
     .jump-bar-track { position: absolute; right: 3px; top: 0; bottom: 0; width: 5px;
@@ -33,26 +33,34 @@
     .jump-sheet-panel { width: 100%; max-width: 560px; max-height: 72vh; background: #fff;
       color: #222; border-radius: 16px 16px 0 0; display: flex; flex-direction: column;
       box-shadow: 0 -4px 24px rgba(0,0,0,.25); font: 15px/1.4 system-ui, sans-serif; }
-    .jump-sheet-head { display: flex; align-items: center; justify-content: space-between;
+    .jump-sheet-head { display: flex; align-items: center; gap: 10px;
       padding: 14px 16px 8px; border-bottom: 1px solid rgba(0,0,0,.08); }
-    .jump-sheet-head b { font-size: 15px; font-weight: 600; }
+    .jump-sheet-head b { font-size: 15px; font-weight: 600; flex: none; }
+    .jump-sheet-head .jump-count { flex: auto; font-size: 12px; color: #999; font-weight: 400; }
     .jump-sheet-head button { border: 0; background: transparent; font-size: 20px;
-      line-height: 1; padding: 4px 8px; cursor: pointer; color: #555; }
-    .jump-sheet-list { overflow: auto; padding: 6px 0 18px; -webkit-overflow-scrolling: touch; }
-    .jump-sheet-list button { display: block; width: 100%; text-align: left; border: 0;
-      background: transparent; padding: 11px 16px; font: inherit; color: #222; cursor: pointer; }
-    .jump-sheet-list button:active { background: rgba(0,0,0,.06); }
-    .jump-sheet-list .lv2 { padding-left: 32px; font-size: 14px; color: #333; }
-    .jump-sheet-list .lv3 { padding-left: 48px; font-size: 13.5px; color: #444; }
-    .jump-sheet-list .lv4 { padding-left: 64px; font-size: 13px; color: #555; }
-    .jump-sheet-list .sep { margin: 6px 16px; border-top: 1px solid rgba(0,0,0,.08); }
+      line-height: 1; padding: 4px 8px; cursor: pointer; color: #555; flex: none; }
+    .jump-sheet-list { overflow: auto; padding: 4px 0 20px; -webkit-overflow-scrolling: touch; }
+    .jump-row { display: flex; align-items: center; width: 100%; border: 0;
+      background: transparent; padding: 0 12px 0 0; font: inherit; color: inherit;
+      text-align: left; cursor: pointer; }
+    .jump-row .jump-caret { flex: none; width: 34px; height: 44px; line-height: 44px;
+      text-align: center; font-size: 11px; color: #888; transition: transform .15s ease; }
+    .jump-row .jump-label { flex: auto; padding: 11px 0; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .jump-row:active .jump-label { color: #2f6fed; }
+    .jump-node > .jump-row .jump-label { font-weight: 600; }
+    .jump-kids { padding-left: 18px; }
+    .jump-kids .jump-node > .jump-row .jump-label { font-weight: 400; font-size: 14px; }
+    .jump-kids .jump-kids .jump-node > .jump-row .jump-label { font-size: 13.5px; color: #444; }
+    .jump-empty { padding: 14px 16px; color: #888; font-size: 13px; }
     .jump-flash { outline: 3px solid #2f6fed !important; outline-offset: 2px;
       border-radius: 6px; transition: outline-color .2s ease; }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
-      .jump-sheet-list button { color: #eee; }
-      .jump-sheet-list .lv2, .jump-sheet-list .lv3, .jump-sheet-list .lv4 { color: #ccc; }
+      .jump-sheet-head button { color: #bbb; }
       .jump-sheet-head { border-bottom-color: rgba(255,255,255,.1); }
+      .jump-empty { color: #999; }
+      .jump-kids .jump-kids .jump-node > .jump-row .jump-label { color: #bbb; }
     }
   `;
   document.head.appendChild(style);
@@ -86,14 +94,14 @@
       return document.scrollingElement;
     }
     const all = [...document.querySelectorAll('div,main,section,article,form')]
-      .filter((el) => !el.closest('.jump-tools, .jump-sheet, .jump-bar'))
+      .filter((el) => !el.closest('.jump-tools, .jump-sheet, .jump-bar, .jump-pct'))
       .filter((el) => isScrollable(el) && isVisible(el));
     if (!all.length) return null;
     all.sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight));
     return all[0];
   };
 
-  // ---------- UI ----------
+  // ---------- 浮动按钮 + 进度条 ----------
   const tools = document.createElement('div');
   tools.className = 'jump-tools';
   tools.innerHTML = `
@@ -198,9 +206,8 @@
     const el = state.scroller;
     if (!el) return;
     const rect = bar.getBoundingClientRect();
-    const trackH = rect.height;
-    const y = Math.min(Math.max(event.clientY - rect.top, 0), trackH);
-    el.scrollTop = (y / trackH) * maxScroll(el);
+    const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
+    el.scrollTop = (y / rect.height) * maxScroll(el);
     syncBar();
   };
   const endDrag = (event) => {
@@ -216,22 +223,32 @@
   bar.addEventListener('pointerleave', (e) => { if (dragging && e.pointerType === 'mouse') endDrag(e); });
 
   // ---------- 大纲 ----------
+  // 只认正文里的标题：排除图片等编辑器组件内部的小标题/字段标签
+  const isContentHeading = (h) => {
+    if (!h.isContentEditable) return false;
+    if (h.closest('[contenteditable="false"]')) return false;
+    // Lexical 的正文标题是编辑根元素的直接子节点；组件内部的标签会嵌在更深的 div 里
+    const root = h.closest('[contenteditable="true"]');
+    if (!root || h.parentElement !== root) return false;
+    return true;
+  };
+
   const collectOutline = () => {
     const items = [];
     const push = (el, text, level) => {
       const t = (text || '').replace(/\s+/g, ' ').trim();
       if (t) items.push({ el, text: t, level });
     };
-    // 富文本模式：Lexical 渲染的标题元素
     document.querySelectorAll('[contenteditable="true"]').forEach((ed) => {
+      if (ed.closest('[contenteditable="false"]')) return;
       ed.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => {
-        push(h, h.textContent, Number(h.tagName[1]));
+        if (isContentHeading(h)) push(h, h.textContent, Number(h.tagName[1]));
       });
     });
     // 原始 Markdown 模式：CodeMirror 里以 # 开头的行
     if (!items.length) {
       document.querySelectorAll('.cm-line').forEach((line) => {
-        const m = (line.textContent || '').match(/^(#{1,4})\s+(.*)$/);
+        const m = (line.textContent || '').match(/^(#{1,6})\s+(.*)$/);
         if (m) push(line, m[2], m[1].length);
       });
     }
@@ -247,43 +264,75 @@
     setTimeout(refresh, 620);
   };
 
+  const escapeHtml = (s) =>
+    s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+
   const openSheet = () => {
     const outline = collectOutline();
-    const bodyEditor = document.querySelector('[contenteditable="true"]');
     const sheet = document.createElement('div');
     sheet.className = 'jump-sheet';
-    const rows = [
-      '<button type="button" data-act="top">回到页面顶部</button>',
-      bodyEditor ? '<button type="button" data-act="body">跳到正文开头</button>' : '',
-      '<button type="button" data-act="bottom">跳到页面末尾</button>',
-      '<div class="sep"></div>',
-      outline.length
-        ? outline.map((it, i) => `<button type="button" class="lv${Math.min(it.level, 4)}" data-i="${i}">${it.text.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c])}</button>`).join('')
-        : '<div style="padding:10px 16px;color:#888;font-size:13px">正文里还没有可用作跳转的标题（# 标题）</div>',
-    ].join('');
+
+    // 按级别建树，默认只展开最外层
+    const keyMap = new Map();
+    let seq = 0;
+    const roots = [];
+    const stack = [];
+    outline.forEach((it) => {
+      const node = { el: it.el, text: it.text, level: it.level, children: [] };
+      while (stack.length && stack[stack.length - 1].level >= node.level) stack.pop();
+      (stack.length ? stack[stack.length - 1].children : roots).push(node);
+      stack.push(node);
+    });
+
+    const renderNodes = (nodes) => nodes.map((node) => {
+      const key = 'n' + (seq++);
+      keyMap.set(key, node);
+      const hasKids = node.children.length > 0;
+      return `<div class="jump-node">
+        <button type="button" class="jump-row" data-key="${key}" data-kids="${hasKids ? 1 : 0}">
+          <span class="jump-caret">${hasKids ? '▸' : ''}</span>
+          <span class="jump-label">${escapeHtml(node.text)}</span>
+        </button>
+        ${hasKids ? `<div class="jump-kids" data-parent="${key}" hidden>${renderNodes(node.children)}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    const total = outline.length;
     sheet.innerHTML = `
       <div class="jump-sheet-panel" role="dialog" aria-label="文章大纲">
-        <div class="jump-sheet-head"><b>定位</b><button type="button" data-act="close" aria-label="关闭">✕</button></div>
-        <div class="jump-sheet-list">${rows}</div>
+        <div class="jump-sheet-head">
+          <b>定位</b>
+          <span class="jump-count">${total ? total + ' 个标题' : ''}</span>
+          <button type="button" data-act="close" aria-label="关闭">✕</button>
+        </div>
+        <div class="jump-sheet-list">
+          ${roots.length ? renderNodes(roots) : '<div class="jump-empty">正文里还没有 # 标题</div>'}
+        </div>
       </div>`;
     document.body.appendChild(sheet);
+
     const close = () => sheet.remove();
     sheet.addEventListener('click', (event) => {
       if (event.target === sheet) return close();
-      const btn = event.target.closest('button');
-      if (!btn) return;
-      const act = btn.dataset.act;
-      if (act === 'close') return close();
-      if (act === 'top') { scrollToEdge('top'); return close(); }
-      if (act === 'bottom') { scrollToEdge('bottom'); return close(); }
-      if (act === 'body') { jumpTo(bodyEditor); return close(); }
-      if (btn.dataset.i !== undefined) {
-        const item = outline[Number(btn.dataset.i)];
+      const row = event.target.closest('.jump-row');
+      if (row) {
+        const key = row.dataset.key;
+        const node = keyMap.get(key);
+        const kids = sheet.querySelector(`.jump-kids[data-parent="${key}"]`);
+        const caret = row.querySelector('.jump-caret');
+        // 点箭头：只展开/折叠；点标题文字：跳转并关闭
+        if (event.target.closest('.jump-caret') && kids) {
+          const willOpen = kids.hidden;
+          kids.hidden = !willOpen;
+          if (caret) caret.textContent = willOpen ? '▾' : '▸';
+          return;
+        }
         close();
-        if (item) jumpTo(item.el);
+        if (node) jumpTo(node.el);
         return;
       }
-      return close();
+      const closeBtn = event.target.closest('[data-act="close"]');
+      if (closeBtn) return close();
     });
   };
 
