@@ -55,6 +55,20 @@
     .jump-empty { padding: 14px 16px; color: #888; font-size: 13px; }
     .jump-flash { outline: 3px solid #2f6fed !important; outline-offset: 2px;
       border-radius: 6px; transition: outline-color .2s ease; }
+    /* 正文末尾的空段落（例如刚插入图片后）在手机上太矮、点不到光标：
+       放大它并加一句提示，用户一点就进入编辑 */
+    [data-lexical-editor="true"] > p:last-child:has(> br:only-child),
+    [data-lexical-editor="true"] > p:last-child:empty {
+      min-height: 56px;
+      position: relative;
+    }
+    [data-lexical-editor="true"] > p:last-child:has(> br:only-child)::after,
+    [data-lexical-editor="true"] > p:last-child:empty::after {
+      content: "点这里继续写…";
+      color: rgba(120,120,130,.6);
+      font-size: 13px;
+      pointer-events: none;
+    }
     @media (prefers-color-scheme: dark) {
       .jump-sheet-panel { background: #1e1f22; color: #eee; }
       .jump-sheet-head button { color: #bbb; }
@@ -105,6 +119,7 @@
   const tools = document.createElement('div');
   tools.className = 'jump-tools';
   tools.innerHTML = `
+    <button type="button" data-jump="newline" title="在末尾新起一段" aria-label="在末尾新起一段">＋</button>
     <button type="button" data-jump="top" title="回到顶部" aria-label="回到顶部">↑</button>
     <button type="button" data-jump="outline" title="文章大纲" aria-label="文章大纲">≡</button>
     <button type="button" data-jump="bottom" title="跳到末尾" aria-label="跳到末尾">↓</button>`;
@@ -336,12 +351,86 @@
     });
   };
 
+  // ---------- 在正文末尾新起一段（解决图片结尾点不到光标） ----------
+  const findBodyEditor = () => {
+    const editors = [...document.querySelectorAll('[contenteditable="true"]')]
+      .filter((el) => !el.closest('.jump-tools, .jump-sheet, .jump-bar, .jump-pct'))
+      .filter((el) => el.getBoundingClientRect().height > 80);
+    if (!editors.length) return null;
+    editors.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height);
+    return editors[0];
+  };
+
+  // 把光标放到正文最后，再向 Lexical 发一个 Enter（Lexical 会处理按键并在末尾新建段落）
+  const appendParagraph = () => {
+    const editor = findBodyEditor();
+    if (!editor) return;
+    const beforeCount = editor.children.length;
+    editor.focus({ preventScroll: true });
+
+    const placeCaretAtEnd = () => {
+      const sel = window.getSelection();
+      if (!sel) return false;
+      const last = editor.lastElementChild;
+      // 结尾是文字段落就放到段落末尾；结尾是图片等组件则放到编辑区末尾
+      const lastIsTextBlock = !!last && last.isContentEditable
+        && !last.querySelector('[contenteditable="false"], input, textarea');
+      const range = document.createRange();
+      if (lastIsTextBlock) {
+        range.selectNodeContents(last);
+      } else {
+        range.selectNodeContents(editor);
+      }
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    };
+
+    const fireEnter = () => {
+      const makeEvent = (type) => new KeyboardEvent(type, {
+        key: 'Enter',
+        code: 'Enter',
+        keyCode: 13,
+        which: 13,
+        bubbles: true,
+        cancelable: true,
+      });
+      editor.dispatchEvent(makeEvent('keydown'));
+      editor.dispatchEvent(makeEvent('keyup'));
+    };
+    const createdNewBlock = () => {
+      const el = editor.lastElementChild;
+      return !!el && el.isContentEditable && el.tagName === 'P' && !el.textContent.trim()
+        && editor.children.length > beforeCount;
+    };
+    // 等 focus 稳定后再放光标，再等 Lexical 把 DOM 选区同步进自己的状态，按键才不会被忽略
+    setTimeout(() => {
+      if (!placeCaretAtEnd()) return;
+      setTimeout(() => {
+        fireEnter();
+        setTimeout(() => {
+          if (!createdNewBlock()) {
+            placeCaretAtEnd();
+            setTimeout(fireEnter, 120);
+          }
+          setTimeout(() => {
+            const scroller = state.scroller || findScroller();
+            if (scroller) smoothScrollTo(scroller, maxScroll(scroller));
+            refresh();
+          }, 260);
+        }, 380);
+      }, 180);
+    }, 90);
+  };
+
   tools.addEventListener('click', (event) => {
     const btn = event.target.closest('button');
     if (!btn) return;
     refresh();
     if (btn.dataset.jump === 'top') scrollToEdge('top');
     else if (btn.dataset.jump === 'bottom') scrollToEdge('bottom');
+    else if (btn.dataset.jump === 'newline') appendParagraph();
     else if (btn.dataset.jump === 'outline') openSheet();
   });
 
@@ -369,5 +458,6 @@
     edge: scrollToEdge,
     jump: jumpTo,
     outline: collectOutline,
+    appendParagraph,
   };
 })();
