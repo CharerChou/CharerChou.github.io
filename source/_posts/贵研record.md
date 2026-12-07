@@ -1,7 +1,8 @@
 ---
 title: 贵研record
 date: 2026-11-05 09:04:29
-tags: postgraduate life record
+tags:
+  - postgraduate life record
 cover: https://charerchou-imgbed.s3.bitiful.net/1793841067599.jpg
 sticky: 2
 ---
@@ -197,3 +198,7 @@ sticky: 2
 今天（11.26）上午把晚上要交的论文的打印版搞了出来，中午和室友在四食堂吃完饭后沿着昨天的路走了一圈。下午本来想继续搞我的课题项目，但是集群一直被占，只能做一些不需要GPU的东西。
 
 晚上回来吃完饭顺便打印了论文，这会在上课。
+
+# 2026.12.07
+
+这会把博客搞成了线上部署，看看效果如何
