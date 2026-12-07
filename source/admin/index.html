@@ -8,8 +8,12 @@
   </head>
   <body>
     <!-- Sveltia CMS 前端已内置在本目录（当前网络下 unpkg 不可达，不能走 CDN）。
-         升级时把 @sveltia/cms 的 dist/sveltia-cms.js、dist/chunks/、locales/zh-CN.json
-         重新拷进来，并把本目录下 sveltia-cms.js 里的 unpkg locales 地址改回 ./locales。 -->
+         升级步骤：把 @sveltia/cms 的 dist/sveltia-cms.js、dist/chunks/、locales/zh-CN.json
+         重新拷进来，然后对本目录的 sveltia-cms.js 做三处修改：
+         1) unpkg 的 locales 地址 -> ./locales
+         2) 4 个 cdn.jsdelivr.net 字体地址 -> ./fonts/（字体文件在 fonts/ 目录）
+         3) aws_s3 的 apiKeyPattern 由 /^[A-Za-z0-9/+=]{40,}$/ 放宽成 /^[\x21-\x7e]{16,}$/
+            （缤纷云等第三方 S3 兼容服务的 Secret Key 不是 40 位 base64，否则输入框不会自动提交） -->
     <script src="./sveltia-cms.js"></script>
   </body>
 </html>
