@@ -692,3 +692,28 @@ html:not([data-theme='dark']) {
 .article-meta-wrap .far {
   color: rgba(255, 255, 255, .66) !important;
 }
+
+/* ---------- 27. 首页中间"CharerChou"：透黑 → 透白 + 尽可能粗 ---------- */
+#page-header.full_page #site-title {
+  color: rgba(255, 255, 255, .88) !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+  letter-spacing: .5px !important;
+  -webkit-text-stroke: .5px rgba(255, 255, 255, .75);
+}
+
+/* 内页（标签/时间轴）的页头标题保持原来的透黑风格不变 */
+#page-header.not-home-page #site-title,
+#page-header.not-home-page .page-title,
+#page-header.not-home-page #page-site-info h1,
+#page-header.not-home-page #page-site-info .page-title,
+#page-header.not-top-img #site-title,
+#page-header.not-top-img .page-title,
+#page-header.not-top-img #page-site-info h1,
+#page-header.not-top-img #page-site-info .page-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  letter-spacing: .5px !important;
+  -webkit-text-stroke: 0 !important;
+}
