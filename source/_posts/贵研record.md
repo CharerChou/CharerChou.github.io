@@ -228,3 +228,9 @@ sticky: 2
 早上来工位了，早上准备骑车子的时候，发现车子被动了，还被扔到和其他车子堆在一起。。座也歪了😡![车子被随便乱扔](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189584_1_0_5321185.jpg)
 
 打印了六级准考证和学校要交的材料。
+
+前段时间买了一条大四买过的裤子，瘦了所以买了M码，结果裤腿还是长，今晚重新化身裁缝缩了缩裤腿，效果不赖😎
+
+![没顶针，用paper rings代替（正好Tayor的歌）](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189638_1_0_4015023.jpg)
+
+![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
