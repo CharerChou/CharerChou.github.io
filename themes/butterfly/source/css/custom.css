@@ -709,3 +709,23 @@ html:not([data-theme='dark']) {
   letter-spacing: .5px !important;
   -webkit-text-stroke: .5px rgba(255, 255, 255, .72);
 }
+
+/* ---------- 28. 时间轴/标签/分类页里的日期等图标：改成和旁边文字一样的颜色 ---------- */
+#archive .article-sort-item i,
+#archive .article-sort-item .post-meta i,
+#archive .post-meta i,
+#archive .article-sort-item time i,
+#tag .post-meta i,
+#category .post-meta i,
+.article-sort-item .post-meta i {
+  color: inherit !important;
+}
+
+/* 时间轴条目的"日历图标 + 日期"同色 */
+#archive .article-sort-item-time,
+#archive .article-sort-item-time i,
+#archive .article-sort-item-time time,
+.article-sort-item-time i,
+.article-sort-item-time time {
+  color: rgba(255, 255, 255, .92) !important;
+}
