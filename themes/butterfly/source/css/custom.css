@@ -707,7 +707,7 @@ html:not([data-theme='dark']) {
   font-weight: 900 !important;
   text-shadow: none !important;
   letter-spacing: .5px !important;
-  -webkit-text-stroke: .5px rgba(255, 255, 255, .72);
+  -webkit-text-stroke: .5px rgba(255, 255, 255, .85);
 }
 
 /* ---------- 28. 时间轴/标签/分类页里的日期等图标：改成和旁边文字一样的颜色 ---------- */
