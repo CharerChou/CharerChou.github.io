@@ -619,3 +619,49 @@ html:not([data-theme='dark']) {
   color: #ffffff !important;
   text-decoration: underline !important;
 }
+
+/* ---------- 23. 目录（TOC）选中项：蓝绿高亮 → 半透明白（卡片是深色玻璃） ---------- */
+#card-toc .toc-link {
+  color: rgba(255, 255, 255, .86) !important;
+}
+
+#card-toc .toc-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, .10) !important;
+  border-radius: 4px;
+}
+
+#card-toc .toc-link.active {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
+  border-radius: 4px;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, .75) !important;
+}
+
+#card-toc .toc-percentage,
+#card-toc .toc-percentage * {
+  color: rgba(255, 255, 255, .70) !important;
+}
+
+/* ---------- 24. 版权声明卡片：蓝色文字改白色 ---------- */
+#post .post-copyright,
+#post .post-copyright *,
+#post .post-copyright-meta {
+  color: rgba(255, 255, 255, .90) !important;
+}
+
+#post .post-copyright a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+#post .post-copyright .post-copyright-meta i {
+  color: rgba(255, 255, 255, .70) !important;
+}
+
+/* ---------- 25. 归档页"文章总览"下的小横线：淡蓝 → 透明白 ---------- */
+.article-sort-title::after,
+#archive .article-sort-title::after {
+  background: rgba(255, 255, 255, .55) !important;
+}
