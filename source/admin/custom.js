@@ -72,12 +72,20 @@
     /* ===== 图片等编辑器组件卡片：默认紧凑（缩略图 + 标题），点一下才展开字段 ===== */
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
+      display: block !important;
       width: 88% !important;
       max-width: 88% !important;
-      margin-left: 6% !important;
-      margin-right: 0 !important;
+      margin: 10px auto !important;
       box-sizing: border-box;
       vertical-align: top;
+      clear: both !important;
+    }
+    /* 收起时卡片宽度贴合标题长度（标题过长则省略号，最宽 88%）；展开时占 88% 方便编辑字段 */
+    [data-lexical-editor="true"] .component.wrapper.jump-compact {
+      width: -moz-fit-content !important;
+      width: fit-content !important;
+      max-width: 88% !important;
+      min-width: 150px !important;
     }
     /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
@@ -147,7 +155,8 @@
       flex: 1 1 auto !important;
       width: auto !important;
       min-width: 0 !important;
-      max-width: 100% !important;
+      /* 右侧给 × 按钮留出位置，省略号不会盖住它 */
+      max-width: calc(100% - 46px) !important;
       overflow: hidden !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .header .end {
@@ -613,6 +622,21 @@
     }
   };
 
+  // ---------- 点击图片卡片之外的空白处：自动收起已展开的卡片 ----------
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const editor = findBodyEditor();
+    if (!editor || !editor.contains(target)) return;
+    // 点在卡片内部（标题栏/字段区）不收起，交给卡片自己的逻辑
+    if (target.closest('.component.wrapper')) return;
+    const expanded = editor.querySelectorAll('.component.wrapper:not(.jump-compact)');
+    if (!expanded.length) return;
+    expanded.forEach((w) => {
+      w.classList.add('jump-compact');
+      ensureHeader(w);
+    });
+  });
   // ---------- 生命周期 ----------
   addEventListener('resize', refresh, { passive: true });
   addEventListener('scroll', refresh, { passive: true, capture: true });
