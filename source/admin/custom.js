@@ -135,6 +135,46 @@
       line-height: 1.3;
       color: var(--sui-secondary-foreground-color, #666);
     }
+    /* 标题栏防溢出：标题太长时允许收缩显示省略号，右侧的 × 永远留在卡片里 */
+    [data-lexical-editor="true"] .component.wrapper > .header {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      min-width: 0 !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .start,
+    [data-lexical-editor="true"] .component.wrapper > .header .center {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .end {
+      flex: 0 0 auto !important;
+      margin-left: auto !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .start > *,
+    [data-lexical-editor="true"] .component.wrapper > .header .center > * {
+      min-width: 0 !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .start span,
+    [data-lexical-editor="true"] .component.wrapper > .header .center span {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    .jump-headtext {
+      flex: 1 1 auto !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
     /* 展开后的字段区限高，内部滚动 */
     [data-lexical-editor="true"] .component.wrapper:not(.jump-compact).expanded > .item-list {
       max-height: 40vh;
@@ -531,6 +571,12 @@
     if (props.src && thumb.getAttribute('src') !== props.src) thumb.src = props.src;
     const label = getLabel(props);
     if (text.textContent !== label) text.textContent = label;
+    if (text.title !== label) text.title = label;
+    // 防止长标题留下过宽的固定尺寸，把右侧删除按钮挤出卡片（改短后也能自动恢复）
+    start.style.removeProperty('width');
+    start.style.removeProperty('max-width');
+    header.style.removeProperty('width');
+    header.style.removeProperty('max-width');
   };
 
   const componentSweep = () => {
