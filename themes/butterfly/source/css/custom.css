@@ -412,3 +412,125 @@ html:not([data-theme='dark']) {
   letter-spacing: .5px !important;
   text-shadow: none !important;
 }
+
+/* ---------- 17. 手机端侧边菜单：模糊透黑（与卡片同材质） ---------- */
+#sidebar-menus {
+  background: rgba(16, 18, 24, .28) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.1) !important;
+  backdrop-filter: blur(22px) saturate(1.1) !important;
+  border-left: 1px solid rgba(255, 255, 255, .18) !important;
+  color: #ffffff !important;
+}
+
+#sidebar-menus .site-data .headline {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+#sidebar-menus .site-data .length-num,
+#sidebar-menus .menus_item a,
+#sidebar-menus .menus_item .site-page,
+#sidebar-menus .site-page i,
+#sidebar-menus .sidebar-menu-item a {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+#sidebar-menus .menus_item a:hover,
+#sidebar-menus .sidebar-menu-item a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+#sidebar-menus hr {
+  border-top-color: rgba(255, 255, 255, .18) !important;
+}
+
+/* ---------- 18. 搜索弹窗：模糊透黑 ---------- */
+.search-dialog {
+  background: rgba(16, 18, 24, .52) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.1) !important;
+  backdrop-filter: blur(22px) saturate(1.1) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35) !important;
+}
+
+.search-nav {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+}
+
+.search-dialog-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.search-close-button,
+.search-close-button i {
+  color: rgba(255, 255, 255, .85) !important;
+}
+
+.search-dialog hr {
+  border-top-color: rgba(255, 255, 255, .15) !important;
+}
+
+.local-search-box--input {
+  background: rgba(255, 255, 255, .10) !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.local-search-box--input::placeholder {
+  color: rgba(255, 255, 255, .55) !important;
+}
+
+#local-search-input i,
+.local-search-box i {
+  color: rgba(255, 255, 255, .8) !important;
+}
+
+#local-search-results,
+#local-search-results * {
+  color: rgba(255, 255, 255, .90) !important;
+}
+
+#local-search-results .search-result-title,
+#local-search-results a.search-result-title {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+#local-search-results a.search-result-title:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+#local-search-results .search-keyword {
+  color: #8ecdfa !important;
+  background: transparent !important;
+}
+
+#local-search-results .local-search__hit-item {
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+}
+
+/* ---------- 19. 导航栏文字与首页统一：白色、加粗、无阴影 ---------- */
+#nav #site-name,
+#nav #site-name a,
+#nav a,
+#nav .site-page,
+#nav #toggle-menu,
+#nav #search-button,
+#nav .nav-button {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- 20. 菜单/搜索的遮罩调淡，玻璃面板才会显得更透 ---------- */
+#menu-mask {
+  background: rgba(0, 0, 0, .30) !important;
+}
+
+#search-mask {
+  background: rgba(0, 0, 0, .30) !important;
+}
