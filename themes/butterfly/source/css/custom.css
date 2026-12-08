@@ -567,3 +567,55 @@ html:not([data-theme='dark']) {
   scrollbar-width: thin;
   scrollbar-color: rgba(16, 18, 24, .38) transparent;
 }
+
+/* ---------- 22. 全站去蓝色：分隔线、导航选中条、文本选中、搜索/版权等细节统一成中性/透黑风格 ---------- */
+/* 分隔线（hr + 剪刀图标）：蓝 → 半透明白 */
+html:not([data-theme='dark']) {
+  --hr-border: rgba(255, 255, 255, .26) !important;
+  --hr-before-color: rgba(255, 255, 255, .55) !important;
+}
+
+/* 导航菜单选中/悬停那条下划线：蓝 → 透黑 */
+#nav .site-page:not(.child)::after,
+#menus .site-page:not(.child)::after {
+  background-color: rgba(16, 18, 24, .55) !important;
+}
+
+/* 文字选中：蓝绿 → 透黑（白字） */
+::selection {
+  background: rgba(16, 18, 24, .55) !important;
+  color: #ffffff !important;
+}
+
+::-moz-selection {
+  background: rgba(16, 18, 24, .55) !important;
+  color: #ffffff !important;
+}
+
+/* 搜索弹窗：导航底色/加载图标/结果小圆点 */
+.search-nav,
+.search-nav .search-dialog-title,
+#loading-status,
+#loading-status i {
+  color: #ffffff !important;
+}
+
+.local-search__hit-item::before {
+  border-color: rgba(255, 255, 255, .6) !important;
+}
+
+/* 版权卡片的图标 */
+.post-copyright::before {
+  color: rgba(255, 255, 255, .6) !important;
+}
+
+/* 文章页页头兜底底色：蓝 → 透明 */
+#page-header.post-bg {
+  background-color: transparent !important;
+}
+
+/* 页脚链接悬停：蓝 → 白色下划线 */
+#footer-wrap a:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
