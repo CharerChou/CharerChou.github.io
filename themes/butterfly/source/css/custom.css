@@ -665,3 +665,30 @@ html:not([data-theme='dark']) {
 #archive .article-sort-title::after {
   background: rgba(255, 255, 255, .55) !important;
 }
+
+/* ---------- 26. 侧栏归档/分类悬停底色、标签云悬停、文章元信息图标：统一白色系 ---------- */
+html:not([data-theme='dark']) {
+  --text-bg-hover: rgba(255, 255, 255, .16) !important;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border-radius: 4px;
+}
+
+#aside-content .card-archives ul.card-archive-list > .card-archive-list-item a:hover,
+#aside-content .card-categories ul.card-category-list > .card-category-list-item a:hover {
+  color: #ffffff !important;
+  border-radius: 4px;
+}
+
+/* 文章列表中"发表于"左侧的日历等图标：改成和文字同样的颜色 */
+#recent-posts .article-meta-wrap i,
+#recent-posts .article-meta-wrap .fas,
+#recent-posts .article-meta-wrap .far,
+.article-meta-wrap i,
+.article-meta-wrap .fas,
+.article-meta-wrap .far {
+  color: rgba(255, 255, 255, .66) !important;
+}
