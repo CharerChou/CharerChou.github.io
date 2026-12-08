@@ -534,3 +534,36 @@ html:not([data-theme='dark']) {
 #search-mask {
   background: rgba(0, 0, 0, .30) !important;
 }
+
+/* ---------- 21. 浏览器滚动条：改成与卡片一致的透黑，去掉蓝色滑块和上下箭头 ---------- */
+*::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(16, 18, 24, .38) !important;
+  border-radius: 6px !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 18, 24, .55) !important;
+}
+
+/* 上下箭头按钮：隐藏掉，避免出现蓝色小块 */
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 18, 24, .38) transparent;
+}
