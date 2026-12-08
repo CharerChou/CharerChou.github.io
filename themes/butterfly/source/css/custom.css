@@ -241,10 +241,10 @@ html:not([data-theme='dark']) {
   background: rgba(16, 18, 24, .38) !important;
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
-/* ---------- 10. 首页 banner 上的三个社交图标：与中间标题同色（黑色），不加悬停底色 ---------- */
+/* ---------- 10. 首页 banner 上的三个社交图标：改成和顶部导航一样的白色，不加悬停底色 ---------- */
 #page-header.full_page #site_social_icons .social-icon,
 #page-header.full_page #site_social_icons .social-icon i {
-  color: #000000 !important;
+  color: #ffffff !important;
   text-shadow: none !important;
   background: transparent !important;
 }
