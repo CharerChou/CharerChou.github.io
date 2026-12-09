@@ -610,8 +610,8 @@
   const ensureHeader = (w) => {
     const path = compPath(w);
     const compact = w.classList.contains('jump-compact');
-    // 收起时字段区在屏幕外，读取字段很昂贵：只在展开状态读取并更新缓存
-    if (!compact) {
+    // 展开态每次都读；收起态只在没有缓存时读一次（保证缩略图/标题能加载出来，又不会反复扫描）
+    if (!compact || !compactCache.has(path)) {
       const props = readImageProps(w);
       if (props.src || props.alt) compactCache.set(path, props);
     }
@@ -647,6 +647,15 @@
     }
     chev.textContent = compact ? '▸' : '▾';
     if (props.src && thumb.getAttribute('src') !== props.src) thumb.src = props.src;
+    // 缩略图加载不出来就隐藏它，至少把标题文字显示出来
+    thumb.style.display = props.src ? '' : 'none';
+    if (!thumb.dataset.jumpHooked) {
+      thumb.dataset.jumpHooked = '1';
+      thumb.addEventListener('error', () => { thumb.style.display = 'none'; });
+      thumb.addEventListener('load', () => {
+        if (thumb.getAttribute('src')) thumb.style.display = '';
+      });
+    }
     const label = getLabel(props);
     if (text.textContent !== label) text.textContent = label;
     if (text.title !== label) text.title = label;
