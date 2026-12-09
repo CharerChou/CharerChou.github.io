@@ -80,12 +80,10 @@
       vertical-align: top;
       clear: both !important;
     }
-    /* 收起时卡片宽度贴合标题长度（标题过长则省略号，最宽 88%）；展开时占 88% 方便编辑字段 */
+    /* 所有图片卡片统一宽度（88%），长度一致；标题过长时省略号正好收在 × 左边 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
-      width: -moz-fit-content !important;
-      width: fit-content !important;
+      width: 88% !important;
       max-width: 88% !important;
-      min-width: 150px !important;
     }
     /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
