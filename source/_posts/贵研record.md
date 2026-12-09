@@ -233,4 +233,6 @@ sticky: 2
 
 ![没顶针，用paper rings代替（正好Tayor的歌）](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189638_1_0_4015023.jpg)
 
-![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
+# ![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)2026.12.09
+
+这段时间一直在练六级听力，感觉还是不要给自己太大压力吧，反正都已经过了，没人会问你考了多少分。。放下没必要的执念吧😶
