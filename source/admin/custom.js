@@ -73,17 +73,27 @@
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
       display: block !important;
-      width: 58% !important;
-      max-width: 58% !important;
+      width: 62% !important;
+      max-width: 62% !important;
       margin: 10px auto !important;
       box-sizing: border-box;
       vertical-align: top;
       clear: both !important;
     }
-    /* 所有图片卡片统一宽度（58%），统一且更短；标题过长时省略号正好收在 × 左边 */
+    /* 收起时：所有卡片统一宽度（62%），统一且更短；标题过长时省略号正好收在 × 左边 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
-      width: 58% !important;
-      max-width: 58% !important;
+      width: 62% !important;
+      max-width: 62% !important;
+    }
+    /* 展开时：恢复到 88% 宽，里面的字段排版才正常 */
+    [data-lexical-editor="true"] .component.wrapper:not(.jump-compact) {
+      width: 88% !important;
+      max-width: 88% !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .item-list {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
     /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
@@ -142,48 +152,46 @@
       color: var(--sui-secondary-foreground-color, #666);
     }
     /* 标题栏防溢出：标题太长时允许收缩显示省略号，右侧的 × 永远留在卡片里 */
+    /* 图片卡片标题栏：完全自定义布局，不依赖 Sveltia 内部结构，标题能用到 × 左边的全部宽度 */
     [data-lexical-editor="true"] .component.wrapper > .header {
-      display: flex !important;
-      align-items: center !important;
-      flex-wrap: nowrap !important;
-      min-width: 0 !important;
+      position: relative !important;
+      display: block !important;
+      height: 46px !important;
+      min-height: 46px !important;
+      box-sizing: border-box !important;
+      padding: 6px 10px !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .header .start {
-      flex: 1 1 auto !important;
-      width: auto !important;
-      min-width: 0 !important;
-      /* 右侧给 × 按钮留出位置，省略号不会盖住它 */
-      max-width: calc(100% - 46px) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: calc(100% - 44px) !important;
+      max-width: none !important;
+      height: 100% !important;
       overflow: hidden !important;
+    }
+    /* 隐藏 Sveltia 自带的标题/中间区/其它按钮，只保留我们注入的箭头、缩略图、标题 */
+    [data-lexical-editor="true"] .component.wrapper > .header .start > *:not(.jump-chev):not(.jump-thumb):not(.jump-headtext) {
+      display: none !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .header .center {
-      flex: 0 1 auto !important;
-      min-width: 0 !important;
-      overflow: hidden !important;
-    }
-    [data-lexical-editor="true"] .component.wrapper > .header .center:empty {
       display: none !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .header .end {
-      flex: 0 0 auto !important;
-      margin-left: auto !important;
+      position: absolute !important;
+      right: 8px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
       display: flex !important;
       align-items: center !important;
+      margin: 0 !important;
     }
-    [data-lexical-editor="true"] .component.wrapper > .header .start > *,
-    [data-lexical-editor="true"] .component.wrapper > .header .center > * {
-      min-width: 0 !important;
-    }
-    [data-lexical-editor="true"] .component.wrapper > .header .start span,
-    [data-lexical-editor="true"] .component.wrapper > .header .center span {
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      white-space: nowrap !important;
-    }
+    .jump-chev { flex: none !important; }
+    .jump-thumb { flex: none !important; }
     .jump-headtext {
       flex: 1 1 auto !important;
-      max-width: 100% !important;
       min-width: 0 !important;
+      max-width: none !important;
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       white-space: nowrap !important;
