@@ -73,17 +73,17 @@
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
       display: block !important;
-      width: 88% !important;
-      max-width: 88% !important;
+      width: 72% !important;
+      max-width: 72% !important;
       margin: 10px auto !important;
       box-sizing: border-box;
       vertical-align: top;
       clear: both !important;
     }
-    /* 所有图片卡片统一宽度（88%），长度一致；标题过长时省略号正好收在 × 左边 */
+    /* 所有图片卡片统一宽度（72%），统一且更短；标题过长时省略号正好收在 × 左边 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
-      width: 88% !important;
-      max-width: 88% !important;
+      width: 72% !important;
+      max-width: 72% !important;
     }
     /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
