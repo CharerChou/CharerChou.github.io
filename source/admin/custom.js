@@ -6,7 +6,20 @@
  */
 (() => {
   const BAR_W = 14;
-  const state = { scroller: null };
+  const state = { scroller: null, editor: null };
+
+  // 滚动等高频事件节流到"每帧最多一次"，避免平板上反复强制布局导致卡顿
+  const rafThrottle = (fn) => {
+    let pending = false;
+    return (...args) => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        fn(...args);
+      });
+    };
+  };
 
   const style = document.createElement('style');
   style.textContent = `
@@ -239,7 +252,13 @@
     return null;
   };
 
-  const findScroller = () => {
+  // 找滚动容器：优先复用上一次找到的元素。完整扫描要遍历并测量页面上所有 div，非常昂贵，
+  // 只有在强制刷新（结构变化/尺寸变化）时才重新扫描。
+  const findScroller = (force = false) => {
+    if (!force) {
+      const cached = state.scroller;
+      if (cached && cached.isConnected) return cached;
+    }
     const active = document.activeElement;
     const fromFocus = active && active !== document.body ? scrollableAncestor(active) : null;
     if (fromFocus) return fromFocus;
@@ -300,9 +319,8 @@
     }, 480);
   };
 
-  const syncBar = () => {
-    const el = state.scroller;
-    // 只在编辑界面（有正文编辑器）显示这些控件；弹窗打开时也隐藏
+  // 控件显隐：属于"结构性"检查，只在刷新时做，不在每帧滚动里做
+  const updateControlsVisibility = () => {
     const inEditor = !!findBodyEditor();
     const modalOpen = [...document.querySelectorAll('dialog[open]')]
       .some((dialog) => !dialog.closest('.jump-sheet') && dialog.getBoundingClientRect().height > 0);
@@ -313,36 +331,48 @@
       return;
     }
     tools.style.display = 'flex';
+    const el = state.scroller;
     if (!el || !el.isConnected || maxScroll(el) < 40) {
       bar.style.display = 'none';
       pct.style.display = 'none';
       return;
     }
     bar.style.display = 'block';
+  };
+
+  // 进度条位置：只读当前滚动位置，滚动时每帧最多执行一次
+  const syncBar = () => {
+    const el = state.scroller;
+    if (!el || !el.isConnected || bar.style.display === 'none') return;
     const trackH = bar.clientHeight;
+    if (!trackH) return;
+    const max = maxScroll(el);
     const ratio = el.clientHeight / el.scrollHeight;
     const h = Math.max(44, Math.round(trackH * ratio));
-    const top = Math.round((trackH - h) * (el.scrollTop / maxScroll(el)));
+    const top = Math.max(0, Math.min(trackH - h, Math.round((trackH - h) * (el.scrollTop / (max || 1)))));
     thumb.style.height = h + 'px';
     thumb.style.top = top + 'px';
     if (pct.style.display !== 'none') {
-      const p = Math.round((el.scrollTop / maxScroll(el)) * 100);
-      pct.textContent = p + '%';
+      pct.textContent = Math.round((el.scrollTop / (max || 1)) * 100) + '%';
       pct.style.top = top + h / 2 + 'px';
     }
   };
 
+  const scheduleBarSync = rafThrottle(syncBar);
+
   const bind = (el) => {
     if (state.scroller === el) return;
-    if (state.scroller) state.scroller.removeEventListener('scroll', syncBar);
+    if (state.scroller) state.scroller.removeEventListener('scroll', scheduleBarSync);
     state.scroller = el;
-    if (el) el.addEventListener('scroll', syncBar, { passive: true });
+    if (el) el.addEventListener('scroll', scheduleBarSync, { passive: true });
   };
 
-  const refresh = () => {
-    const el = findScroller();
+  const refresh = (force = false) => {
+    if (force) state.editor = null;
+    const el = findScroller(force);
     if (el !== state.scroller) bind(el);
-    syncBar();
+    updateControlsVisibility();
+    scheduleBarSync();
   };
 
   const scrollToEdge = (where) => {
@@ -370,7 +400,7 @@
     const rect = bar.getBoundingClientRect();
     const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
     el.scrollTop = (y / rect.height) * maxScroll(el);
-    syncBar();
+    scheduleBarSync();
   };
   const endDrag = (event) => {
     if (!dragging) return;
@@ -499,13 +529,19 @@
   };
 
   // ---------- 找正文编辑器（用于显示/隐藏工具、读取组件卡片内容） ----------
-  const findBodyEditor = () => {
+  // 正文编辑器元素：缓存起来，避免每次刷新都全量查询 + 逐个测量（平板上很贵）
+  const findBodyEditor = (force = false) => {
+    if (!force) {
+      const cached = state.editor;
+      if (cached && cached.isConnected) return cached;
+    }
     const editors = [...document.querySelectorAll('[contenteditable="true"]')]
       .filter((el) => !el.closest('.jump-tools, .jump-sheet, .jump-bar, .jump-pct'))
       .filter((el) => el.getBoundingClientRect().height > 80);
-    if (!editors.length) return null;
-    editors.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height);
-    return editors[0];
+    state.editor = editors.length
+      ? editors.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0]
+      : null;
+    return state.editor;
   };
 
   tools.addEventListener('click', (event) => {
@@ -533,12 +569,15 @@
     .find((el) => (el.getAttribute('data-key-path') || '').endsWith(`:${name}`));
 
   const readImageProps = (w) => {
-    const srcEl = fieldEl(w, 'src');
+    // 一次查询拿到所有字段，避免每个字段都全量扫描一遍（平板上差别很大）
+    const fields = [...w.querySelectorAll('.item-list [data-key-path]')];
+    const field = (name) => fields.find((el) => (el.getAttribute('data-key-path') || '').endsWith(`:${name}`));
+    const srcEl = field('src');
     const img = srcEl?.querySelector('img[src]');
     const src = img?.getAttribute('src')
       || (srcEl?.textContent || '').match(/https?:\/\/[^\s"']+/)?.[0]
       || '';
-    const val = (name) => (fieldEl(w, name)?.querySelector('input, textarea, select')?.value || '').trim();
+    const val = (name) => (field(name)?.querySelector('input, textarea, select')?.value || '').trim();
     return { src, alt: val('alt'), title: val('title'), caption: val('caption') };
   };
 
@@ -553,8 +592,9 @@
 
   const ensureHeader = (w) => {
     const path = compPath(w);
-    const fieldsReady = !!w.querySelector('.item-list [data-key-path]');
-    if (fieldsReady) {
+    const compact = w.classList.contains('jump-compact');
+    // 收起时字段区在屏幕外，读取字段很昂贵：只在展开状态读取并更新缓存
+    if (!compact) {
       const props = readImageProps(w);
       if (props.src || props.alt) compactCache.set(path, props);
     }
@@ -588,17 +628,16 @@
         toggleCompact(wrap);
       });
     }
-    const compact = w.classList.contains('jump-compact');
     chev.textContent = compact ? '▸' : '▾';
     if (props.src && thumb.getAttribute('src') !== props.src) thumb.src = props.src;
     const label = getLabel(props);
     if (text.textContent !== label) text.textContent = label;
     if (text.title !== label) text.title = label;
     // 防止长标题留下过宽的固定尺寸，把右侧删除按钮挤出卡片（改短后也能自动恢复）
-    start.style.removeProperty('width');
-    start.style.removeProperty('max-width');
-    header.style.removeProperty('width');
-    header.style.removeProperty('max-width');
+    if (start.style.width) start.style.removeProperty('width');
+    if (start.style.maxWidth) start.style.removeProperty('max-width');
+    if (header.style.width) header.style.removeProperty('width');
+    if (header.style.maxWidth) header.style.removeProperty('max-width');
   };
 
   const componentSweep = () => {
@@ -651,13 +690,27 @@
     });
   });
   // ---------- 生命周期 ----------
-  addEventListener('resize', refresh, { passive: true });
-  addEventListener('scroll', refresh, { passive: true, capture: true });
-  new MutationObserver(() => {
+  addEventListener('resize', () => refresh(true), { passive: true });
+  // 滚动只更新进度条（每帧最多一次）；找容器、控件显隐这些昂贵操作不放在滚动里
+  addEventListener('scroll', scheduleBarSync, { passive: true, capture: true });
+
+  // 只有"结构性"的 DOM 变化才需要重新扫描，纯文字输入不再触发（否则平板打字会明显卡顿）
+  const looksStructural = (node) => node.nodeType === 1 && (
+    node.matches?.('.component.wrapper, .component, [data-lexical-editor], .item-list, main, #app')
+    || !!node.querySelector?.('.component.wrapper, [data-lexical-editor], .item-list')
+  );
+
+  new MutationObserver((records) => {
+    const structural = records.some((r) => r.type === 'childList'
+      && [...r.addedNodes, ...r.removedNodes].some(looksStructural));
+    if (!structural) return;
     clearTimeout(refresh._t);
-    refresh._t = setTimeout(() => { refresh(); componentSweep(); }, 120);
+    refresh._t = setTimeout(() => { refresh(true); componentSweep(); }, 350);
   }).observe(document.body, { childList: true, subtree: true });
-  setInterval(() => { refresh(); componentSweep(); }, 700);
+
+  // 兜底刷新：降低频率，避免后台定时任务和输入抢主线程
+  setInterval(() => { refresh(); }, 2200);
+  setInterval(() => { componentSweep(); }, 2600);
 
   // Sveltia 重新渲染时保证按钮还在
   setInterval(() => {
