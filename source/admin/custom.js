@@ -73,17 +73,17 @@
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
       display: block !important;
-      width: 72% !important;
-      max-width: 72% !important;
+      width: 58% !important;
+      max-width: 58% !important;
       margin: 10px auto !important;
       box-sizing: border-box;
       vertical-align: top;
       clear: both !important;
     }
-    /* 所有图片卡片统一宽度（72%），统一且更短；标题过长时省略号正好收在 × 左边 */
+    /* 所有图片卡片统一宽度（58%），统一且更短；标题过长时省略号正好收在 × 左边 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
-      width: 72% !important;
-      max-width: 72% !important;
+      width: 58% !important;
+      max-width: 58% !important;
     }
     /* 紧凑状态：字段区移到屏幕外，不占高度，但仍会被 Sveltia 的懒加载渲染，方便读取缩略图和标题 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list {
@@ -148,14 +148,21 @@
       flex-wrap: nowrap !important;
       min-width: 0 !important;
     }
-    [data-lexical-editor="true"] .component.wrapper > .header .start,
-    [data-lexical-editor="true"] .component.wrapper > .header .center {
+    [data-lexical-editor="true"] .component.wrapper > .header .start {
       flex: 1 1 auto !important;
       width: auto !important;
       min-width: 0 !important;
       /* 右侧给 × 按钮留出位置，省略号不会盖住它 */
       max-width: calc(100% - 46px) !important;
       overflow: hidden !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .center {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    [data-lexical-editor="true"] .component.wrapper > .header .center:empty {
+      display: none !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .header .end {
       flex: 0 0 auto !important;
