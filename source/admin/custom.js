@@ -27,9 +27,8 @@
       display: flex; flex-direction: column; gap: 8px; font: 13px/1 system-ui, sans-serif;
       touch-action: manipulation; }
     .jump-tools button { width: 40px; height: 40px; border-radius: 50%; border: 0;
-      background: rgba(32, 32, 35, .82); color: #fff; font-size: 17px; line-height: 40px;
-      padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.28);
-      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+      background: rgba(32, 32, 35, .86); color: #fff; font-size: 17px; line-height: 40px;
+      padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.24); }
     .jump-tools button:active { transform: scale(.94); }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
@@ -121,6 +120,7 @@
       visibility: hidden !important;
       pointer-events: none !important;
       z-index: -9999 !important;
+      contain: layout paint !important;
     }
     [data-lexical-editor="true"] .component.wrapper.jump-compact > .item-list img {
       max-height: none !important;
@@ -341,6 +341,7 @@
   };
 
   // 进度条位置：只读当前滚动位置，滚动时每帧最多执行一次
+  const barCache = { h: -1, top: -1, pct: -1 };
   const syncBar = () => {
     const el = state.scroller;
     if (!el || !el.isConnected || bar.style.display === 'none') return;
@@ -350,11 +351,21 @@
     const ratio = el.clientHeight / el.scrollHeight;
     const h = Math.max(44, Math.round(trackH * ratio));
     const top = Math.max(0, Math.min(trackH - h, Math.round((trackH - h) * (el.scrollTop / (max || 1)))));
-    thumb.style.height = h + 'px';
-    thumb.style.top = top + 'px';
+    if (h !== barCache.h) {
+      barCache.h = h;
+      thumb.style.height = h + 'px';
+    }
+    if (top !== barCache.top) {
+      barCache.top = top;
+      thumb.style.top = top + 'px';
+    }
     if (pct.style.display !== 'none') {
-      pct.textContent = Math.round((el.scrollTop / (max || 1)) * 100) + '%';
-      pct.style.top = top + h / 2 + 'px';
+      const p = Math.round((el.scrollTop / (max || 1)) * 100);
+      if (p !== barCache.pct) {
+        barCache.pct = p;
+        pct.textContent = p + '%';
+        pct.style.top = top + h / 2 + 'px';
+      }
     }
   };
 
@@ -368,7 +379,10 @@
   };
 
   const refresh = (force = false) => {
-    if (force) state.editor = null;
+    if (force) {
+      state.editor = null;
+      observeEditor();
+    }
     const el = findScroller(force);
     if (el !== state.scroller) bind(el);
     updateControlsVisibility();
@@ -384,10 +398,12 @@
 
   // 拖动滚动条
   let dragging = false;
+  let dragRect = null;
   const beginDrag = (event) => {
     const el = state.scroller;
     if (!el) return;
     dragging = true;
+    dragRect = bar.getBoundingClientRect();
     bar.setPointerCapture?.(event.pointerId);
     pct.style.display = 'block';
     moveDrag(event);
@@ -397,7 +413,7 @@
     if (!dragging) return;
     const el = state.scroller;
     if (!el) return;
-    const rect = bar.getBoundingClientRect();
+    const rect = dragRect || bar.getBoundingClientRect();
     const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
     el.scrollTop = (y / rect.height) * maxScroll(el);
     scheduleBarSync();
@@ -405,6 +421,7 @@
   const endDrag = (event) => {
     if (!dragging) return;
     dragging = false;
+    dragRect = null;
     pct.style.display = 'none';
     try { bar.releasePointerCapture?.(event.pointerId); } catch { /* ignore */ }
   };
@@ -690,7 +707,11 @@
     });
   });
   // ---------- 生命周期 ----------
-  addEventListener('resize', () => refresh(true), { passive: true });
+  let resizeTimer = null;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => refresh(true), 300);
+  }, { passive: true });
   // 滚动只更新进度条（每帧最多一次）；找容器、控件显隐这些昂贵操作不放在滚动里
   addEventListener('scroll', scheduleBarSync, { passive: true, capture: true });
 
@@ -700,13 +721,39 @@
     || !!node.querySelector?.('.component.wrapper, [data-lexical-editor], .item-list')
   );
 
-  new MutationObserver((records) => {
-    const structural = records.some((r) => r.type === 'childList'
-      && [...r.addedNodes, ...r.removedNodes].some(looksStructural));
-    if (!structural) return;
+  const hasStructuralChange = (records) => {
+    for (const record of records) {
+      if (record.type !== 'childList') continue;
+      const added = record.addedNodes;
+      for (let i = 0; i < added.length; i += 1) if (looksStructural(added[i])) return true;
+      const removed = record.removedNodes;
+      for (let i = 0; i < removed.length; i += 1) if (looksStructural(removed[i])) return true;
+    }
+    return false;
+  };
+
+  // 只监听正文编辑器子树（比监听整个 body 便宜很多）；编辑器重新挂载时重新绑定
+  let observedTarget = null;
+  let domObserver = null;
+  const observeEditor = () => {
+    if (!domObserver) return;
+    const target = findBodyEditor() || document.body;
+    if (target === observedTarget) return;
+    domObserver.disconnect();
+    domObserver.observe(target, { childList: true, subtree: true });
+    observedTarget = target;
+  };
+
+  domObserver = new MutationObserver((records) => {
+    if (!hasStructuralChange(records)) return;
     clearTimeout(refresh._t);
-    refresh._t = setTimeout(() => { refresh(true); componentSweep(); }, 350);
-  }).observe(document.body, { childList: true, subtree: true });
+    refresh._t = setTimeout(() => {
+      refresh(true);
+      componentSweep();
+      observeEditor();
+    }, 400);
+  });
+  observeEditor();
 
   // 兜底刷新：降低频率，避免后台定时任务和输入抢主线程
   setInterval(() => { refresh(); }, 2200);
@@ -717,7 +764,7 @@
     if (!tools.isConnected) document.body.appendChild(tools);
     if (!bar.isConnected) document.body.appendChild(bar);
     if (!pct.isConnected) document.body.appendChild(pct);
-  }, 2000);
+  }, 5000);
 
   refresh();
 
