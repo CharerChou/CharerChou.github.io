@@ -16,6 +16,25 @@
             （缤纷云等第三方 S3 兼容服务的 Secret Key 不是 40 位 base64，否则输入框不会自动提交）
          4) 注入的 <meta name="referrer"> 由 same-origin 改成 strict-origin-when-cross-origin
             （same-origin 会让图床图片请求不带 Referer，被缤纷云防盗链 403，后台预览全部加载失败） -->
+    <!-- 默认单栏编辑（不并排预览），需要预览时用编辑器里的"预览"按钮/眼睛打开。
+         做法：首次加载时把用户偏好里的"显示第二栏""显示预览"关掉一次；
+         之后用户自己在编辑器菜单里改过的偏好会保留，不会被反复覆盖。
+         必须放在 sveltia-cms.js 之前执行。 -->
+    <script>
+      (function () {
+        try {
+          var FLAG = 'cms-single-pane-default-v1';
+          var PREFS = 'sveltia-cms.prefs';
+          if (localStorage.getItem(FLAG) === '1') return;
+          var prefs = {};
+          try { prefs = JSON.parse(localStorage.getItem(PREFS) || '{}') || {}; } catch (e) { prefs = {}; }
+          prefs.showSecondPane = false;
+          prefs.showPreview = false;
+          localStorage.setItem(PREFS, JSON.stringify(prefs));
+          localStorage.setItem(FLAG, '1');
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
     <script src="./sveltia-cms.js?v=20261207b"></script>
     <!-- 本站自加的编辑器增强：拖动滚动条 / 一键到顶到底 / 标题大纲。不属于 Sveltia 本体。 -->
     <script src="./custom.js?v=21" defer></script>

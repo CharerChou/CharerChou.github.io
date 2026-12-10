@@ -31,11 +31,8 @@ field_defaults:
   richtext:
     use_emoji_autocomplete: false
 
-# 编辑器：默认不显示右侧/左侧预览面板，只显示编辑区；
-# 需要预览时点工具栏的"眼睛"按钮即可（预览+编辑同时显示时同步滚动很吃性能）
-editor:
-  preview: false
-  second_pane: false
+# 说明：默认"单栏、不显示预览"是通过 index.html 里的一段脚本设置用户偏好实现的
+# （editor.preview: false 会把预览按钮一起隐藏，所以不在这里配置）。
 
 collections:
   - name: posts
