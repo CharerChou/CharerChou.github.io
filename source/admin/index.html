@@ -17,13 +17,15 @@
          4) 注入的 <meta name="referrer"> 由 same-origin 改成 strict-origin-when-cross-origin
             （same-origin 会让图床图片请求不带 Referer，被缤纷云防盗链 403，后台预览全部加载失败） -->
     <!-- 默认单栏编辑（不并排预览），需要预览时用编辑器里的"预览/眼睛"按钮打开。
-         做法：首次加载时把 Sveltia 存在 IndexedDB 里的编辑器偏好"显示第二栏/显示预览"关掉一次；
-         之后用户自己在编辑器菜单里改过的偏好会保留，不会被反复覆盖。
-         必须放在 sveltia-cms.js 之前执行。 -->
+         做法：首次加载时把 Sveltia 存在 IndexedDB 里的编辑器偏好设置一次：
+         - showSecondPane=false：不并排显示第二栏（单栏编辑，避免同步滚动卡顿）
+         - showPreview=true：保留预览开关（电脑/平板顶部显示"编辑/预览"切换，手机是眼睛按钮）
+         - 清掉 paneStates：默认落在"编辑"，不会自动打开预览
+         之后用户自己改过的偏好会保留，不会被反复覆盖。必须放在 sveltia-cms.js 之前执行。 -->
     <script>
       (function () {
         try {
-          var FLAG = 'cms-single-pane-default-v2';
+          var FLAG = 'cms-single-pane-default-v3';
           if (localStorage.getItem(FLAG) === '1') return;
           var DB = 'github:CharerChou/CharerChou.github.io';
           var req = indexedDB.open(DB);
@@ -39,8 +41,9 @@
               getReq.onsuccess = function () {
                 var prefs = getReq.result && typeof getReq.result === 'object' ? getReq.result : {};
                 prefs.showSecondPane = false;
-                prefs.showPreview = false;
+                prefs.showPreview = true;
                 if (prefs.syncScrolling === undefined) prefs.syncScrolling = true;
+                delete prefs.paneStates;
                 store.put(prefs, 'entry-view');
                 localStorage.setItem(FLAG, '1');
               };
