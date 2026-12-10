@@ -859,9 +859,7 @@ inject:
   head:
     - <link rel="stylesheet" href="/css/custom.css?v=20261207z">
   bottom:
-    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/GitHub用户名/GitHub用户名.github.io/css/Lete.css">
-    - <script src="https://cdn.jsdelivr.net/gh/GitHub用户名/GitHub用户名.github.io/js/Lete.js"></script>
-    # - <script src="xxxx"></script>
+    # 这里不再引用外部 CDN（jsdelivr 在国内经常不可达，会阻塞页面渲染导致白屏）
 
 
 # CDN
@@ -926,7 +924,8 @@ CDN:
     # fireworks:
     # click_heart:
     # ClickShowText:
-     fontawesomeV6: https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.css
+     # 图标改为本站自托管，避免外部 CDN 不可达时页面卡住
+     fontawesomeV6: /pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css
     # flickr_justified_gallery_js:
     # flickr_justified_gallery_css:
     # aplayer_css:

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fancyapps/ui": "4.0.31",
+    "@fortawesome/fontawesome-free": "6.1.2",
     "butterfly-extsrc": "1.1.3",
     "flickr-justified-gallery": "2.1.2",
     "hexo": "6.3.0",

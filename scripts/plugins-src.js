@@ -23,11 +23,13 @@ const FILES = [
   ['butterfly-extsrc', 'sharejs/dist/css/share.min.css'],
   ['flickr-justified-gallery', 'dist/fjGallery.min.js'],
   ['flickr-justified-gallery', 'dist/fjGallery.css'],
+  ['@fortawesome/fontawesome-free', 'css/all.min.css'],
 ];
 
 // 整个目录：[模块名, 模块内相对目录]
 const DIRS = [
   ['butterfly-extsrc', 'sharejs/dist/fonts'],
+  ['@fortawesome/fontawesome-free', 'webfonts'],
 ];
 
 hexo.extend.generator.register('pluginsSrc', () => {
