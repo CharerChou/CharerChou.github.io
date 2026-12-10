@@ -84,13 +84,19 @@
     /* ===== 图片等编辑器组件卡片：默认紧凑（缩略图 + 标题），点一下才展开字段 ===== */
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
-      display: block !important;
+      /* 用 inline-block 而不是 block：保持它是正文里的行内节点，光标才能点在它前后；
+         块级显示会让 Lexical 在这行无法放光标 */
+      display: inline-block !important;
       width: 62% !important;
       max-width: 62% !important;
-      margin: 10px auto !important;
+      margin: 8px 0 !important;
       box-sizing: border-box;
-      vertical-align: top;
-      clear: both !important;
+      vertical-align: middle;
+    }
+    /* 让含图片卡片的段落把卡片居中显示 */
+    [data-lexical-editor="true"] p:has(.component.wrapper),
+    [data-lexical-editor="true"] .lexical-paragraph:has(.component.wrapper) {
+      text-align: center !important;
     }
     /* 收起时：所有卡片统一宽度（62%），统一且更短；标题过长时省略号正好收在 × 左边 */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
@@ -442,6 +448,16 @@
     return true;
   };
 
+  // 标题自己的文字：剔除标题里混进的图片卡片、图标按钮、字段标签等，避免大纲里出现整张卡片的内容
+  const headingOwnText = (h) => {
+    const clone = h.cloneNode(true);
+    clone.querySelectorAll(
+      '.component, .component.wrapper, [data-component-path], [data-lexical-decorator], '
+      + '.jump-chev, .jump-thumb, .jump-headtext, button, svg, i, .material-icons, [class*="icon"]'
+    ).forEach((node) => node.remove());
+    return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+  };
+
   const collectOutline = () => {
     const items = [];
     const push = (el, text, level) => {
@@ -451,7 +467,10 @@
     document.querySelectorAll('[contenteditable="true"]').forEach((ed) => {
       if (ed.closest('[contenteditable="false"]')) return;
       ed.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => {
-        if (isContentHeading(h)) push(h, h.textContent, Number(h.tagName[1]));
+        if (!isContentHeading(h)) return;
+        // 混进了图片组件的“标题”不算标题（多半是图片被插进了标题行）
+        if (h.querySelector('.component.wrapper, [data-component-path], [data-lexical-decorator]')) return;
+        push(h, headingOwnText(h), Number(h.tagName[1]));
       });
     });
     // 原始 Markdown 模式：CodeMirror 里以 # 开头的行
