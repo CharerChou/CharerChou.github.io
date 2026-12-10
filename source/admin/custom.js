@@ -84,29 +84,26 @@
     /* ===== 图片等编辑器组件卡片：默认紧凑（缩略图 + 标题），点一下才展开字段 ===== */
     /* 卡片左右不再贴边：88% 宽，左侧留 6%，右侧自然留 6% */
     [data-lexical-editor="true"] .component.wrapper {
-      /* 用 inline-block 而不是 block：保持它是正文里的行内节点，光标才能点在它前后；
-         块级显示会让 Lexical 在这行无法放光标 */
+      /* 用 inline-block 而不是 block：保持它是正文里的行内节点，光标才能点在它前后 */
       display: inline-block !important;
+      /* 宽度 + 左右 margin 正好占满一行 = 卡片必然独占一行、且水平居中，排列整齐 */
       width: 62% !important;
       max-width: 62% !important;
-      margin: 8px 0 !important;
+      margin: 8px 19% !important;
       box-sizing: border-box;
       vertical-align: middle;
     }
-    /* 让含图片卡片的段落把卡片居中显示 */
-    [data-lexical-editor="true"] p:has(.component.wrapper),
-    [data-lexical-editor="true"] .lexical-paragraph:has(.component.wrapper) {
-      text-align: center !important;
-    }
-    /* 收起时：所有卡片统一宽度（62%），统一且更短；标题过长时省略号正好收在 × 左边 */
+    /* 收起时：所有卡片统一宽度（62%） */
     [data-lexical-editor="true"] .component.wrapper.jump-compact {
       width: 62% !important;
       max-width: 62% !important;
+      margin: 8px 19% !important;
     }
-    /* 展开时：恢复到 88% 宽，里面的字段排版才正常 */
+    /* 展开时：恢复到 88% 宽（左右各留 6%），里面的字段排版才正常 */
     [data-lexical-editor="true"] .component.wrapper:not(.jump-compact) {
       width: 88% !important;
       max-width: 88% !important;
+      margin: 8px 6% !important;
     }
     [data-lexical-editor="true"] .component.wrapper > .item-list {
       width: 100% !important;
