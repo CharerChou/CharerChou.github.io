@@ -16,7 +16,17 @@ const IMG_PARAMS = 'w=1280&q=80&fmt=webp';
 
 const pattern = new RegExp(`(https://${IMG_HOST.replace(/\./g, '\\.')}/[^"'\\s)]+?)(?=["'\\s)])`, 'g');
 
+const RASTER_RE = /\.(jpe?g|png|webp)$/i;
+
+// 只处理常见位图：GIF/SVG/HEIC/AVIF 等加上 fmt=webp 可能会坏图或掉帧，保持原样
+const isRasterImage = (url) => {
+  const path = url.split('?')[0];
+
+  return RASTER_RE.test(path);
+};
+
 const rewrite = (html) => html.replace(pattern, (match) => {
+  if (!isRasterImage(match)) return match;
   // 已经有处理参数（?w= / &w= / Style 后缀 !）就不再重复加
   if (/[?&]w=/.test(match) || match.includes('!')) return match;
 

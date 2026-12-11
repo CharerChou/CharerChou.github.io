@@ -904,12 +904,21 @@
     document.querySelectorAll(`img[src*="${IMG_HOST}"]`).forEach((img) => {
       const src = img.getAttribute('src') || '';
       if (/[?&]w=/.test(src) || src.includes('!')) return;
+      if (!img.dataset.jumpOriginalSrc) img.dataset.jumpOriginalSrc = src;
+      if (!img.dataset.jumpFallbackHooked) {
+        img.dataset.jumpFallbackHooked = '1';
+        // 压缩后的地址加载失败时退回原图，避免缩略图显示不出来
+        img.addEventListener('error', () => {
+          const original = img.dataset.jumpOriginalSrc;
+          if (original && img.getAttribute('src') !== original) img.setAttribute('src', original);
+        });
+      }
       img.setAttribute('src', `${src}${src.includes('?') ? '&' : '?'}w=480&q=55&fmt=webp`);
     });
   };
 
   try {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
   } catch (e) { /* ignore */ }
   optimizeEditorImages();
 
