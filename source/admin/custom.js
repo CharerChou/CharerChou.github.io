@@ -366,16 +366,11 @@
   };
 
   // 把眼睛按钮放到原来“编辑 / 预览”所在的位置，并把那组分段按钮隐藏
+  // 注意：预览模式下正文编辑器（contenteditable）是隐藏/不存在的，所以不能以“能找到编辑器”为条件，
+  // 否则切到预览后按钮会被移除，就回不到编辑模式了。这里以“编辑/预览分段按钮是否存在”为准。
   const mountPreviewButton = () => {
-    const inEditor = !!findBodyEditor();
-    if (!inEditor || findBuiltinEye()) {
-      if (previewBtn) previewBtn.remove();
-      previewBtn = null;
-
-      return;
-    }
     const tabs = findModeTabs();
-    if (!tabs || !tabs.group || !tabs.group.parentElement) {
+    if (!tabs || !tabs.group || !tabs.group.parentElement || findBuiltinEye()) {
       if (previewBtn) previewBtn.remove();
       previewBtn = null;
 
