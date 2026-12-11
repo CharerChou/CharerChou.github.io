@@ -30,13 +30,11 @@
       background: rgba(32, 32, 35, .86); color: #fff; font-size: 17px; line-height: 40px;
       padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.24); }
     .jump-tools button:active { transform: scale(.94); }
-    /* 电脑/平板上的“预览”小眼睛按钮（手机端用 Sveltia 自带的眼睛，不重复显示） */
-    .jump-preview { position: fixed; right: 20px; bottom: 236px; z-index: 4000;
-      width: 40px; height: 40px; border-radius: 50%; border: 0; display: none;
-      background: rgba(32, 32, 35, .86); color: #fff; font-size: 18px; line-height: 40px;
-      padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.24);
-      touch-action: manipulation; }
-    .jump-preview:active { transform: scale(.94); }
+    /* 放在原来“编辑 / 预览”位置的眼睛按钮 */
+    .jump-preview-inline { border: 0; background: transparent; color: inherit;
+      font-size: 16px; line-height: 1; padding: 6px 10px; cursor: pointer;
+      border-radius: 6px; opacity: .85; }
+    .jump-preview-inline:hover { background: rgba(127, 127, 127, .16); opacity: 1; }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
     .jump-bar-track { position: absolute; right: 3px; top: 0; bottom: 0; width: 5px;
@@ -292,10 +290,21 @@
     <button type="button" data-jump="bottom" title="跳到末尾" aria-label="跳到末尾">↓</button>`;
   document.body.appendChild(tools);
 
-  // ---------- 预览（眼睛）按钮：电脑/平板用固定的眼睛按钮，和手机端行为统一 ----------
+  // ---------- 预览（眼睛）按钮：把 Sveltia 的“编辑 / 预览”分段按钮替换成一个眼睛按钮 ----------
   const isVisibleEl = (el) => !!el && el.offsetParent !== null;
   const findBuiltinEye = () => [...document.querySelectorAll('button[aria-label]')]
     .find((btn) => /^(预览|preview)$/i.test(btn.getAttribute('aria-label') || '') && isVisibleEl(btn));
+
+  // 找到“编辑 / 预览”这组分段按钮（电脑/平板单栏模式下 Sveltia 用它切换模式）
+  const findModeTabs = () => {
+    const controls = [...document.querySelectorAll('button, [role="tab"], a')];
+    const byText = (re) => controls.find((el) => re.test((el.textContent || '').trim()));
+    const preview = byText(/^(预览|preview)$/i);
+    const edit = byText(/^(编辑|edit)$/i);
+    if (!preview || !edit || preview === edit) return null;
+    const group = preview.parentElement === edit.parentElement ? preview.parentElement : null;
+    return { preview, edit, group };
+  };
 
   const togglePreviewMode = () => {
     const builtinEye = findBuiltinEye();
@@ -304,30 +313,38 @@
 
       return;
     }
-    // 电脑/平板：Sveltia 用"编辑 / 预览"切换来显示预览，点当前不可见的那个
+    const tabs = findModeTabs();
+    if (!tabs) return;
     const editing = isVisibleEl(document.querySelector('[data-lexical-editor="true"]'));
-    const controls = [...document.querySelectorAll('button, [role="tab"], a')].filter(isVisibleEl);
-    const findCtrl = (re) => controls.find((el) => re.test((el.textContent || '').trim())
-      || re.test(el.getAttribute('aria-label') || ''));
-    const target = editing
-      ? (findCtrl(/^(预览|preview)$/i) || findCtrl(/预览|preview/i))
-      : (findCtrl(/^(编辑|edit)$/i) || findCtrl(/编辑|edit/i));
-    if (target) target.click();
+    (editing ? tabs.preview : tabs.edit).click();
   };
 
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
-  previewBtn.className = 'jump-preview';
+  previewBtn.className = 'jump-preview-inline';
   previewBtn.title = '预览 / 编辑切换';
   previewBtn.setAttribute('aria-label', '预览 / 编辑切换');
   previewBtn.textContent = '👁';
   previewBtn.addEventListener('click', togglePreviewMode);
-  document.body.appendChild(previewBtn);
 
-  const updatePreviewButton = () => {
+  // 把眼睛按钮放到原来“编辑 / 预览”所在的位置，并把那组分段按钮隐藏
+  const mountPreviewButton = () => {
     const inEditor = !!findBodyEditor();
-    const hasBuiltinEye = !!findBuiltinEye();
-    previewBtn.style.display = inEditor && !hasBuiltinEye ? 'block' : 'none';
+    if (!inEditor || findBuiltinEye()) {
+      previewBtn.remove();
+
+      return;
+    }
+    const tabs = findModeTabs();
+    if (!tabs || !tabs.group || !tabs.group.parentElement) {
+      previewBtn.remove();
+
+      return;
+    }
+    tabs.group.style.display = 'none';
+    if (previewBtn.nextElementSibling !== tabs.group) {
+      tabs.group.parentElement.insertBefore(previewBtn, tabs.group);
+    }
   };
 
   const bar = document.createElement('div');
@@ -434,7 +451,7 @@
     const el = findScroller(force);
     if (el !== state.scroller) bind(el);
     updateControlsVisibility();
-    updatePreviewButton();
+    mountPreviewButton();
     scheduleBarSync();
   };
 
@@ -833,7 +850,6 @@
   // Sveltia 重新渲染时保证按钮还在
   setInterval(() => {
     if (!tools.isConnected) document.body.appendChild(tools);
-    if (!previewBtn.isConnected) document.body.appendChild(previewBtn);
     if (!bar.isConnected) document.body.appendChild(bar);
     if (!pct.isConnected) document.body.appendChild(pct);
   }, 5000);
