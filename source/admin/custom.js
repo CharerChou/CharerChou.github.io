@@ -306,6 +306,47 @@
     return { preview, edit, group };
   };
 
+  const isPreviewMode = () => !isVisibleEl(document.querySelector('[data-lexical-editor="true"]'));
+
+  let previewBtn = null;
+
+  // 找一个 Sveltia 自带的图标按钮当模板，克隆它的样式（尺寸/圆角/选中底色都完全一致）
+  const findIconButtonTemplate = () => {
+    const icons = [...document.querySelectorAll('.material-symbols-outlined')];
+    const icon = icons.find((el) => {
+      const btn = el.closest('button');
+      if (!btn || btn.closest('.jump-tools, .jump-preview')) return false;
+      const name = (el.textContent || '').trim();
+      return btn.isConnected && isVisibleEl(btn) && !/^(close|delete|remove|arrow_back)$/.test(name);
+    });
+
+    return icon ? icon.closest('button') : null;
+  };
+
+  const createPreviewButton = () => {
+    const template = findIconButtonTemplate();
+    let btn;
+    if (template) {
+      btn = template.cloneNode(true);
+      ['id', 'title', 'aria-expanded', 'aria-haspopup', 'aria-controls', 'aria-describedby', 'data-tooltip'].forEach((attr) => btn.removeAttribute(attr));
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = 'visibility';
+    } else {
+      btn = document.createElement('button');
+      btn.className = 'jump-preview-inline';
+      btn.textContent = '👁';
+    }
+    btn.setAttribute('aria-label', '预览');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      togglePreviewMode();
+    });
+
+    return btn;
+  };
+
   const togglePreviewMode = () => {
     const builtinEye = findBuiltinEye();
     if (builtinEye) {
@@ -314,37 +355,36 @@
       return;
     }
     const tabs = findModeTabs();
-    if (!tabs) return;
-    const editing = isVisibleEl(document.querySelector('[data-lexical-editor="true"]'));
-    (editing ? tabs.preview : tabs.edit).click();
+    if (tabs) {
+      (isPreviewMode() ? tabs.edit : tabs.preview).click();
+    }
+    setTimeout(() => {
+      if (previewBtn) previewBtn.setAttribute('aria-pressed', isPreviewMode() ? 'true' : 'false');
+    }, 50);
   };
-
-  const previewBtn = document.createElement('button');
-  previewBtn.type = 'button';
-  previewBtn.className = 'jump-preview-inline';
-  previewBtn.title = '预览 / 编辑切换';
-  previewBtn.setAttribute('aria-label', '预览 / 编辑切换');
-  previewBtn.textContent = '👁';
-  previewBtn.addEventListener('click', togglePreviewMode);
 
   // 把眼睛按钮放到原来“编辑 / 预览”所在的位置，并把那组分段按钮隐藏
   const mountPreviewButton = () => {
     const inEditor = !!findBodyEditor();
     if (!inEditor || findBuiltinEye()) {
-      previewBtn.remove();
+      if (previewBtn) previewBtn.remove();
+      previewBtn = null;
 
       return;
     }
     const tabs = findModeTabs();
     if (!tabs || !tabs.group || !tabs.group.parentElement) {
-      previewBtn.remove();
+      if (previewBtn) previewBtn.remove();
+      previewBtn = null;
 
       return;
     }
     tabs.group.style.display = 'none';
-    if (previewBtn.nextElementSibling !== tabs.group) {
+    if (!previewBtn || !previewBtn.isConnected) {
+      previewBtn = createPreviewButton();
       tabs.group.parentElement.insertBefore(previewBtn, tabs.group);
     }
+    previewBtn.setAttribute('aria-pressed', isPreviewMode() ? 'true' : 'false');
   };
 
   const bar = document.createElement('div');
