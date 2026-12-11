@@ -256,3 +256,7 @@ sticky: 2
 最近发现在线编辑博客后图床消费太大，于是搞了个本地浏览器图片压缩，图片能看就行，不用太清晰🙂
 
 ![测试图片压缩效果](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189753_1_0_7119470.jpg)
+
+晚上了。下午汇报的还可以，这老师没怎么发现我们的问题。就是提问我的时候问的问题我听不懂，他也表达不清楚😅，无所谓，他说这次我们做得不错。
+
+![教室桌子上画的奶蛙](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189836.jpg)
