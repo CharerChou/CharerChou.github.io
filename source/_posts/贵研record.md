@@ -233,7 +233,7 @@ sticky: 2
 
 ![没顶针，用paper rings代替（正好Tayor的歌）](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189638_1_0_4015023.jpg)
 
-# ![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
+![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
 
 # 2026.12.09
 
