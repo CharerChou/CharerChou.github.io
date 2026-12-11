@@ -233,7 +233,7 @@ sticky: 2
 
 ![没顶针，用paper rings代替（正好Tayor的歌）](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189638_1_0_4015023.jpg)
 
-![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
+# ![缩裤腿效果不错👍](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189644_1_0_8372983.jpg)
 
 # 2026.12.09
 
@@ -246,3 +246,13 @@ sticky: 2
 中午绕着学校走了一圈![图书馆和大门之间的路上](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189751_1_0_10046265.jpg)
 
 晚上提前回来讨论了一下明天汇报的内容
+
+# 2026.12.11
+
+下午汇报算法小组作业，不知道这老师会不会刁难我们。我们自认为从逻辑层面是比前面几组要好的。
+
+这会儿上午在工位。明天考六级，还是在东校区考，就不来西校区工位了。
+
+最近发现在线编辑博客后图床消费太大，于是搞了个本地浏览器图片压缩，图片能看就行，不用太清晰🙂
+
+![测试图片压缩效果](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189753_1_0_7119470.jpg)
