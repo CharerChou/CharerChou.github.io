@@ -63,6 +63,10 @@
       [role="toolbar"] .sui.menu-button .icon { font-size: 18px !important; }
       [role="toolbar"] .divider { display: none !important; }
     }
+    /* 平板/电脑端不需要自加的右侧拖动滚动条（有系统滚动条），只在手机上显示 */
+    @media (width >= 768px) {
+      .jump-bar, .jump-pct { display: none !important; }
+    }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
     .jump-bar-track { position: absolute; right: 3px; top: 0; bottom: 0; width: 5px;
