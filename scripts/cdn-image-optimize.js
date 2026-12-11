@@ -12,7 +12,7 @@
 const IMG_HOST = 'charerchou-imgbed.s3.bitiful.net';
 
 // 正文图片：宽度限制 1400px、质量 82%、输出 webp（手机拍的大图通常能从 MB 级降到百 KB 级）
-const IMG_PARAMS = 'w=1400&q=82&fmt=webp';
+const IMG_PARAMS = 'w=1280&q=80&fmt=webp';
 
 const pattern = new RegExp(`(https://${IMG_HOST.replace(/\./g, '\\.')}/[^"'\\s)]+?)(?=["'\\s)])`, 'g');
 

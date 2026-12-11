@@ -5,7 +5,7 @@
  */
 
 const IMG_HOST = 'charerchou-imgbed.s3.bitiful.net';
-const THUMB_PARAMS = 'w=800&q=75&fmt=webp';
+const THUMB_PARAMS = 'w=480&q=55&fmt=webp';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

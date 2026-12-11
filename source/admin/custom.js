@@ -878,12 +878,12 @@
     document.querySelectorAll(`img[src*="${IMG_HOST}"]`).forEach((img) => {
       const src = img.getAttribute('src') || '';
       if (/[?&]w=/.test(src) || src.includes('!')) return;
-      img.setAttribute('src', `${src}${src.includes('?') ? '&' : '?'}w=800&q=75&fmt=webp`);
+      img.setAttribute('src', `${src}${src.includes('?') ? '&' : '?'}w=480&q=55&fmt=webp`);
     });
   };
 
   try {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
   } catch (e) { /* ignore */ }
   optimizeEditorImages();
   refresh();
