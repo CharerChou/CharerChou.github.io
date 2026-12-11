@@ -15,7 +15,9 @@
          3) aws_s3 的 apiKeyPattern 由 /^[A-Za-z0-9/+=]{40,}$/ 放宽成 /^[\x21-\x7e]{16,}$/
             （缤纷云等第三方 S3 兼容服务的 Secret Key 不是 40 位 base64，否则输入框不会自动提交）
          4) 注入的 <meta name="referrer"> 由 same-origin 改成 strict-origin-when-cross-origin
-            （same-origin 会让图床图片请求不带 Referer，被缤纷云防盗链 403，后台预览全部加载失败） -->
+            （same-origin 会让图床图片请求不带 Referer，被缤纷云防盗链 403，后台预览全部加载失败）
+         5) chunks/cloud-storage.js 的 S3 上传函数：上传前调用 globalThis.__sveltiaCompressImage
+            先压缩图片（最长边 1600px 的 WebP），从源头减小图床流量 -->
     <!-- 默认单栏编辑（不并排预览），需要预览时用编辑器里的"预览/眼睛"按钮打开。
          做法：首次加载时把 Sveltia 存在 IndexedDB 里的编辑器偏好设置一次：
          - showSecondPane=false：不并排显示第二栏（单栏编辑，避免同步滚动卡顿）
@@ -54,7 +56,7 @@
     </script>
     <script src="./sveltia-cms.js?v=20261207b"></script>
     <!-- 本站自加的编辑器增强：拖动滚动条 / 一键到顶到底 / 标题大纲。不属于 Sveltia 本体。 -->
-    <script src="./custom.js?v=29" defer></script>
+    <script src="./custom.js?v=30" defer></script>
   </body>
 </html>
 

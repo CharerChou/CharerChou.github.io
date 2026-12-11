@@ -886,6 +886,36 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=29').catch(() => {});
   } catch (e) { /* ignore */ }
   optimizeEditorImages();
+
+  // ---------- 上传前压缩图片：从根源上减少图床流量，不再依赖图床的实时压缩 ----------
+  // 只处理常见位图（JPEG/PNG/WebP/BMP）；GIF、SVG、HEIC 等浏览器不好解码的直接原样上传。
+  // 压到最长边 1600px 的 WebP（质量 0.82），手机大图通常 3~6MB -> 150~350KB。
+  const compressImageForUpload = async (file) => {
+    try {
+      if (!file || !file.type || !/^image\/(jpeg|jpg|png|webp|bmp)$/i.test(file.type)) return null;
+      if (file.size < 120 * 1024) return null; // 本来就小，没必要处理
+      const bitmap = await createImageBitmap(file);
+      const MAX_EDGE = 1600;
+      const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close?.();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+      if (!blob || blob.size >= file.size * 0.9) return null; // 没压小就按原图上传
+      const name = (file.name || 'image').replace(/\.(jpe?g|png|bmp|webp)$/i, '') + '.webp';
+
+      return new File([blob], name, { type: 'image/webp', lastModified: Date.now() });
+    } catch (e) {
+      return null;
+    }
+  };
+  globalThis.__sveltiaCompressImage = compressImageForUpload;
+
   refresh();
 
   // 便于自检/排障（不影响正常使用）
