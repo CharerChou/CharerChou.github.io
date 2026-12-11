@@ -30,11 +30,13 @@
       background: rgba(32, 32, 35, .86); color: #fff; font-size: 17px; line-height: 40px;
       padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.24); }
     .jump-tools button:active { transform: scale(.94); }
-    /* 放在原来“编辑 / 预览”位置的眼睛按钮 */
-    .jump-preview-inline { border: 0; background: transparent; color: inherit;
-      font-size: 16px; line-height: 1; padding: 6px 10px; cursor: pointer;
-      border-radius: 6px; opacity: .85; }
-    .jump-preview-inline:hover { background: rgba(127, 127, 127, .16); opacity: 1; }
+    /* 手机端：替代原生眼睛按钮的“编辑 / 预览”分段按钮（外观贴近原生） */
+    .jump-modebar { display: inline-flex; align-items: stretch; border-radius: 8px;
+      overflow: hidden; border: 1px solid var(--sui-border-color, rgba(127,127,127,.35)); }
+    .jump-modebar button { border: 0; background: transparent; color: inherit;
+      font: inherit; font-size: 13px; line-height: 1; padding: 7px 12px; cursor: pointer; }
+    .jump-modebar button + button { border-left: 1px solid var(--sui-border-color, rgba(127,127,127,.35)); }
+    .jump-modebar button.active { background: var(--sui-selected-background-color, rgba(127,127,127,.24)); font-weight: 600; }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
     .jump-bar-track { position: absolute; right: 3px; top: 0; bottom: 0; width: 5px;
@@ -290,15 +292,19 @@
     <button type="button" data-jump="bottom" title="跳到末尾" aria-label="跳到末尾">↓</button>`;
   document.body.appendChild(tools);
 
-  // ---------- 预览（眼睛）按钮：把 Sveltia 的“编辑 / 预览”分段按钮替换成一个眼睛按钮 ----------
+  // ---------- 预览切换：统一成“编辑 / 预览”分段按钮 ----------
+  // 电脑 / 平板：直接使用 Sveltia 原生的“编辑 / 预览”分段按钮（不做任何隐藏/替换）。
+  // 手机端：隐藏原来的眼睛图标按钮，在原位置换成同样外观的“编辑 / 预览”分段按钮。
   const isVisibleEl = (el) => !!el && el.offsetParent !== null;
-  const findBuiltinEye = () => [...document.querySelectorAll('button[aria-label]')]
-    .find((btn) => !btn.hasAttribute('data-jump-preview')
-      && /^(预览|preview)$/i.test(btn.getAttribute('aria-label') || '') && isVisibleEl(btn));
 
-  // 找到“编辑 / 预览”这组分段按钮（电脑/平板单栏模式下 Sveltia 用它切换模式）
+  // 原生眼睛按钮（不管当前是否被我们隐藏）
+  const findNativeEye = () => [...document.querySelectorAll('button[aria-label]')]
+    .find((btn) => !btn.closest('.jump-modebar')
+      && /^(预览|preview)$/i.test(btn.getAttribute('aria-label') || ''));
+
   const findModeTabs = () => {
-    const controls = [...document.querySelectorAll('button, [role="tab"], a')];
+    const controls = [...document.querySelectorAll('button, [role="tab"], a')]
+      .filter((el) => !el.closest('.jump-modebar'));
     const byText = (re) => controls.find((el) => re.test((el.textContent || '').trim()));
     const preview = byText(/^(预览|preview)$/i);
     const edit = byText(/^(编辑|edit)$/i);
@@ -309,82 +315,51 @@
 
   const isPreviewMode = () => !isVisibleEl(document.querySelector('[data-lexical-editor="true"]'));
 
-  let previewBtn = null;
+  let modeBar = null;
 
-  // 找一个 Sveltia 自带的图标按钮当模板，克隆它的样式（尺寸/圆角/选中底色都完全一致）
-  const findIconButtonTemplate = () => {
-    const icons = [...document.querySelectorAll('.material-symbols-outlined')];
-    const icon = icons.find((el) => {
-      const btn = el.closest('button');
-      if (!btn || btn.closest('.jump-tools, [data-jump-preview]')) return false;
-      const name = (el.textContent || '').trim();
-      return btn.isConnected && isVisibleEl(btn) && !/^(close|delete|remove|arrow_back)$/.test(name);
+  const syncModeBar = () => {
+    if (!modeBar || !modeBar.isConnected) return;
+    const preview = isPreviewMode();
+    [...modeBar.querySelectorAll('button')].forEach((btn) => {
+      btn.classList.toggle('active', (btn.dataset.mode === 'preview') === preview);
     });
-
-    return icon ? icon.closest('button') : null;
   };
 
-  const createPreviewButton = () => {
-    const template = findIconButtonTemplate();
-    let btn;
-    if (template) {
-      btn = template.cloneNode(true);
-      ['id', 'title', 'aria-expanded', 'aria-haspopup', 'aria-controls', 'aria-describedby', 'data-tooltip'].forEach((attr) => btn.removeAttribute(attr));
-      const icon = btn.querySelector('.material-symbols-outlined');
-      if (icon) icon.textContent = 'visibility';
-    } else {
-      btn = document.createElement('button');
-      btn.className = 'jump-preview-inline';
-      btn.textContent = '👁';
-    }
-    btn.setAttribute('data-jump-preview', '1');
-    btn.setAttribute('aria-label', '预览');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      togglePreviewMode();
-    });
-
-    return btn;
-  };
-
-  const togglePreviewMode = () => {
-    const builtinEye = findBuiltinEye();
-    if (builtinEye) {
-      builtinEye.click();
-
-      return;
-    }
+  const mountModeSwitcher = () => {
     const tabs = findModeTabs();
+    // 电脑/平板：已有原生分段按钮，保持原样
     if (tabs) {
-      (isPreviewMode() ? tabs.edit : tabs.preview).click();
-    }
-    setTimeout(() => {
-      if (previewBtn) previewBtn.setAttribute('aria-pressed', isPreviewMode() ? 'true' : 'false');
-    }, 50);
-  };
-
-  // 把眼睛按钮放到原来“编辑 / 预览”所在的位置，并把那组分段按钮隐藏
-  // 注意：预览模式下正文编辑器（contenteditable）是隐藏/不存在的，所以不能以“能找到编辑器”为条件，
-  // 否则切到预览后按钮会被移除，就回不到编辑模式了。这里以“编辑/预览分段按钮是否存在”为准。
-  const mountPreviewButton = () => {
-    const tabs = findModeTabs();
-    if (!tabs || !tabs.group || !tabs.group.parentElement || findBuiltinEye()) {
-      if (previewBtn) previewBtn.remove();
-      previewBtn = null;
+      if (modeBar) modeBar.remove();
+      modeBar = null;
 
       return;
     }
-    tabs.group.style.display = 'none';
-    if (!previewBtn || !previewBtn.isConnected) {
-      previewBtn = createPreviewButton();
+    const eye = findNativeEye();
+    if (!eye || !eye.parentElement) {
+      if (modeBar) modeBar.remove();
+      modeBar = null;
+
+      return;
     }
-    if (previewBtn.parentElement !== tabs.group.parentElement
-      || previewBtn.nextElementSibling !== tabs.group) {
-      tabs.group.parentElement.insertBefore(previewBtn, tabs.group);
+    // 手机端：把眼睛按钮换成“编辑 / 预览”两个按钮
+    if (!modeBar || !modeBar.isConnected || modeBar.parentElement !== eye.parentElement) {
+      if (modeBar) modeBar.remove();
+      modeBar = document.createElement('div');
+      modeBar.className = 'jump-modebar';
+      modeBar.innerHTML = '<button type="button" data-mode="edit">编辑</button>'
+        + '<button type="button" data-mode="preview">预览</button>';
+      modeBar.addEventListener('click', (event) => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+        const wantPreview = btn.dataset.mode === 'preview';
+        const eyeNow = findNativeEye();
+        if (eyeNow && wantPreview !== isPreviewMode()) eyeNow.click();
+        setTimeout(syncModeBar, 60);
+      });
+      eye.parentElement.insertBefore(modeBar, eye.nextSibling);
     }
-    previewBtn.setAttribute('aria-pressed', isPreviewMode() ? 'true' : 'false');
+    eye.style.display = 'none';
+    syncModeBar();
   };
 
   const bar = document.createElement('div');
@@ -491,7 +466,7 @@
     const el = findScroller(force);
     if (el !== state.scroller) bind(el);
     updateControlsVisibility();
-    mountPreviewButton();
+    mountModeSwitcher();
     scheduleBarSync();
   };
 
