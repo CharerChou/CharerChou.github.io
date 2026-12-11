@@ -922,7 +922,7 @@
   };
 
   try {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
   } catch (e) { /* ignore */ }
   optimizeEditorImages();
 
