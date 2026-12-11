@@ -293,7 +293,8 @@
   // ---------- 预览（眼睛）按钮：把 Sveltia 的“编辑 / 预览”分段按钮替换成一个眼睛按钮 ----------
   const isVisibleEl = (el) => !!el && el.offsetParent !== null;
   const findBuiltinEye = () => [...document.querySelectorAll('button[aria-label]')]
-    .find((btn) => /^(预览|preview)$/i.test(btn.getAttribute('aria-label') || '') && isVisibleEl(btn));
+    .find((btn) => !btn.hasAttribute('data-jump-preview')
+      && /^(预览|preview)$/i.test(btn.getAttribute('aria-label') || '') && isVisibleEl(btn));
 
   // 找到“编辑 / 预览”这组分段按钮（电脑/平板单栏模式下 Sveltia 用它切换模式）
   const findModeTabs = () => {
@@ -315,7 +316,7 @@
     const icons = [...document.querySelectorAll('.material-symbols-outlined')];
     const icon = icons.find((el) => {
       const btn = el.closest('button');
-      if (!btn || btn.closest('.jump-tools, .jump-preview')) return false;
+      if (!btn || btn.closest('.jump-tools, [data-jump-preview]')) return false;
       const name = (el.textContent || '').trim();
       return btn.isConnected && isVisibleEl(btn) && !/^(close|delete|remove|arrow_back)$/.test(name);
     });
@@ -336,6 +337,7 @@
       btn.className = 'jump-preview-inline';
       btn.textContent = '👁';
     }
+    btn.setAttribute('data-jump-preview', '1');
     btn.setAttribute('aria-label', '预览');
     btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', (event) => {
@@ -382,6 +384,9 @@
     tabs.group.style.display = 'none';
     if (!previewBtn || !previewBtn.isConnected) {
       previewBtn = createPreviewButton();
+    }
+    if (previewBtn.parentElement !== tabs.group.parentElement
+      || previewBtn.nextElementSibling !== tabs.group) {
       tabs.group.parentElement.insertBefore(previewBtn, tabs.group);
     }
     previewBtn.setAttribute('aria-pressed', isPreviewMode() ? 'true' : 'false');
