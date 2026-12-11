@@ -39,7 +39,7 @@ Windows Registry Editor Version 5.00
 
 # 8.打开 Edge 浏览器，在校园网下访问朔日科技网址http://172.31.0.139/WZHEDU/
 
-# ![屏幕截图 2023-05-14 165759](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-05-14%20165759.png)
+![屏幕截图 2023-05-14 165759](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-05-14%20165759.png)
 
 # 9.点击图片上的按钮。![屏幕截图 2023-05-14 165841](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-05-14%20165841.png)
 
@@ -51,7 +51,7 @@ Windows Registry Editor Version 5.00
 
 # 点击“检测插件”，提示无误后点击“返回登录”即可。
 
-# ![屏幕截图 2023-05-14 170302](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-05-14%20170302.png)
+![屏幕截图 2023-05-14 170302](https://charerchou-imgbed.s3.bitiful.net/zjhimgbed%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202023-05-14%20170302.png)
 
 # 13.完成。（每次点开该网页后都要点击如图所示的图标）
 

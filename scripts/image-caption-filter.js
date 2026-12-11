@@ -65,3 +65,24 @@ hexo.extend.filter.register('after_post_render', (data) => {
 
   return data;
 });
+
+// 图片被误写进标题（例如 Markdown 以 "# ![...]" 开头）时，标题文字会变成图片说明并出现在文章目录里。
+// 这里在渲染后把"只包含图片、没有其它文字"的标题还原为普通段落，避免污染目录。
+hexo.extend.filter.register('after_post_render', (data) => {
+  data.content = data.content.replace(
+    /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g,
+    (match, level, inner) => {
+      if (!/<img\b/i.test(inner)) return match;
+
+      const textOnly = inner
+        .replace(/<span class="img-caption">[\s\S]*?<\/span>/g, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .trim();
+
+      return textOnly ? match : `<p>${inner}</p>`;
+    }
+  );
+
+  return data;
+});
