@@ -467,6 +467,7 @@
     if (el !== state.scroller) bind(el);
     updateControlsVisibility();
     mountModeSwitcher();
+    optimizeEditorImages();
     scheduleBarSync();
   };
 
@@ -869,6 +870,22 @@
     if (!pct.isConnected) document.body.appendChild(pct);
   }, 5000);
 
+  // ---------- 图床流量优化 ----------
+  // 后台页面里的图片请求由 sw.js 拦截并加上 CoreIX 压缩参数；
+  // 不支持 Service Worker 的浏览器用下面的 DOM 兜底（每轮刷新补一次参数）。
+  const IMG_HOST = 'charerchou-imgbed.s3.bitiful.net';
+  const optimizeEditorImages = () => {
+    document.querySelectorAll(`img[src*="${IMG_HOST}"]`).forEach((img) => {
+      const src = img.getAttribute('src') || '';
+      if (/[?&]w=/.test(src) || src.includes('!')) return;
+      img.setAttribute('src', `${src}${src.includes('?') ? '&' : '?'}w=800&q=75&fmt=webp`);
+    });
+  };
+
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  } catch (e) { /* ignore */ }
+  optimizeEditorImages();
   refresh();
 
   // 便于自检/排障（不影响正常使用）
