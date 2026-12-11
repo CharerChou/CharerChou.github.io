@@ -37,6 +37,32 @@
       font: inherit; font-size: 13px; line-height: 1; padding: 7px 12px; cursor: pointer; }
     .jump-modebar button + button { border-left: 1px solid var(--sui-border-color, rgba(127,127,127,.35)); }
     .jump-modebar button.active { background: var(--sui-selected-background-color, rgba(127,127,127,.24)); font-weight: 600; }
+
+    /* 手机端：富文本编辑器工具栏排成一行（放不下就横向滑动），不再折成两行 */
+    @media (width < 768px) {
+      [role="toolbar"] {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 2px !important;
+        padding: 0 2px !important;
+        min-height: 38px !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      [role="toolbar"]::-webkit-scrollbar { display: none; }
+      [role="toolbar"] > * { flex: none !important; }
+      [role="toolbar"] .sui.button,
+      [role="toolbar"] .sui.menu-button {
+        min-width: 32px !important;
+        height: 32px !important;
+        padding: 0 3px !important;
+        margin: 0 !important;
+      }
+      [role="toolbar"] .sui.button .icon,
+      [role="toolbar"] .sui.menu-button .icon { font-size: 18px !important; }
+      [role="toolbar"] .divider { display: none !important; }
+    }
     .jump-bar { position: fixed; right: 0; top: 68px; bottom: 84px; width: ${BAR_W}px;
       z-index: 4000; touch-action: none; display: none; }
     .jump-bar-track { position: absolute; right: 3px; top: 0; bottom: 0; width: 5px;
