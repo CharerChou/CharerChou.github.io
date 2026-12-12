@@ -617,10 +617,10 @@
       stack.push(node);
     });
 
-    // 排序：默认倒序（最新的标题在最上面），用户可切换正序/倒序，选择会记住
-    let order = 'desc';
+    // 排序：默认正序（按文章顺序），用户可切换正序/倒序，选择会记住
+    let order = 'asc';
     try {
-      if (localStorage.getItem('cms-outline-order') === 'asc') order = 'asc';
+      if (localStorage.getItem('cms-outline-order') === 'desc') order = 'desc';
     } catch (e) { /* ignore */ }
     let keyMap = new Map();
     let seq = 0;
