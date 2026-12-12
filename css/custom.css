@@ -1,0 +1,731 @@
+/* ============================================================
+ * 站点自定义样式（主题通过 inject.head 引入 /css/custom.css）
+ * ============================================================ */
+
+/* ---------- 1. 正文图片下方的“图片名” ---------- */
+#article-container .img-caption-wrap {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  text-align: center;
+}
+
+/* 图片可能被 fancybox 包了一层 <a>，所以用后代选择器 */
+#article-container .img-caption-wrap img {
+  display: block;
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+
+#article-container .img-caption-wrap > a {
+  display: block;
+  max-width: 100%;
+}
+
+#article-container .img-caption {
+  display: block;
+  margin-top: 4px;
+  color: var(--second-text-color, #858585);
+  font-size: 0.82em;
+  line-height: 1.4;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* ---------- 2. 页头（导航栏）：透明、无边界线 ---------- */
+#page-header.not-top-img #nav,
+#page-header.nav-fixed #nav,
+#page-header.nav-visible #nav,
+#nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+
+/* 页头自身也不要有分隔线/阴影 */
+#page-header {
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+
+/* ---------- 3. 页脚：与页头一致透明、无边界线 ---------- */
+#footer {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-top: 0 !important;
+}
+
+/* 主题给页脚加过的深色半透明遮罩一并去掉 */
+#footer::before,
+#footer::after {
+  display: none !important;
+  background: none !important;
+}
+
+/* 背景透明后文字改成白色加粗，不加光晕（按站点偏好） */
+#footer-wrap,
+#footer-wrap a,
+#footer-wrap .footer-separator {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+#footer-wrap a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+  text-decoration: underline;
+}
+
+/* ---------- 4. 首页 banner：去掉暗色遮罩，文字改白色加粗 ---------- */
+#page-header.full_page::before {
+  background: transparent !important;
+}
+
+#page-header.full_page #site-title,
+#page-header.full_page #site-subtitle,
+#page-header.full_page #scroll-down .scroll-down-effects,
+#page-header.full_page #nav a,
+#page-header.full_page #nav #site-name,
+#page-header.full_page #nav .site-page {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 5. 滚动后的固定导航：白色加粗 ---------- */
+#page-header.nav-fixed #nav a,
+#page-header.nav-fixed #nav #site-name,
+#page-header.nav-fixed #nav .site-page,
+#page-header.nav-fixed #nav #toggle-menu,
+#page-header.nav-visible #nav a,
+#page-header.nav-visible #nav #site-name,
+#page-header.nav-visible #nav .site-page,
+#page-header.nav-visible #nav #toggle-menu {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 6. 界面上的有色控件统一改成透明 ---------- */
+/* 右下角浮动按钮：去掉蓝色圆底，只留白色加粗图标 */
+#rightside > div > button,
+#rightside > div > a,
+#rightside button,
+#darkmode,
+#rightside_config,
+#go-up {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* 翻页按钮：白字加粗；当前页给一个半透明白色底作为“选中”效果 */
+#pagination .page-number,
+#pagination .prev,
+#pagination .next,
+.pagination .page-number,
+.pagination .prev,
+.pagination .next {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+#pagination .page-number.current,
+.pagination .page-number.current {
+  border-radius: 4px !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
+}
+
+/* 右下角控件：悬停/按下时给一个半透明白色圆底作为“选中”反馈 */
+#rightside button:hover,
+#rightside button:active,
+#darkmode:hover,
+#rightside_config:hover,
+#go-up:hover {
+  border-radius: 50% !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+/* 侧栏卡片里的 Follow Me 按钮：去掉蓝底（卡片是白底，文字用深色） */
+#card-info-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 7. 首页中间的大标题改成黑色 ---------- */
+#page-header.full_page #site-title {
+  color: #000000 !important;
+}
+
+/* ---------- 8. 页面卡片：普通半透明白 + 一圈边界（不用模糊） ---------- */
+html:not([data-theme='dark']) {
+  /* 普通半透明：用中性灰（不是白色）薄纱，背景能透出来 */
+  --card-bg: rgba(16, 18, 24, .38) !important;
+}
+
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border: 1px solid rgba(255, 255, 255, .50) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 翻页那一整条不要再有背景/边界（之前误加过，会成一条长条） */
+.pagination,
+.layout > .recent-posts .pagination,
+#pagination {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- 9. 控件悬停/按下也显示"选中"效果 ---------- */
+/* 翻页：鼠标悬停或手指按下，与"当前页"一样出现半透明白色圆角底 */
+.pagination > *:not(.space):hover,
+.pagination > *:not(.space):active,
+#pagination .page-number:hover,
+#pagination .page-number:active,
+#pagination .extend:hover,
+#pagination .extend:active,
+#pagination .prev:hover,
+#pagination .next:hover {
+  border-radius: 4px !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* 个人名片 Follow Me：悬停/按下给半透明白底 + 主题色文字 */
+#card-info-btn:hover,
+#card-info-btn:active {
+  border-radius: 8px !important;
+  background: rgba(16, 18, 24, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
+}
+
+
+/* 右下角浮动控件悬停/键盘聚焦/按下 */
+#rightside button:hover,
+#rightside button:focus-visible,
+#rightside button:active,
+#darkmode:hover,
+#rightside_config:hover,
+#go-up:hover {
+  border-radius: 50% !important;
+  background: rgba(16, 18, 24, .38) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+/* ---------- 10. 首页 banner 上的三个社交图标：改成和顶部导航一样的白色，不加悬停底色 ---------- */
+#page-header.full_page #site_social_icons .social-icon,
+#page-header.full_page #site_social_icons .social-icon i {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+/* ---------- 11. 半透明卡片里的文字统一改成白色（提高对比），并保持边界 ---------- */
+#recent-posts > .recent-post-item,
+#recent-posts > .recent-post-item a,
+#recent-posts > .recent-post-item .content,
+#recent-posts > .recent-post-item time,
+#recent-posts > .recent-post-item .article-meta-label,
+#recent-posts > .recent-post-item .article-meta-separator,
+#aside-content .card-widget,
+#aside-content .card-widget a,
+#aside-content .card-widget time,
+#aside-content .card-widget .author-info__name,
+#aside-content .card-widget .headline,
+#aside-content .card-widget .length-num,
+#aside-content .card-widget .item-headline,
+#aside-content .card-widget .aside-list-item .content,
+#aside-content .card-widget .item-name,
+#aside-content .card-widget .item-count,
+.layout > div:first-child:not(.recent-posts) {
+  color: rgba(255, 255, 255, .94) !important;
+}
+
+/* 次要信息（时间、分隔符、摘要）淡一点 */
+#recent-posts > .recent-post-item time,
+#recent-posts > .recent-post-item .article-meta-label,
+#recent-posts > .recent-post-item .article-meta-separator,
+#aside-content .card-widget time,
+#aside-content .card-widget .aside-list-item .content,
+#aside-content .card-widget .headline {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+/* 卡片标题白色加粗 */
+#recent-posts > .recent-post-item .article-title,
+#recent-posts > .recent-post-item .article-title:hover {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* 正文卡片（文章页）里的文字也改白色 */
+#post,
+#page,
+#article-container,
+#article-container p,
+#article-container li,
+#article-container blockquote {
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+#article-container a {
+  color: #8ecdfa !important;
+}
+
+/* 归档/标签/分类页的列表文字 */
+#archive .post-title a,
+#archive .post-meta,
+#archive time,
+#tag .post-title a,
+#category .post-title a {
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+/* 卡片边界保持细白线 */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+/* 正文卡片内的标题/加粗/图片说明也改白色，避免深色卡片上看不清 */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6,
+#article-container strong,
+#article-container b {
+  color: #ffffff !important;
+}
+
+#article-container .img-caption {
+  color: rgba(255, 255, 255, .62) !important;
+}
+
+/* ---------- 12. 首页 banner 背景改为透明（复用全局背景图），消除滚动时 banner 与页面背景的图案接缝/边界 ---------- */
+#page-header.full_page {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* banner 下方的页面背景保持固定覆盖整屏，避免滚动时露底 */
+#web_bg {
+  background-attachment: scroll !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
+
+/* ---------- 13. 归档 / 标签 / 分类等列表页：卡片内文字与链接统一白色（与首页一致） ---------- */
+.layout > div:first-child:not(.recent-posts) a,
+.layout > div:first-child:not(.recent-posts) .post-meta,
+.layout > div:first-child:not(.recent-posts) .post-meta a,
+.layout > div:first-child:not(.recent-posts) time,
+.layout > div:first-child:not(.recent-posts) .tag-cloud-title,
+.layout > div:first-child:not(.recent-posts) .article-sort-title,
+.layout > div:first-child:not(.recent-posts) .article-sort-item,
+#archive .article-sort-item-title,
+#tag .tag-cloud-list a,
+#category .category-list a {
+  color: rgba(255, 255, 255, .94) !important;
+}
+
+/* 链接悬停时用主题色，hover 更明确 */
+#archive .article-sort-item-title:hover,
+#tag .tag-cloud-list a:hover,
+#category .category-list a:hover,
+.layout > div:first-child:not(.recent-posts) a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+/* 归档时间轴的圆点/竖线颜色跟主题走，这里只保证不出现浅灰看不清 */
+#archive .article-sort-item:before,
+#archive .article-sort-title:before {
+  border-color: rgba(255, 255, 255, .6) !important;
+}
+
+/* ---------- 14. 首页中间大标题：更粗的透明黑 ---------- */
+#page-header.full_page #site-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  letter-spacing: .5px;
+}
+
+/* ---------- 15. 时间轴 / 标签 / 分类等内页的页头：与首页一致（背景透明复用全局背景），但保留原高度不占全屏 ---------- */
+#page-header.not-home-page,
+#page-header.not-top-img {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#page-header.not-home-page::before,
+#page-header.not-top-img::before {
+  background: transparent !important;
+}
+
+/* 内页页头的大标题与首页标题同款：透明黑 + 加粗 */
+#page-header.not-home-page #page-site-info .page-title,
+#page-header.not-home-page #page-site-info h1,
+#page-header.not-top-img #page-site-info .page-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 16. 所有内页页头标题统一成与首页标题完全同款（颜色/字重/字距） ---------- */
+#page-header #site-title,
+#page-header .page-title,
+#page-header #page-site-info h1,
+#page-header #page-site-info .page-title {
+  color: rgba(0, 0, 0, .62) !important;
+  font-weight: 800 !important;
+  letter-spacing: .5px !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 17. 手机端侧边菜单：模糊透黑（与卡片同材质） ---------- */
+#sidebar-menus {
+  background: rgba(16, 18, 24, .28) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.1) !important;
+  backdrop-filter: blur(22px) saturate(1.1) !important;
+  border-left: 1px solid rgba(255, 255, 255, .18) !important;
+  color: #ffffff !important;
+}
+
+#sidebar-menus .site-data .headline {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+#sidebar-menus .site-data .length-num,
+#sidebar-menus .menus_item a,
+#sidebar-menus .menus_item .site-page,
+#sidebar-menus .site-page i,
+#sidebar-menus .sidebar-menu-item a {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+#sidebar-menus .menus_item a:hover,
+#sidebar-menus .sidebar-menu-item a:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+#sidebar-menus hr {
+  border-top-color: rgba(255, 255, 255, .18) !important;
+}
+
+/* ---------- 18. 搜索弹窗：模糊透黑 ---------- */
+.search-dialog {
+  background: rgba(16, 18, 24, .52) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.1) !important;
+  backdrop-filter: blur(22px) saturate(1.1) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35) !important;
+}
+
+.search-nav {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+}
+
+.search-dialog-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.search-close-button,
+.search-close-button i {
+  color: rgba(255, 255, 255, .85) !important;
+}
+
+.search-dialog hr {
+  border-top-color: rgba(255, 255, 255, .15) !important;
+}
+
+.local-search-box--input {
+  background: rgba(255, 255, 255, .10) !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.local-search-box--input::placeholder {
+  color: rgba(255, 255, 255, .55) !important;
+}
+
+#local-search-input i,
+.local-search-box i {
+  color: rgba(255, 255, 255, .8) !important;
+}
+
+#local-search-results,
+#local-search-results * {
+  color: rgba(255, 255, 255, .90) !important;
+}
+
+#local-search-results .search-result-title,
+#local-search-results a.search-result-title {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+#local-search-results a.search-result-title:hover {
+  color: var(--theme-color, #49b1f5) !important;
+}
+
+#local-search-results .search-keyword {
+  color: #8ecdfa !important;
+  background: transparent !important;
+}
+
+#local-search-results .local-search__hit-item {
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+}
+
+/* ---------- 19. 导航栏文字与首页统一：白色、加粗、无阴影 ---------- */
+#nav #site-name,
+#nav #site-name a,
+#nav a,
+#nav .site-page,
+#nav #toggle-menu,
+#nav #search-button,
+#nav .nav-button {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- 20. 菜单/搜索的遮罩调淡，玻璃面板才会显得更透 ---------- */
+#menu-mask {
+  background: rgba(0, 0, 0, .30) !important;
+}
+
+#search-mask {
+  background: rgba(0, 0, 0, .30) !important;
+}
+
+/* ---------- 21. 浏览器滚动条：改成与卡片一致的透黑，去掉蓝色滑块和上下箭头 ---------- */
+*::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(16, 18, 24, .38) !important;
+  border-radius: 6px !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 18, 24, .55) !important;
+}
+
+/* 上下箭头按钮：隐藏掉，避免出现蓝色小块 */
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 18, 24, .38) transparent;
+}
+
+/* ---------- 22. 全站去蓝色：分隔线、导航选中条、文本选中、搜索/版权等细节统一成中性/透黑风格 ---------- */
+/* 分隔线（hr + 剪刀图标）：蓝 → 半透明白 */
+html:not([data-theme='dark']) {
+  --hr-border: rgba(255, 255, 255, .26) !important;
+  --hr-before-color: rgba(255, 255, 255, .55) !important;
+}
+
+/* 导航菜单选中/悬停那条下划线：蓝 → 透黑 */
+#nav .site-page:not(.child)::after,
+#menus .site-page:not(.child)::after {
+  background-color: rgba(16, 18, 24, .55) !important;
+}
+
+/* 文字选中：蓝绿 → 透黑（白字） */
+::selection {
+  background: rgba(16, 18, 24, .55) !important;
+  color: #ffffff !important;
+}
+
+::-moz-selection {
+  background: rgba(16, 18, 24, .55) !important;
+  color: #ffffff !important;
+}
+
+/* 搜索弹窗：导航底色/加载图标/结果小圆点 */
+.search-nav,
+.search-nav .search-dialog-title,
+#loading-status,
+#loading-status i {
+  color: #ffffff !important;
+}
+
+.local-search__hit-item::before {
+  border-color: rgba(255, 255, 255, .6) !important;
+}
+
+/* 版权卡片的图标 */
+.post-copyright::before {
+  color: rgba(255, 255, 255, .6) !important;
+}
+
+/* 文章页页头兜底底色：蓝 → 透明 */
+#page-header.post-bg {
+  background-color: transparent !important;
+}
+
+/* 页脚链接悬停：蓝 → 白色下划线 */
+#footer-wrap a:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+/* ---------- 23. 目录（TOC）选中项：蓝绿高亮 → 半透明白（卡片是深色玻璃） ---------- */
+#card-toc .toc-link {
+  color: rgba(255, 255, 255, .86) !important;
+}
+
+#card-toc .toc-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, .10) !important;
+  border-radius: 4px;
+}
+
+#card-toc .toc-link.active {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #ffffff !important;
+  border-radius: 4px;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, .75) !important;
+}
+
+#card-toc .toc-percentage,
+#card-toc .toc-percentage * {
+  color: rgba(255, 255, 255, .70) !important;
+}
+
+/* ---------- 24. 版权声明卡片：蓝色文字改白色 ---------- */
+#post .post-copyright,
+#post .post-copyright *,
+#post .post-copyright-meta {
+  color: rgba(255, 255, 255, .90) !important;
+}
+
+#post .post-copyright a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+#post .post-copyright .post-copyright-meta i {
+  color: rgba(255, 255, 255, .70) !important;
+}
+
+/* ---------- 25. 归档页"文章总览"下的小横线：淡蓝 → 透明白 ---------- */
+.article-sort-title::after,
+#archive .article-sort-title::after {
+  background: rgba(255, 255, 255, .55) !important;
+}
+
+/* ---------- 26. 侧栏归档/分类悬停底色、标签云悬停、文章元信息图标：统一白色系 ---------- */
+html:not([data-theme='dark']) {
+  --text-bg-hover: rgba(255, 255, 255, .16) !important;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border-radius: 4px;
+}
+
+#aside-content .card-archives ul.card-archive-list > .card-archive-list-item a:hover,
+#aside-content .card-categories ul.card-category-list > .card-category-list-item a:hover {
+  color: #ffffff !important;
+  border-radius: 4px;
+}
+
+/* 文章列表中"发表于"左侧的日历等图标：改成和文字同样的颜色 */
+#recent-posts .article-meta-wrap i,
+#recent-posts .article-meta-wrap .fas,
+#recent-posts .article-meta-wrap .far,
+.article-meta-wrap i,
+.article-meta-wrap .fas,
+.article-meta-wrap .far {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+/* ---------- 27. 页头大标题（首页 CharerChou / 标签页 / 时间轴页）：透白 + 尽可能粗 ---------- */
+#page-header.full_page #site-title,
+#page-header.not-home-page #site-title,
+#page-header.not-home-page .page-title,
+#page-header.not-home-page #page-site-info h1,
+#page-header.not-home-page #page-site-info .page-title,
+#page-header.not-top-img #site-title,
+#page-header.not-top-img .page-title,
+#page-header.not-top-img #page-site-info h1,
+#page-header.not-top-img #page-site-info .page-title {
+  color: rgba(255, 255, 255, .75) !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+  letter-spacing: .5px !important;
+  -webkit-text-stroke: .5px rgba(255, 255, 255, .85);
+}
+
+/* ---------- 28. 时间轴/标签/分类页里的日期等图标：改成和旁边文字一样的颜色 ---------- */
+#archive .article-sort-item i,
+#archive .article-sort-item .post-meta i,
+#archive .post-meta i,
+#archive .article-sort-item time i,
+#tag .post-meta i,
+#category .post-meta i,
+.article-sort-item .post-meta i {
+  color: inherit !important;
+}
+
+/* 时间轴条目的"日历图标 + 日期"同色 */
+#archive .article-sort-item-time,
+#archive .article-sort-item-time i,
+#archive .article-sort-item-time time,
+.article-sort-item-time i,
+.article-sort-item-time time {
+  color: rgba(255, 255, 255, .92) !important;
+}
