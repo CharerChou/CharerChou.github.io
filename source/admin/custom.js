@@ -88,6 +88,7 @@
     .jump-sheet-head .jump-count { flex: auto; font-size: 12px; color: #999; font-weight: 400; }
     .jump-sheet-head button { border: 0; background: transparent; font-size: 20px;
       line-height: 1; padding: 4px 8px; cursor: pointer; color: #555; flex: none; }
+    .jump-sheet-head .jump-order { font-size: 13px; color: #2f6fed; padding: 6px 8px; }
     .jump-sheet-list { overflow: auto; padding: 4px 0 20px; -webkit-overflow-scrolling: touch; }
     .jump-row { display: flex; align-items: center; width: 100%; border: 0;
       background: transparent; padding: 0 12px 0 0; font: inherit; color: inherit;
@@ -607,8 +608,6 @@
     sheet.className = 'jump-sheet';
 
     // 按级别建树，默认只展开最外层
-    const keyMap = new Map();
-    let seq = 0;
     const roots = [];
     const stack = [];
     outline.forEach((it) => {
@@ -618,7 +617,17 @@
       stack.push(node);
     });
 
-    const renderNodes = (nodes) => nodes.map((node) => {
+    // 排序：默认倒序（最新的标题在最上面），用户可切换正序/倒序，选择会记住
+    let order = 'desc';
+    try {
+      if (localStorage.getItem('cms-outline-order') === 'asc') order = 'asc';
+    } catch (e) { /* ignore */ }
+    let keyMap = new Map();
+    let seq = 0;
+
+    const ordered = (nodes) => (order === 'desc' ? [...nodes].reverse() : nodes);
+
+    const renderNodes = (nodes) => ordered(nodes).map((node) => {
       const key = 'n' + (seq++);
       keyMap.set(key, node);
       const hasKids = node.children.length > 0;
@@ -631,23 +640,41 @@
       </div>`;
     }).join('');
 
+    const renderList = () => (roots.length
+      ? renderNodes(roots)
+      : '<div class="jump-empty">正文里还没有 # 标题</div>');
+
     const total = outline.length;
     sheet.innerHTML = `
       <div class="jump-sheet-panel" role="dialog" aria-label="文章大纲">
         <div class="jump-sheet-head">
           <b>定位</b>
           <span class="jump-count">${total ? total + ' 个标题' : ''}</span>
+          <button type="button" class="jump-order" data-act="order" aria-label="切换正序/倒序">${order === 'desc' ? '倒序 ↓' : '正序 ↑'}</button>
           <button type="button" data-act="close" aria-label="关闭">✕</button>
         </div>
         <div class="jump-sheet-list">
-          ${roots.length ? renderNodes(roots) : '<div class="jump-empty">正文里还没有 # 标题</div>'}
+          ${renderList()}
         </div>
       </div>`;
     document.body.appendChild(sheet);
 
+    const list = sheet.querySelector('.jump-sheet-list');
     const close = () => sheet.remove();
     sheet.addEventListener('click', (event) => {
       if (event.target === sheet) return close();
+
+      const orderBtn = event.target.closest('[data-act="order"]');
+      if (orderBtn) {
+        order = order === 'desc' ? 'asc' : 'desc';
+        try { localStorage.setItem('cms-outline-order', order); } catch (e) { /* ignore */ }
+        keyMap = new Map();
+        seq = 0;
+        list.innerHTML = renderList();
+        orderBtn.textContent = order === 'desc' ? '倒序 ↓' : '正序 ↑';
+        return;
+      }
+
       const row = event.target.closest('.jump-row');
       if (row) {
         const key = row.dataset.key;
