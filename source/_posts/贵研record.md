@@ -272,3 +272,11 @@ sticky: 2
 总之，能不能过500分都无所谓了，翻篇！
 
 明天周日，休息！😄😄
+
+# 2026.12.13
+
+白天没干什么，周日休息，晚上去吃了朝阳村的火锅，人均27.5，猛猛吃豌豆😋
+
+![自助小料的豌豆](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189949_1_0_4461203.jpg)
+
+![地摊火锅](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189950_1_0_6710619.jpg)
