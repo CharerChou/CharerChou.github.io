@@ -280,3 +280,9 @@ sticky: 2
 ![自助小料的豌豆](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189949_1_0_4461203.jpg)
 
 ![地摊火锅](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189950_1_0_6710619.jpg)
+
+# 2026.12.14
+
+今天上一天课。天气很冷。晚上找了几个英语博客APP，准备明天开始多听一下。
+
+![下午上课](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189991_1_0_4503616.jpg)
