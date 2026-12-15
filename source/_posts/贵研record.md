@@ -286,3 +286,13 @@ sticky: 2
 今天上一天课。天气很冷。晚上找了几个英语博客APP，准备明天开始多听一下。
 
 ![下午上课](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000189991_1_0_4503616.jpg)
+
+# 2026.12.15
+
+今天更冷了。早上去工位下着小雨，骑车的时候全副武装了，帽子围巾手套都戴上了🥶
+
+![气温](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000190032.jpg)
+
+![骑车去工位](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000190035_1_0_5252744.jpg)
+
+下午和晚上搞了搞网络，实现了在工位电脑上一边用chatgpt，一边用deepseek在服务器跑实验
