@@ -38,6 +38,15 @@
     .jump-modebar button + button { border-left: 1px solid var(--sui-border-color, rgba(127,127,127,.35)); }
     .jump-modebar button.active { background: var(--sui-selected-background-color, rgba(127,127,127,.24)); font-weight: 600; }
 
+    /* 安装成 App（独立窗口）后：底部悬浮按钮和弹层避开系统手势条安全区 */
+    @supports (padding: env(safe-area-inset-bottom)) {
+      @media (display-mode: standalone) {
+        .jump-tools { bottom: calc(92px + env(safe-area-inset-bottom)); }
+        .jump-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
+        .jump-sheet-panel { padding-bottom: env(safe-area-inset-bottom); }
+      }
+    }
+
     /* 手机端：富文本编辑器工具栏排成一行（放不下就横向滑动），不再折成两行 */
     @media (width < 768px) {
       [role="toolbar"] {
