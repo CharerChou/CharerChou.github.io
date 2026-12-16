@@ -302,3 +302,15 @@ sticky: 2
 搞了个软件版博客编辑器，现在只能凑合用，今天优化一下
 
 ![APP版本测试](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_093325.jpg)
+
+上午原神更新冰神卡池，抽了6+1，运气还可以，没怎么歪😋
+
+![抽满了冰神命座](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_235655.jpg)
+
+![武器池双金](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_235721.jpg)
+
+晚上看了复联五。太压抑了看得。完全被doom吊打，就连索尔也被虐爆😭😭😭
+
+![Avengers Doomsday](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_235928.jpg)
+
+下一部复联六赶紧来吧😭
