@@ -300,3 +300,5 @@ sticky: 2
 # 2026.12.16
 
 搞了个软件版博客编辑器，现在只能凑合用，今天优化一下
+
+![APP版本测试](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_093325.jpg)
