@@ -296,3 +296,7 @@ sticky: 2
 ![骑车去工位](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/1000190035_1_0_5252744.jpg)
 
 下午和晚上搞了搞网络，实现了在工位电脑上一边用chatgpt，一边用deepseek在服务器跑实验
+
+# 2026.12.16
+
+搞了个软件版博客编辑器，现在只能凑合用，今天优化一下
