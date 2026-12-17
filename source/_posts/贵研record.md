@@ -314,3 +314,7 @@ sticky: 2
 ![Avengers Doomsday](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261216_235928.jpg)
 
 下一部复联六赶紧来吧😭
+
+# 2026.12.17
+
+上午汇报，让我直接写论文了。我感觉系统还是有些简单不完善，投A会真是难为我了😓
