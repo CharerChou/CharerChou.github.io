@@ -323,6 +323,14 @@ sticky: 2
 
 昨天过了原神剧情，提瓦特应该完结了？主角血亲说新世界再见，新世界结束后结束星间旅行就把提瓦特当做新家园。应该不会新世界结束后就停止更新吧
 
+![她所眷爱的世界](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261219_110130.jpg)
+
+![和派蒙](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261219_110159.jpg)
+
+![提瓦特旅途结束](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261219_110232.jpg)
+
+![开心的旅途](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261219_110256.jpg)
+
 今天周六，冷，懒得去工位，昨天下午上课，上午已经去工位了。
 
 至于论文，我不可能因为写这个让我天天劳累，更何况我只想毕个业，工作内容我做的啥样自己心知肚明，怎么可能发得起顶刊。我的目标就是一篇小论文，是好是坏我不关心。因为这种事情累到我？不可能的。
