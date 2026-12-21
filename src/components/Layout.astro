@@ -1,0 +1,161 @@
+---
+import { themeConfig, site, menuItems, urlFor, t } from '../lib/config';
+import { globalConfigSite } from '../lib/seo';
+import type { SeoResult } from '../lib/seo';
+import { GLOBAL_CONFIG_JS, HEAD_INLINE_SCRIPT, NOSCRIPT_HTML } from '../lib/head-snippets';
+import { dateXml } from '../lib/date';
+import { posts, tags, type Post } from '../lib/posts';
+import Header from './Header.astro';
+import Aside from './Aside.astro';
+import Footer from './Footer.astro';
+import RightSide from './RightSide.astro';
+import SearchDialog from './SearchDialog.astro';
+
+interface Props {
+  seo: SeoResult;
+  /** 页面标题（写入 GLOBAL_CONFIG_SITE.title / tab title 的前半部分） */
+  label: string;
+  /** 编码后的页面路径（含首尾 /） */
+  path: string;
+  isPost: boolean;
+  isHome: boolean;
+  isToc: boolean;
+  updated: Date;
+  headerClass: string;
+  headerStyle: string;
+  siteTitle: string;
+  post?: Post;
+  pageType?: 'post' | 'page';
+  showAside?: boolean;
+  showToc?: boolean;
+  tocHtml?: string;
+  showPageSiteInfo?: boolean;
+}
+
+const {
+  seo,
+  label,
+  isPost,
+  isHome,
+  isToc,
+  updated,
+  headerClass,
+  headerStyle,
+  siteTitle,
+  post,
+  pageType = isPost ? 'post' : 'page',
+  showAside = true,
+  showToc = false,
+  tocHtml = '',
+  showPageSiteInfo = true,
+} = Astro.props;
+
+const menus = menuItems();
+const author = site.author;
+const copyright = site.author;
+const favicon = themeConfig?.favicon || '/images/zjhimgbedList.png';
+const avatarImg = themeConfig?.avatar?.img || '/images/universe-astronaut.jpg';
+const errorFlink = urlFor(themeConfig?.error_img?.flink || '/img/friend_404.gif');
+const injectHead: string[] = themeConfig?.inject?.head || [];
+const localSearch = Boolean(themeConfig?.local_search?.enable && !themeConfig?.algolia_search?.enable);
+const siteUpdated = isPost && post ? post.updated : updated;
+const configSite = globalConfigSite(label, {
+  isPost,
+  isHome,
+  isToc,
+  updated: siteUpdated,
+});
+const htmlClassHideAside = themeConfig?.aside?.enable && themeConfig?.aside?.hide ? 'hide-aside' : '';
+const themeColor = themeConfig?.display_mode === 'dark' ? '#0d0d0d' : '#ffffff';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" class={htmlClassHideAside || undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>{seo.fullTitle}</title>
+    {seo.metaKeywords && <meta name="keywords" content={seo.metaKeywords} />}
+    <meta name="author" content={author} />
+    <meta name="copyright" content={copyright} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content={themeColor} />
+
+    <Fragment set:html={seo.ogHtml} />
+
+    <link rel="shortcut icon" href={favicon} />
+    <link rel="canonical" href={seo.canonical} />
+    <link rel="preconnect" href="//cdn.jsdelivr.net" />
+    <link rel="preconnect" href="//busuanzi.ibruce.info" />
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/pluginsSrc/@fancyapps/ui/dist/fancybox.css" media="print" onload="this.media='all'" />
+    <script set:html={GLOBAL_CONFIG_JS} />
+    <script id="config-diff" set:html={configSite} />
+    <Fragment set:html={NOSCRIPT_HTML} />
+    <script set:html={HEAD_INLINE_SCRIPT} />
+    {injectHead.map((line) => <Fragment set:html={line} />)}
+    <meta name="generator" content="Astro" />
+  </head>
+  <body>
+    {themeConfig?.background && <div id="web_bg" />}
+
+    <div id="sidebar">
+      <div id="menu-mask" />
+      <div id="sidebar-menus">
+        <div class="avatar-img is-center">
+          <img src={avatarImg} onerror={`onerror=null;src='${errorFlink}'`} alt="avatar" />
+        </div>
+        <div class="sidebar-site-data site-data is-center">
+          <a href={`/${site.archiveDir}/`}>
+            <div class="headline">{t('aside.articles')}</div>
+            <div class="length-num">{posts.length}</div>
+          </a>
+          <a href={`/${site.tagDir}/`}>
+            <div class="headline">{t('aside.tags')}</div>
+            <div class="length-num">{tags.length}</div>
+          </a>
+          <a href={`/${site.categoryDir}/`}>
+            <div class="headline">{t('aside.categories')}</div>
+            <div class="length-num">0</div>
+          </a>
+        </div>
+        <hr />
+        <div class="menus_items">
+          {menus.map((item) => (
+            <div class="menus_item">
+              <a class="site-page" href={item.path}>
+                <i class={`fa-fw ${item.icon}`} />
+                <span>{` ${item.label}`}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class={pageType} id="body-wrap">
+      <Header headerClass={headerClass} headerStyle={headerStyle} siteTitle={siteTitle} isHome={isHome} isPost={isPost} post={post} showPageSiteInfo={showPageSiteInfo} />
+
+      <main class="layout" id="content-inner">
+        <slot />
+        {showAside && <Aside isPost={isPost} showToc={showToc} tocHtml={tocHtml} />}
+      </main>
+
+      <Footer />
+    </div>
+
+    <RightSide isPost={isPost} showToc={showToc} />
+    {localSearch && <SearchDialog />}
+
+    <div>
+      <script src="/js/utils.js" is:inline />
+      <script src="/js/main.js" is:inline />
+      <script src="/pluginsSrc/@fancyapps/ui/dist/fancybox.umd.js" is:inline />
+      {localSearch && <script src="/js/search/local-search.js" is:inline />}
+      <div class="js-pjax" />
+      <script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" is:inline />
+    </div>
+  </body>
+</html>

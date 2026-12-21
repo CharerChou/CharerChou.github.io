@@ -1,0 +1,235 @@
+---
+import { createRequire } from 'node:module';
+import { themeConfig, siteConfig, site, menuItems, socialItems, urlFor, t } from '../lib/config';
+import { formatDate, dateXml, fullDate, parts } from '../lib/date';
+import { tags, tagPostCount, postsByDateDesc, posts, tagPath, archivePages } from '../lib/posts';
+
+const require = createRequire(import.meta.url);
+const { Color, stripHTML } = require('hexo-util');
+
+interface Props {
+  isPost: boolean;
+  showToc: boolean;
+  tocHtml?: string;
+}
+const { isPost, showToc, tocHtml = '' } = Astro.props;
+
+const asideCfg = themeConfig.aside || {};
+const authorCfg = asideCfg.card_author || {};
+const recentCfg = asideCfg.card_recent_post || {};
+const tagsCfg = asideCfg.card_tags || {};
+const archivesCfg = asideCfg.card_archives || {};
+const webinfoCfg = asideCfg.card_webinfo || {};
+
+const errorPostImg = urlFor(themeConfig?.error_img?.post_page || '/img/404.jpg');
+const errorFlinkImg = urlFor(themeConfig?.error_img?.flink || '/img/friend_404.gif');
+const social = socialItems();
+const description = authorCfg.description || siteConfig.description || '';
+const authorImg = themeConfig?.avatar?.img || '/images/universe-astronaut.jpg';
+
+// ---- Recent posts ----
+let recentPosts: typeof posts = [];
+if (recentCfg.enable) {
+  const limit = recentCfg.limit === 0 ? posts.length : recentCfg.limit || 5;
+  const sort = recentCfg.sort === 'updated' ? 'updated' : 'date';
+  recentPosts = [...posts].sort((a, b) => (sort === 'updated' ? b.updated.getTime() - a.updated.getTime() : b.date.getTime() - a.date.getTime())).slice(0, limit);
+}
+
+// ---- Tag cloud (Hexo tagcloud helper: min_font 1.1, max_font 1.5, amount 40, color #999 -> #99a9bf, unit em) ----
+let tagCloudHtml = '';
+if (tagsCfg.enable && tags.length) {
+  const limit = tagsCfg.limit === 0 ? 0 : tagsCfg.limit || 40;
+  const list = tags.map((name) => ({ name, path: tagPath(name), length: tagPostCount[name] }));
+  const shown = limit ? list.slice(0, limit) : list;
+  const sizes: number[] = [];
+  [...shown].sort((a, b) => a.length - b.length).forEach((tag) => {
+    if (!sizes.includes(tag.length)) sizes.push(tag.length);
+  });
+  const length = sizes.length - 1;
+  const startColor = new Color('#999');
+  const endColor = new Color('#99a9bf');
+  tagCloudHtml = shown
+    .map((tag) => {
+      const ratio = length ? sizes.indexOf(tag.length) / length : 0;
+      const size = 1.1 + (1.5 - 1.1) * ratio;
+      let style = `font-size: ${parseFloat(size.toFixed(2))}em;`;
+      const midColor = startColor.mix(endColor, ratio);
+      style += ` color: ${midColor.toString()}`;
+      return `<a href="${urlFor(tag.path)}" style="${style}">${tag.name}</a>`;
+    })
+    .join(' ');
+}
+
+// ---- Archives (monthly, limit 8, order -1) ----
+let archivesHtml = '';
+if (archivesCfg.enable) {
+  const type = archivesCfg.type || 'monthly';
+  const limit = archivesCfg.limit === 0 ? 0 : archivesCfg.limit || 8;
+  const groups: Array<{ name: string; year: number; month: number; count: number }> = [];
+  for (const post of [...posts].sort((a, b) => b.date.getTime() - a.date.getTime())) {
+    const { y: year, m: month } = parts(post.date);
+    const last = groups[groups.length - 1];
+    if (type === 'monthly') {
+      if (!last || last.year !== year || last.month !== month) {
+        groups.push({ name: `${['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'][month - 1]} ${year}`, year, month, count: 1 });
+      } else last.count++;
+    } else {
+      if (!last || last.year !== year) groups.push({ name: String(year), year, month, count: 1 });
+      else last.count++;
+    }
+  }
+  const judge = limit === 0 ? groups.length : Math.min(groups.length, limit);
+  archivesHtml += `<div class="item-headline"><i class="fas fa-archive"></i><span>${t('aside.card_archives')}</span>`;
+  if (groups.length > judge) {
+    archivesHtml += `<a class="card-more-btn" href="${urlFor('/' + site.archiveDir + '/')}" title="${t('aside.more_button')}"><i class="fas fa-angle-right"></i></a>`;
+  }
+  archivesHtml += '</div><ul class="card-archive-list">';
+  for (let i = 0; i < judge; i++) {
+    const item = groups[i];
+    let href = `/${site.archiveDir}/${item.year}/`;
+    if (type === 'monthly') href += `${String(item.month).padStart(2, '0')}/`;
+    archivesHtml += `<li class="card-archive-list-item"><a class="card-archive-list-link" href="${urlFor(href)}"><span class="card-archive-list-date">${item.name}</span><span class="card-archive-list-count">${item.count}</span></a></li>`;
+  }
+  archivesHtml += '</ul>';
+}
+
+const buildTime = new Date();
+const lastPushDate = dateXml(buildTime);
+---
+
+<div id="aside-content" class="aside-content">
+  {asideCfg.card_author?.enable && (
+    <div class="card-widget card-info">
+      <div class="is-center">
+        <div class="avatar-img">
+          <img src={authorImg} onerror={`this.onerror=null;this.src='${errorFlinkImg}'`} alt="avatar" />
+        </div>
+        <div class="author-info__name">{site.author}</div>
+        <div class="author-info__description" set:html={description} />
+      </div>
+      <div class="card-info-data site-data is-center">
+        <a href={`/${site.archiveDir}/`}>
+          <div class="headline">{t('aside.articles')}</div>
+          <div class="length-num">{posts.length}</div>
+        </a>
+        <a href={`/${site.tagDir}/`}>
+          <div class="headline">{t('aside.tags')}</div>
+          <div class="length-num">{tags.length}</div>
+        </a>
+        <a href={`/${site.categoryDir}/`}>
+          <div class="headline">{t('aside.categories')}</div>
+          <div class="length-num">0</div>
+        </a>
+      </div>
+      {authorCfg.button?.enable && (
+        <a id="card-info-btn" href={authorCfg.button.link}>
+          <i class={authorCfg.button.icon} />
+          <span>{authorCfg.button.text}</span>
+        </a>
+      )}
+      {social.length > 0 && (
+        <div class="card-info-social-icons is-center">
+          {social.map((s) => (
+            <a class="social-icon" href={s.url} target="_blank" title={s.title}>
+              <i class={s.icon} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+
+  <div class="sticky_layout">
+    {isPost && showToc && (
+      <div id="card-toc" class="card-widget">
+        <div class="item-headline">
+          <i class="fas fa-stream" />
+          <span>{t('aside.card_toc')}</span>
+          <span class="toc-percentage" />
+        </div>
+        <div class="toc-content" set:html={tocHtml} />
+      </div>
+    )}
+
+    {recentCfg.enable && (
+      <div class="card-widget card-recent-post">
+        <div class="item-headline">
+          <i class="fas fa-history" />
+          <span>{t('aside.card_recent_post')}</span>
+        </div>
+        <div class="aside-list">
+          {recentPosts.map((article) => {
+            const title = article.title || t('no_title');
+            const noCover = article.cover === false || !themeConfig?.cover?.aside_enable ? 'no-cover' : '';
+            const cover = article.cover === false ? '' : article.cover;
+            const showCover = cover && themeConfig?.cover?.aside_enable;
+            const timeVal = recentCfg.sort === 'updated' ? article.updated : article.date;
+            const timeLabel = recentCfg.sort === 'updated' ? t('post.updated') : t('post.created');
+            return (
+              <div class={`aside-list-item ${noCover}`}>
+                {showCover && (
+                  <a class="thumbnail" href={article.path} title={title}>
+                    <img src={cover} onerror={`this.onerror=null;this.src='${errorPostImg}'`} alt={title} />
+                  </a>
+                )}
+                <div class="content">
+                  <a class="title" href={article.path} title={title}>{title}</a>
+                  <time datetime={dateXml(timeVal)} title={`${timeLabel} ${fullDate(timeVal)}`}>{formatDate(timeVal, site.dateFormat)}</time>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    {!isPost && tagsCfg.enable && tags.length > 0 && (
+      <div class="card-widget card-tags">
+        <div class="item-headline">
+          <i class="fas fa-tags" />
+          <span>{t('aside.card_tags')}</span>
+        </div>
+        <div class="card-tag-cloud" set:html={tagCloudHtml} />
+      </div>
+    )}
+
+    {!isPost && archivesCfg.enable && (
+      <div class="card-widget card-archives" set:html={archivesHtml} />
+    )}
+
+    {!isPost && webinfoCfg.enable && (
+      <div class="card-widget card-webinfo">
+        <div class="item-headline">
+          <i class="fas fa-chart-line" />
+          <span>{t('aside.card_webinfo.headline')}</span>
+        </div>
+        <div class="webinfo">
+          {webinfoCfg.post_count && (
+            <div class="webinfo-item">
+              <div class="item-name">{`${t('aside.card_webinfo.article_name')} :`}</div>
+              <div class="item-count">{posts.length}</div>
+            </div>
+          )}
+          {themeConfig?.busuanzi?.site_uv && (
+            <div class="webinfo-item">
+              <div class="item-name">{`${t('aside.card_webinfo.site_uv_name')} :`}</div>
+              <div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin" /></div>
+            </div>
+          )}
+          {themeConfig?.busuanzi?.site_pv && (
+            <div class="webinfo-item">
+              <div class="item-name">{`${t('aside.card_webinfo.site_pv_name')} :`}</div>
+              <div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin" /></div>
+            </div>
+          )}
+          {webinfoCfg.last_push_date && (
+            <div class="webinfo-item">
+              <div class="item-name">{`${t('aside.card_webinfo.last_push_date.name')} :`}</div>
+              <div class="item-count" id="last-push-date" data-lastPushDate={lastPushDate}><i class="fa-solid fa-spinner fa-spin" /></div>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+</div>

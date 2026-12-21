@@ -1,0 +1,46 @@
+---
+import Layout from './Layout.astro';
+import ArticleSort from './ArticleSort.astro';
+import Pagination from './Pagination.astro';
+import { themeConfig, urlFor, t } from '../lib/config';
+import { buildSeo } from '../lib/seo';
+import { archiveCountFor, type ArchivePage } from '../lib/posts';
+
+interface Props {
+  page: ArchivePage;
+}
+const { page } = Astro.props;
+
+const path = `/${page.routeParam.join('/')}/`;
+const topImg = themeConfig.archive_img !== false ? themeConfig.archive_img || themeConfig.default_top_img : false;
+const headerClass = topImg === false ? 'not-top-img' : 'not-home-page';
+const headerStyle = topImg ? `background-image: url('${urlFor(topImg)}')` : '';
+const buildTime = new Date();
+const seo = buildSeo({
+  isPost: false,
+  isHome: false,
+  pageTitle: page.title,
+  path,
+  cover: undefined,
+});
+---
+
+<Layout
+  seo={seo}
+  label={page.title}
+  path={path}
+  isPost={false}
+  isHome={false}
+  isToc={false}
+  updated={buildTime}
+  headerClass={headerClass}
+  headerStyle={headerStyle}
+  siteTitle={page.title}
+  pageType="page"
+>
+  <div id="archive">
+    <div class="article-sort-title">{`${t('page.articles')} - ${archiveCountFor(page)}`}</div>
+    <ArticleSort posts={page.posts} />
+    <Pagination mode="list" page={page} isHome={false} />
+  </div>
+</Layout>

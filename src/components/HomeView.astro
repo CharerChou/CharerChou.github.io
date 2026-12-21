@@ -1,0 +1,45 @@
+---
+import Layout from './Layout.astro';
+import PostItem from './PostItem.astro';
+import Pagination from './Pagination.astro';
+import { siteConfig, themeConfig, urlFor } from '../lib/config';
+import { buildSeo } from '../lib/seo';
+import type { ListPage } from '../lib/posts';
+
+interface Props {
+  page: ListPage;
+}
+const { page } = Astro.props;
+
+const path = page.current === 1 ? '/' : `/${siteConfig.pagination_dir || 'page'}/${page.current}/`;
+const topImg = themeConfig.index_img !== false ? themeConfig.index_img || themeConfig.default_top_img : false;
+const headerStyle = topImg ? `background-image: url('${urlFor(topImg)}')` : '';
+const buildTime = new Date();
+const siteTitle = siteConfig.title || '';
+const seo = buildSeo({
+  isPost: false,
+  isHome: true,
+  pageTitle: '',
+  path,
+  cover: undefined,
+});
+---
+
+<Layout
+  seo={seo}
+  label={siteTitle}
+  path={path}
+  isPost={false}
+  isHome={true}
+  isToc={false}
+  updated={buildTime}
+  headerClass="full_page"
+  headerStyle={headerStyle}
+  siteTitle={siteTitle}
+  pageType="page"
+>
+  <div id="recent-posts" class="recent-posts">
+    {page.posts.map((post, index) => <PostItem post={post} index={index} isHome={true} />)}
+    <Pagination mode="list" page={page} isHome={true} />
+  </div>
+</Layout>

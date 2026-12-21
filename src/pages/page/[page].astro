@@ -1,0 +1,12 @@
+---
+import HomeView from '../../components/HomeView.astro';
+import { homePages } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return homePages.slice(1).map((page) => ({ params: { page: String(page.current) }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+
+<HomeView page={page} />

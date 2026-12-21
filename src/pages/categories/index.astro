@@ -1,0 +1,42 @@
+---
+import Layout from '../../components/Layout.astro';
+import { themeConfig, urlFor } from '../../lib/config';
+import { buildSeo } from '../../lib/seo';
+import { pageMeta } from '../../lib/posts';
+
+const meta = pageMeta.categoriesIndex;
+const path = '/categories/';
+const topImg = themeConfig.default_top_img;
+const headerClass = 'not-home-page';
+const headerStyle = `background-image: url('${urlFor(topImg)}')`;
+const title = meta.title || '分类';
+
+const seo = buildSeo({
+  isPost: false,
+  isHome: false,
+  pageTitle: title,
+  ogTitle: title,
+  path,
+  cover: meta.cover,
+  date: meta.date,
+  updated: meta.updated,
+});
+---
+
+<Layout
+  seo={seo}
+  label={title}
+  path={path}
+  isPost={false}
+  isHome={false}
+  isToc={false}
+  updated={meta.updated}
+  headerClass={headerClass}
+  headerStyle={headerStyle}
+  siteTitle={title}
+  pageType="page"
+>
+  <div id="page">
+    <div class="category-lists" />
+  </div>
+</Layout>

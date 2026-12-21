@@ -1,0 +1,108 @@
+---
+import { themeConfig, menuItems, socialItems, urlFor, site, t } from '../lib/config';
+import { formatDate, fullDate, dateXml } from '../lib/date';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  headerClass: string;
+  headerStyle: string;
+  siteTitle: string;
+  isHome: boolean;
+  isPost: boolean;
+  post?: Post;
+  showPageSiteInfo?: boolean;
+}
+
+const { headerClass, headerStyle, siteTitle, isHome, isPost, post, showPageSiteInfo = true } = Astro.props;
+const menu = menuItems();
+const social = socialItems();
+const searchEnabled = Boolean(themeConfig.algolia_search?.enable || themeConfig.local_search?.enable);
+const searchTitle = t('search.title');
+const postCreatedLabel = t('post.created');
+const postUpdatedLabel = t('post.updated');
+const postPvLabel = t('post.page_pv');
+const postTitle = post ? post.title || t('no_title') : '';
+const pvTitle = post ? post.title : '';
+---
+
+<header class={headerClass} id="page-header" style={headerStyle}>
+  <nav id="nav">
+    <span id="blog_name">
+      <a id="site-name" href={urlFor('/')}>{site.title}</a>
+    </span>
+    <div id="menus">
+      {searchEnabled && (
+        <div id="search-button">
+          <a class="site-page social-icon search">
+            <i class="fas fa-search fa-fw" />
+            <span>{` ${searchTitle}`}</span>
+          </a>
+        </div>
+      )}
+      <div class="menus_items">
+        {menu.map((item) => (
+          <div class="menus_item">
+            <a class="site-page" href={item.path}>
+              <i class={`fa-fw ${item.icon}`} />
+              <span>{` ${item.label}`}</span>
+            </a>
+          </div>
+        ))}
+      </div>
+      <div id="toggle-menu">
+        <a class="site-page">
+          <i class="fas fa-bars fa-fw" />
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  {isPost && post && (
+    <div id="post-info">
+      <h1 class="post-title">{postTitle}</h1>
+      <div id="post-meta">
+        <div class="meta-firstline">
+          <span class="post-meta-date">
+            <i class="far fa-calendar-alt fa-fw post-meta-icon" />
+            <span class="post-meta-label">{postCreatedLabel}</span>
+            <time class="post-meta-date-created" datetime={dateXml(post.date)} title={`${postCreatedLabel} ${fullDate(post.date)}`}>{formatDate(post.date, site.dateFormat)}</time>
+            <span class="post-meta-separator">{'|'}</span>
+            <i class="fas fa-history fa-fw post-meta-icon" />
+            <span class="post-meta-label">{postUpdatedLabel}</span>
+            <time class="post-meta-date-updated" datetime={dateXml(post.updated)} title={`${postUpdatedLabel} ${fullDate(post.updated)}`}>{formatDate(post.updated, site.dateFormat)}</time>
+          </span>
+        </div>
+        <div class="meta-secondline">
+          <span class="post-meta-separator">{'|'}</span>
+          <span class="post-meta-pv-cv" id="" data-flag-title={pvTitle}>
+            <i class="far fa-eye fa-fw post-meta-icon" />
+            <span class="post-meta-label">{`${postPvLabel}:`}</span>
+            <span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin" /></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  )}
+  {!isPost && isHome && (
+    <div id="site-info">
+      <h1 id="site-title">{siteTitle}</h1>
+      <div id="site_social_icons">
+        {social.map((s) => (
+          <a class="social-icon" href={s.url} target="_blank" title={s.title}>
+            <i class={s.icon} />
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+  {!isPost && isHome && (
+    <div id="scroll-down">
+      <i class="fas fa-angle-down scroll-down-effects" />
+    </div>
+  )}
+  {!isPost && !isHome && showPageSiteInfo && (
+    <div id="page-site-info">
+      <h1 id="site-title">{siteTitle}</h1>
+    </div>
+  )}
+</header>

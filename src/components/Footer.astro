@@ -1,0 +1,27 @@
+---
+import { site, themeConfig, t } from '../lib/config';
+
+const nowYear = new Date().getFullYear();
+const owner = themeConfig?.footer?.owner || {};
+const since = owner.since;
+const copyrightEnabled = Boolean(owner.enable);
+const copyrightText = since && String(since) !== String(nowYear) ? `&copy;${since} - ${nowYear} By ${site.author}` : `&copy;${nowYear} By ${site.author}`;
+const showFramework = Boolean(themeConfig?.footer?.copyright);
+const customText = themeConfig?.footer?.custom_text || '';
+---
+
+<footer id="footer" style="background-color: transparent;">
+  <div id="footer-wrap">
+    {copyrightEnabled && <div class="copyright" set:html={copyrightText} />}
+    {showFramework && (
+      <div class="framework-info">
+        <span>{`${t('footer.framework')} `}</span>
+        <a href="https://hexo.io">Hexo</a>
+        <span class="footer-separator">{'|'}</span>
+        <span>{`${t('footer.theme')} `}</span>
+        <a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a>
+      </div>
+    )}
+    {customText && <div class="footer_custom_text" set:html={customText} />}
+  </div>
+</footer>

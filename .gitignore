@@ -3,7 +3,6 @@ Thumbs.db
 db.json
 *.log
 node_modules/
-public/
 .deploy*/
 _multiconfig.yml
 
@@ -14,3 +13,18 @@ bed/
 
 # Obsidian 本地配置：插件里存着 GitHub Token，绝对不能提交
 .obsidian/
+
+# Astro
+node_modules/
+dist/
+.astro/
+# build-time copied assets (来自 themes/butterfly/source/css/custom.css、source/admin、source/images)
+public/css/custom.css
+public/admin/
+public/images/
+# 文章资源文件夹在构建时复制到 public/YYYY/... （对应文章永久链接）
+public/20??/
+
+# local dev tooling/temp
+tool/
+

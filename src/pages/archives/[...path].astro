@@ -1,0 +1,17 @@
+---
+import ArchiveView from '../../components/ArchiveView.astro';
+import { archivePages } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return archivePages
+    .filter((p) => p.routeParam.length > 1)
+    .map((page) => ({
+      params: { path: page.routeParam.slice(1).join('/') },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+---
+
+<ArchiveView page={page} />

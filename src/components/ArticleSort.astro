@@ -1,0 +1,50 @@
+---
+import { themeConfig, site, t, urlFor } from '../lib/config';
+import { formatDate, dateXml, fullDate, yearOf } from '../lib/date';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+
+const errorImg = urlFor(themeConfig?.error_img?.post_page || '/img/404.jpg');
+const coverEnabled = Boolean(themeConfig?.cover?.archives_enable);
+let year = 0;
+const rows: Array<{ type: 'year'; year: number } | { type: 'post'; post: Post }> = [];
+for (const article of posts) {
+  const tempYear = yearOf(article.date);
+  if (tempYear !== year) {
+    year = tempYear;
+    rows.push({ type: 'year', year });
+  }
+  rows.push({ type: 'post', post: article });
+}
+---
+
+<div class="article-sort">
+  {rows.map((row) => row.type === 'year' ? (
+    <div class="article-sort-item year">{row.year}</div>
+  ) : (() => {
+    const article = row.post;
+    const title = article.title || t('no_title');
+    const noCover = article.cover === false || !coverEnabled ? 'no-article-cover' : '';
+    const hasCover = article.cover !== false && Boolean(article.cover) && coverEnabled;
+    return (
+      <div class={`article-sort-item ${noCover}`}>
+        {hasCover && (
+          <a class="article-sort-item-img" href={article.path} title={title}>
+            <img src={article.cover as string} alt={title} onerror={`this.onerror=null;this.src='${errorImg}'`} />
+          </a>
+        )}
+        <div class="article-sort-item-info">
+          <div class="article-sort-item-time">
+            <i class="far fa-calendar-alt" />
+            <time class="post-meta-date-created" datetime={dateXml(article.date)} title={`${t('post.created')} ${fullDate(article.date)}`}>{formatDate(article.date, site.dateFormat)}</time>
+          </div>
+          <a class="article-sort-item-title" href={article.path} title={title}>{title}</a>
+        </div>
+      </div>
+    );
+  })())}
+</div>

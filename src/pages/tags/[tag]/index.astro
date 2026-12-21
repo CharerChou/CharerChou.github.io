@@ -1,0 +1,15 @@
+---
+import TagView from '../../../components/TagView.astro';
+import { tags, tagPages, tagSlug } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return tags.map((name) => ({
+    params: { tag: tagSlug(name) },
+    props: { name, page: tagPages[name][0] },
+  }));
+}
+
+const { name, page } = Astro.props;
+---
+
+<TagView name={name} page={page} />

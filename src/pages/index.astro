@@ -1,0 +1,8 @@
+---
+import HomeView from '../components/HomeView.astro';
+import { homePages } from '../lib/posts';
+
+const page = homePages[0];
+---
+
+<HomeView page={page} />

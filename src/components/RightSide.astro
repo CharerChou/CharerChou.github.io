@@ -1,0 +1,52 @@
+---
+import { t } from '../lib/config';
+
+interface Props {
+  isPost: boolean;
+  showToc: boolean;
+}
+const { isPost, showToc } = Astro.props;
+const { readmode, translate, darkmode, aside, chat_btn } = (await import('../lib/config')).themeConfig;
+const rightsideOrder = (await import('../lib/config')).themeConfig?.rightside_item_order || {};
+const enableOrder = Boolean(rightsideOrder.enable);
+const hideArray = enableOrder ? (rightsideOrder.hide ? String(rightsideOrder.hide).split(',') : []) : ['readmode', 'translate', 'darkmode', 'hideAside'];
+const showArray = enableOrder ? (rightsideOrder.show ? String(rightsideOrder.show).split(',') : []) : ['toc', 'chat', 'comment'];
+
+const hasReadmode = isPost && Boolean(readmode);
+const hasTranslate = Boolean(translate?.enable);
+const hasDarkmode = Boolean(darkmode?.enable && darkmode?.button);
+const hasHideAside = Boolean(aside?.enable && aside?.button && false === false); // page.aside !== false 恒成立
+const showConfigBtn = !enableOrder && ((isPost && (hasReadmode || hasTranslate || hasDarkmode)) || (!isPost && (hasTranslate || hasDarkmode)));
+---
+
+<div id="rightside">
+  <div id="rightside-config-hide">
+    {hideArray.includes('readmode') && hasReadmode && (
+      <button id="readmode" type="button" title={t('rightside.readmode_title')}><i class="fas fa-book-open" /></button>
+    )}
+    {hideArray.includes('translate') && hasTranslate && (
+      <button id="translateLink" type="button" title={t('rightside.translate_title')}>{translate.default}</button>
+    )}
+    {hideArray.includes('darkmode') && hasDarkmode && (
+      <button id="darkmode" type="button" title={t('rightside.night_mode_title')}><i class="fas fa-adjust" /></button>
+    )}
+    {hideArray.includes('hideAside') && hasHideAside && (
+      <button id="hide-aside-btn" type="button" title={t('rightside.aside')}><i class="fas fa-arrows-alt-h" /></button>
+    )}
+  </div>
+  <div id="rightside-config-show">
+    {enableOrder && rightsideOrder.hide && (
+      <button id="rightside_config" type="button" title={t('rightside.setting')}><i class="fas fa-cog fa-spin" /></button>
+    )}
+    {showConfigBtn && (
+      <button id="rightside_config" type="button" title={t('rightside.setting')}><i class="fas fa-cog fa-spin" /></button>
+    )}
+    {showArray.includes('toc') && showToc && (
+      <button id="mobile-toc-button" class="close" type="button" title={t('rightside.toc')}><i class="fas fa-list-ul" /></button>
+    )}
+    {showArray.includes('chat') && chat_btn && (
+      <button id="chat_btn" type="button" title={t('rightside.chat')}><i class="fas fa-sms" /></button>
+    )}
+    <button id="go-up" type="button" title={t('rightside.back_to_top')}><i class="fas fa-arrow-up" /></button>
+  </div>
+</div>

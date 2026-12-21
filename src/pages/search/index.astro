@@ -1,0 +1,43 @@
+---
+import Layout from '../../components/Layout.astro';
+import { themeConfig, siteConfig, urlFor } from '../../lib/config';
+import { buildSeo } from '../../lib/seo';
+import { pageMeta } from '../../lib/posts';
+
+const meta = pageMeta.search;
+const path = '/search/';
+const topImg = themeConfig.default_top_img;
+const headerClass = 'not-home-page';
+const headerStyle = `background-image: url('${urlFor(topImg)}')`;
+const pageTitle = meta.title || siteConfig.title || '';
+const siteTitle = meta.title || siteConfig.title || '';
+
+const seo = buildSeo({
+  isPost: false,
+  isHome: false,
+  pageTitle,
+  ogTitle: siteTitle,
+  path,
+  cover: meta.cover,
+  date: meta.date,
+  updated: meta.updated,
+});
+---
+
+<Layout
+  seo={seo}
+  label={pageTitle}
+  path={path}
+  isPost={false}
+  isHome={false}
+  isToc={false}
+  updated={meta.updated}
+  headerClass={headerClass}
+  headerStyle={headerStyle}
+  siteTitle={siteTitle}
+  pageType="page"
+>
+  <div id="page">
+    <div id="article-container" />
+  </div>
+</Layout>

@@ -1,0 +1,8 @@
+---
+import ArchiveView from '../../components/ArchiveView.astro';
+import { archivePages } from '../../lib/posts';
+
+const page = archivePages.find((p) => p.routeParam.length === 1)!;
+---
+
+<ArchiveView page={page} />

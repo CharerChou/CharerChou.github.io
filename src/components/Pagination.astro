@@ -1,0 +1,100 @@
+---
+import { themeConfig, t, urlFor } from '../lib/config';
+import type { ListPage, Post } from '../lib/posts';
+
+interface Props {
+  mode: 'list' | 'post';
+  page?: ListPage;
+  isHome?: boolean;
+  currentPost?: Post;
+  posts?: Post[];
+}
+const { mode, page, isHome = false, currentPost, posts = [] } = Astro.props;
+
+const errorImg = urlFor(themeConfig?.error_img?.post_page || '/img/404.jpg');
+const prevText = '<i class="fas fa-chevron-left fa-fw"></i>';
+const nextText = '<i class="fas fa-chevron-right fa-fw"></i>';
+
+let prevPost: Post | null = null;
+let nextPost: Post | null = null;
+if (mode === 'post' && currentPost) {
+  const idx = posts.findIndex((p) => p.path === currentPost.path);
+  const older = idx >= 0 && idx + 1 < posts.length ? posts[idx + 1] : null;
+  const newer = idx > 0 ? posts[idx - 1] : null;
+  if (themeConfig?.post_pagination === 2) {
+    prevPost = older;
+    nextPost = newer;
+  } else {
+    prevPost = newer;
+    nextPost = older;
+  }
+}
+
+function coverOf(p: Post): string {
+  return p.cover === false ? p.randomcover : (p.cover as string);
+}
+
+// 列表分页（对应 hexo paginator helper，mid_size:1）
+function listPages() {
+  if (!page) return [] as Array<{ html: string; kind: 'prev' | 'page' | 'next' }>;
+  const current = page.current;
+  const total = page.total;
+  const link = (i: number) => {
+    if (isHome) return i === 1 ? '/' : `/page/${i}/#content-inner`;
+    return i === 1 ? page.base : `${page.base}page/${i}/`;
+  };
+  const pageTag = (i: number) => {
+    if (i === current) return `<span class="page-number current">${i}</span>`;
+    return `<a class="page-number" href="${link(i)}">${i}</a>`;
+  };
+  const out: Array<{ html: string; kind: 'prev' | 'page' | 'next' }> = [];
+  if (current > 1) out.push({ kind: 'prev', html: `<a class="extend prev" rel="prev" href="${link(current - 1)}">${prevText}</a>` });
+  const leftEnd = Math.min(1, current - 1);
+  const rightEnd = Math.max(total - 1 + 1, current + 1);
+  const leftMid = Math.max(leftEnd + 1, current - 1);
+  const rightMid = Math.min(rightEnd - 1, current + 1);
+  for (let i = 1; i <= leftEnd; i++) out.push({ kind: 'page', html: pageTag(i) });
+  if (leftMid - leftEnd > 1) out.push({ kind: 'page', html: '<span class="space">&hellip;</span>' });
+  for (let i = leftMid; i < current; i++) out.push({ kind: 'page', html: pageTag(i) });
+  out.push({ kind: 'page', html: pageTag(current) });
+  for (let i = current + 1; i <= rightMid; i++) out.push({ kind: 'page', html: pageTag(i) });
+  if (rightEnd - rightMid > 1) out.push({ kind: 'page', html: '<span class="space">&hellip;</span>' });
+  for (let i = rightEnd; i <= total; i++) out.push({ kind: 'page', html: pageTag(i) });
+  if (current < total) out.push({ kind: 'next', html: `<a class="extend next" rel="next" href="${link(current + 1)}">${nextText}</a>` });
+  return out;
+}
+const listItems = mode === 'list' ? listPages() : [];
+---
+
+{mode === 'post' ? (
+  <nav id="pagination" class="pagination-post">
+    {prevPost && (
+      <div class={`prev-post ${nextPost ? 'pull-left' : 'pull-full'}`}>
+        <a href={prevPost.path}>
+          <img class="prev-cover" src={coverOf(prevPost)} onerror={`onerror=null;src='${errorImg}'`} alt="cover of previous post" />
+          <div class="pagination-info">
+            <div class="label">{t('pagination.prev')}</div>
+            <div class="prev_info">{prevPost.title}</div>
+          </div>
+        </a>
+      </div>
+    )}
+    {nextPost && (
+      <div class={`next-post ${prevPost ? 'pull-right' : 'pull-full'}`}>
+        <a href={nextPost.path}>
+          <img class="next-cover" src={coverOf(nextPost)} onerror={`onerror=null;src='${errorImg}'`} alt="cover of next post" />
+          <div class="pagination-info">
+            <div class="label">{t('pagination.next')}</div>
+            <div class="next_info">{nextPost.title}</div>
+          </div>
+        </a>
+      </div>
+    )}
+  </nav>
+) : (
+  <nav id="pagination">
+    <div class="pagination">
+      {listItems.map((item) => <Fragment set:html={item.html} />)}
+    </div>
+  </nav>
+)}

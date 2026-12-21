@@ -1,0 +1,88 @@
+---
+import { createRequire } from 'node:module';
+import { themeConfig, site, t, urlFor } from '../lib/config';
+import { formatDate, dateXml, fullDate } from '../lib/date';
+import type { Post } from '../lib/posts';
+
+const require = createRequire(import.meta.url);
+const { stripHTML } = require('hexo-util');
+
+interface Props {
+  post: Post;
+  index: number;
+  isHome: boolean;
+}
+const { post, index, isHome } = Astro.props;
+
+const title = post.title || t('no_title');
+const position = themeConfig?.cover?.position || 'both';
+const leftOrRight = position === 'both' ? (index % 2 === 0 ? 'left' : 'right') : position === 'left' ? 'left' : 'right';
+const hasCover = post.cover !== false && Boolean(themeConfig?.cover?.index_enable);
+const postCover = post.cover === false ? '' : post.cover;
+const noCover = post.cover === false || !themeConfig?.cover?.index_enable ? 'no-cover' : '';
+const pageMeta = themeConfig?.post_meta?.page || {};
+const sticky = Boolean(isHome && ((post as any).top || post.sticky > 0));
+const dateType = pageMeta.date_type || 'created';
+const dateUpdated = dateType === 'updated';
+const dateIcon = dateUpdated ? 'fas fa-history' : 'far fa-calendar-alt';
+const dateLabel = dateUpdated ? t('post.updated') : t('post.created');
+const dateValue = dateUpdated ? post.updated : post.date;
+
+const method = themeConfig?.index_post_content?.method;
+const length = Number(themeConfig?.index_post_content?.length || 500);
+let description = '';
+if (method !== false) {
+  if (method === 1) {
+    description = ''; // 本博客文章 front matter 无 description 字段
+  } else {
+    const content = stripHTML(post.content);
+    description = content.substring(0, length) + (content.length > length ? ' ...' : '');
+  }
+}
+const avatarImg = themeConfig?.avatar?.img || '/images/universe-astronaut.jpg';
+const errorImg = themeConfig?.error_img?.post_page || '/img/404.jpg';
+---
+
+<div class="recent-post-item">
+  {hasCover && postCover && (
+    <div class={`post_cover ${leftOrRight}`}>
+      <a href={post.path} title={title}>
+        <img class="post_bg" src={postCover} onerror={`this.onerror=null;this.src='${urlFor(errorImg)}'`} alt={title} />
+      </a>
+    </div>
+  )}
+  <div class={`recent-post-info ${noCover}`}>
+    <a class="article-title" href={post.path} title={title}>{title}</a>
+    <div class="article-meta-wrap">
+      {sticky && (
+        <span class="article-meta">
+          <i class="fas fa-thumbtack sticky" />
+          <span class="sticky">{t('sticky')}</span>
+          <span class="article-meta-separator">{'|'}</span>
+        </span>
+      )}
+      {dateType && (
+        <span class="post-meta-date">
+          {dateType === 'both' ? (
+            <>
+              <i class="far fa-calendar-alt" />
+              <span class="article-meta-label">{t('post.created')}</span>
+              <time class="post-meta-date-created" datetime={dateXml(post.date)} title={`${t('post.created')} ${fullDate(post.date)}`}>{formatDate(post.date, site.dateFormat)}</time>
+              <span class="article-meta-separator">{'|'}</span>
+              <i class="fas fa-history" />
+              <span class="article-meta-label">{t('post.updated')}</span>
+              <time class="post-meta-date-updated" datetime={dateXml(post.updated)} title={`${t('post.updated')} ${fullDate(post.updated)}`}>{formatDate(post.updated, site.dateFormat)}</time>
+            </>
+          ) : (
+            <>
+              <i class={dateIcon} />
+              <span class="article-meta-label">{dateLabel}</span>
+              <time datetime={dateXml(dateValue)} title={`${dateLabel} ${fullDate(dateValue)}`}>{formatDate(dateValue, site.dateFormat)}</time>
+            </>
+          )}
+        </span>
+      )}
+    </div>
+    {method !== false && <div class="content" set:html={description} />}
+  </div>
+</div>

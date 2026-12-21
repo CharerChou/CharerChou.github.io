@@ -1,0 +1,27 @@
+---
+import { t } from '../lib/config';
+---
+
+<div id="local-search">
+  <div class="search-dialog">
+    <nav class="search-nav">
+      <span class="search-dialog-title">{t('search.title')}</span>
+      <span id="loading-status" />
+      <button class="search-close-button"><i class="fas fa-times" /></button>
+    </nav>
+    <div class="is-center" id="loading-database">
+      <i class="fas fa-spinner fa-pulse" />
+      <span>{`  ${t('search.load_data')}`}</span>
+    </div>
+    <div class="search-wrap">
+      <div id="local-search-input">
+        <div class="local-search-box">
+          <input class="local-search-box--input" placeholder={t('search.local_search.input_placeholder')} type="text" />
+        </div>
+      </div>
+      <hr />
+      <div id="local-search-results" />
+    </div>
+  </div>
+  <div id="search-mask" />
+</div>

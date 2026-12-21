@@ -1,0 +1,56 @@
+---
+import Layout from '../../components/Layout.astro';
+import { themeConfig, siteConfig, urlFor, t } from '../../lib/config';
+import { buildSeo } from '../../lib/seo';
+import { pageMeta, tags, tagPostCount, tagPath, tagFirstSeenOrder } from '../../lib/posts';
+
+const meta = pageMeta.tagsIndex;
+const path = '/tags/';
+const topImg = themeConfig.default_top_img;
+const headerClass = 'not-home-page';
+const headerStyle = `background-image: url('${urlFor(topImg)}')`;
+const title = meta.title || '标签';
+
+// cloudTags 等价实现（标签云：顺序取标签库插入顺序，按数量分档 1.2em ~ 2.1em，随机颜色）
+const ordered = [...tagFirstSeenOrder, ...tags.filter((name) => !tagFirstSeenOrder.includes(name))];
+const counts = ordered.map((name) => tagPostCount[name]);
+const sizes = Array.from(new Set(counts)).sort((a, b) => a - b);
+const length = sizes.length - 1;
+const cloudHtml = ordered
+  .map((name) => {
+    const ratio = length ? sizes.indexOf(tagPostCount[name]) / length : 0;
+    const size = 1.2 + (2.1 - 1.2) * ratio;
+    const color = `rgb(${Math.floor(Math.random() * 201)}, ${Math.floor(Math.random() * 201)}, ${Math.floor(Math.random() * 201)})`;
+    return `<a href="${urlFor(tagPath(name))}" style="font-size: ${parseFloat(size.toFixed(2))}em; color: ${color}">${name}</a>`;
+  })
+  .join('');
+
+const seo = buildSeo({
+  isPost: false,
+  isHome: false,
+  pageTitle: title,
+  ogTitle: title,
+  path,
+  cover: meta.cover,
+  date: meta.date,
+  updated: meta.updated,
+});
+---
+
+<Layout
+  seo={seo}
+  label={title}
+  path={path}
+  isPost={false}
+  isHome={false}
+  isToc={false}
+  updated={meta.updated}
+  headerClass={headerClass}
+  headerStyle={headerStyle}
+  siteTitle={title}
+  pageType="page"
+>
+  <div id="page">
+    <div class="tag-cloud-list is-center" set:html={cloudHtml} />
+  </div>
+</Layout>

@@ -1,0 +1,145 @@
+---
+import { createRequire } from 'node:module';
+import Layout from '../components/Layout.astro';
+import Pagination from '../components/Pagination.astro';
+import { themeConfig, site, t, urlFor } from '../lib/config';
+import { buildSeo } from '../lib/seo';
+import { formatDate, dateXml, fullDate } from '../lib/date';
+import { posts, postsByDateDesc, relatedPosts, tagPath, type Post } from '../lib/posts';
+
+const require = createRequire(import.meta.url);
+const { escapeHTML } = require('hexo-util');
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { path: post.route }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+
+const title = post.title || t('no_title');
+const topImg = themeConfig?.disable_top_img ? false : post.cover === false ? post.randomcover : post.cover || post.randomcover;
+const headerClass = topImg === false ? 'not-top-img' : 'post-bg';
+const headerStyle = topImg ? `background-image: url('${urlFor(topImg as string)}')` : '';
+
+const tocOnPost = Boolean(themeConfig?.toc?.post);
+const showToc = Boolean(themeConfig?.aside?.enable && tocOnPost && post.toc);
+
+const seo = buildSeo({
+  isPost: true,
+  isHome: false,
+  pageTitle: title,
+  path: post.path,
+  content: post.content,
+  cover: post.cover === false ? undefined : post.cover,
+  date: post.date,
+  updated: post.updated,
+  tags: post.tags,
+});
+
+// ---- post-copyright ----
+const copyrightEnabled = Boolean(themeConfig?.post_copyright?.enable);
+const copyrightUrl = `${site.url}${post.path}`;
+const copyrightAuthor = site.author;
+const copyrightAuthorHref = themeConfig?.post_copyright?.author_href || site.url;
+const license = themeConfig?.post_copyright?.license || 'CC BY-NC-SA 4.0';
+const licenseUrl = themeConfig?.post_copyright?.license_url || '';
+const copyrightInfo = `本博客所有文章除特别声明外，均采用 <a href="${licenseUrl}" target="_blank">${license}</a> 许可协议。转载请注明来自 <a href="${site.url}" target="_blank">${site.title}</a>！`;
+
+// ---- share ----
+const shareCfg = themeConfig?.sharejs || {};
+const shareEnabled = Boolean(shareCfg.enable) && !themeConfig?.addThis?.enable;
+const shareImage = urlFor((post.cover === false ? '' : post.cover) || themeConfig?.avatar?.img || '');
+const shareSites = shareCfg.sites || '';
+
+// ---- related posts ----
+const related = relatedPosts(post);
+let relatedHtml = '';
+if (themeConfig?.related_post?.enable && related.length) {
+  const limit = themeConfig.related_post.limit || 6;
+  const dateType = themeConfig.related_post.date_type || 'created';
+  relatedHtml += '<div class="relatedPosts">';
+  relatedHtml += `<div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>${t('post.recommend')}</span></div>`;
+  relatedHtml += '<div class="relatedPosts-list">';
+  for (let i = 0; i < Math.min(related.length, limit); i++) {
+    const r = related[i];
+    const rTitle = escapeHTML(r.title);
+    const rCover = r.cover === false ? post.randomcover : (r.cover as string);
+    relatedHtml += `<div><a href="${urlFor(r.path)}" title="${rTitle}">`;
+    relatedHtml += `<img class="cover" src="${urlFor(rCover)}" alt="cover">`;
+    if (dateType === 'created') {
+      relatedHtml += `<div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> ${formatDate(r.date, site.dateFormat)}</div>`;
+    } else {
+      relatedHtml += `<div class="content is-center"><div class="date"><i class="fas fa-history fa-fw"></i> ${formatDate(r.updated, site.dateFormat)}</div>`;
+    }
+    relatedHtml += `<div class="title">${rTitle}</div>`;
+    relatedHtml += '</div></a></div>';
+  }
+  relatedHtml += '</div></div>';
+}
+---
+
+<Layout
+  seo={seo}
+  label={title}
+  path={post.path}
+  isPost={true}
+  isHome={false}
+  isToc={showToc}
+  updated={post.updated}
+  headerClass={headerClass}
+  headerStyle={headerStyle}
+  siteTitle=""
+  post={post}
+  pageType="post"
+  showToc={showToc}
+  tocHtml={post.toc}
+>
+  <div id="post">
+    <article class="post-content" id="article-container" set:html={post.content} />
+
+    {copyrightEnabled && (
+      <div class="post-copyright">
+        <div class="post-copyright__author">
+          <span class="post-copyright-meta">{`${t('post.copyright.author')}: `}</span>
+          <span class="post-copyright-info">
+            <a href={copyrightAuthorHref}>{copyrightAuthor}</a>
+          </span>
+        </div>
+        <div class="post-copyright__type">
+          <span class="post-copyright-meta">{`${t('post.copyright.link')}: `}</span>
+          <span class="post-copyright-info">
+            <a href={copyrightUrl}>{copyrightUrl}</a>
+          </span>
+        </div>
+        <div class="post-copyright__notice">
+          <span class="post-copyright-meta">{`${t('post.copyright.copyright_notice')}: `}</span>
+          <span class="post-copyright-info" set:html={copyrightInfo} />
+        </div>
+      </div>
+    )}
+
+    <div class="tag_share">
+      {themeConfig?.post_meta?.post?.tags && post.tags.length > 0 && (
+        <div class="post-meta__tag-list">
+          {post.tags.map((tag) => (
+            <a class="post-meta__tags" href={tagPath(tag)}>{tag}</a>
+          ))}
+        </div>
+      )}
+      {shareEnabled && (
+        <div class="post_share">
+          <div class="social-share" data-image={shareImage} data-sites={shareSites} />
+          <link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'" />
+          <script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer />
+        </div>
+      )}
+    </div>
+
+    {themeConfig?.post_pagination && <Pagination mode="post" currentPost={post} posts={postsByDateDesc} />}
+
+    {relatedHtml && <Fragment set:html={relatedHtml} />}
+  </div>
+</Layout>
