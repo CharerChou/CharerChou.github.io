@@ -46,6 +46,7 @@ themes/butterfly/
 - **Flutter 博客后台 App**：仍读写 `source/_posts`、向 `source/images/uploads` 上传图片，**无需改动**；构建时自动发布到站点。
 - **改样式**：编辑 `themes/butterfly/source/css/custom.css`，并在 `themes/butterfly/_config.yml` 的 `inject.head` 里把 `/css/custom.css?v=...` 的版本号加一，让浏览器/Pages 缓存刷新（与之前完全一样）。
 - **改站点/主题配置**：`_config.yml`、`themes/butterfly/_config.yml` 继续是配置源；`src/` 里的模板会读取它们。
+- **页脚**：`src/components/Footer.astro`，框架展示为 `Astro`（`https://astro.build`），主题保留 `Butterfly` 署名。
 - **构建部署**：向 `source` 分支 push 后，GitHub Actions（`.github/workflows/deploy.yml`）用 Node 24 执行 `npm ci && npm run build`，并把 `dist/` 发布到 `main` 分支。
 
 ## 本地构建 / 预览
