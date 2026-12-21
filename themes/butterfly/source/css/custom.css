@@ -160,12 +160,8 @@
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
-/* 侧栏卡片里的 Follow Me 按钮：常显透黑圆角底 + 白字白图标（所有页面、所有状态都显示） */
-#card-info-btn,
-#card-info-btn:hover,
-#card-info-btn:active,
-#card-info-btn:focus,
-#card-info-btn:focus-visible {
+/* 侧栏卡片里的 Follow Me 按钮：常显透黑圆角底 + 白字白图标（所有页面都显示） */
+#card-info-btn {
   background: rgba(16, 18, 24, .58) !important;
   background-color: rgba(16, 18, 24, .58) !important;
   border: 1px solid rgba(255, 255, 255, .22) !important;
@@ -174,6 +170,50 @@
   font-weight: 700 !important;
   text-shadow: none !important;
   box-shadow: none !important;
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease !important;
+}
+
+/* 光标悬停 / 键盘聚焦：蓝色“选中”高亮 + 外圈光晕 + 轻微上浮 */
+#card-info-btn:hover,
+#card-info-btn:focus-visible {
+  background: rgba(73, 177, 245, .92) !important;
+  background-color: rgba(73, 177, 245, .92) !important;
+  border-color: rgba(255, 255, 255, .78) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .28), 0 0 16px rgba(73, 177, 245, .65), 0 6px 16px rgba(0, 0, 0, .28) !important;
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* 按下：更亮的实色 + 轻微内陷，像“点中”状态 */
+#card-info-btn:active {
+  background: #49b1f5 !important;
+  background-color: #49b1f5 !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .45), inset 0 2px 6px rgba(0, 0, 0, .25) !important;
+  transform: translateY(0) scale(.97);
+}
+
+#card-info-btn i {
+  transition: transform .18s ease !important;
+}
+
+#card-info-btn:hover i,
+#card-info-btn:focus-visible i {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #card-info-btn,
+  #card-info-btn i {
+    transition: none !important;
+  }
+
+  #card-info-btn:hover,
+  #card-info-btn:focus-visible,
+  #card-info-btn:active {
+    transform: none !important;
+  }
 }
 
 /* ---------- 7. 首页中间的大标题改成黑色 ---------- */
