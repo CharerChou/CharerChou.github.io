@@ -166,7 +166,7 @@ const lastPushDate = dateXml(buildTime);
             const timeVal = recentCfg.sort === 'updated' ? article.updated : article.date;
             const timeLabel = recentCfg.sort === 'updated' ? t('post.updated') : t('post.created');
             return (
-              <div class={`aside-list-item ${noCover}`}>
+              <div class={noCover ? `aside-list-item ${noCover}` : 'aside-list-item'}>
                 {showCover && (
                   <a class="thumbnail" href={article.path} title={title}>
                     <img src={cover} onerror={`this.onerror=null;this.src='${errorPostImg}'`} alt={title} />

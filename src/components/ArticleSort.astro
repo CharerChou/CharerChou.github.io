@@ -31,7 +31,7 @@ for (const article of posts) {
     const noCover = article.cover === false || !coverEnabled ? 'no-article-cover' : '';
     const hasCover = article.cover !== false && Boolean(article.cover) && coverEnabled;
     return (
-      <div class={`article-sort-item ${noCover}`}>
+      <div class={noCover ? `article-sort-item ${noCover}` : 'article-sort-item'}>
         {hasCover && (
           <a class="article-sort-item-img" href={article.path} title={title}>
             <img src={article.cover as string} alt={title} onerror={`this.onerror=null;this.src='${errorImg}'`} />

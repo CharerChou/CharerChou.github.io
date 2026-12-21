@@ -51,7 +51,7 @@ const errorImg = themeConfig?.error_img?.post_page || '/img/404.jpg';
       </a>
     </div>
   )}
-  <div class={`recent-post-info ${noCover}`}>
+  <div class={noCover ? `recent-post-info ${noCover}` : 'recent-post-info'}>
     <a class="article-title" href={post.path} title={title}>{title}</a>
     <div class="article-meta-wrap">
       {sticky && (
