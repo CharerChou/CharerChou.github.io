@@ -48,7 +48,7 @@ themes/butterfly/
 - **写文章 / 改文章**：`source/_posts/*.md`，front matter 不变（`title`、`date: YYYY-MM-DD HH:mm:ss`、`tags`、`cover`、`sticky`）。
 - **Sveltia CMS（`/admin/`）**：`source/admin/config.yml` 仍指向 `source/_posts` 与缤纷云图床，**无需改动**。
 - **Flutter 博客后台 App**：仍读写 `source/_posts`、向 `source/images/uploads` 上传图片，**无需改动**；构建时自动发布到站点。
-- **改样式**：编辑 `themes/butterfly/source/css/custom.css`，并在 `themes/butterfly/_config.yml` 的 `inject.head` 里把 `/css/custom.css?v=...` 的版本号加一（当前 `20261221f`）。
+- **改样式**：编辑 `themes/butterfly/source/css/custom.css`，并在 `themes/butterfly/_config.yml` 的 `inject.head` 里把 `/css/custom.css?v=...` 的版本号加一（当前 `20261221g`）。
 - **改站点/主题配置**：`_config.yml`、`themes/butterfly/_config.yml` 继续是配置源；`src/` 里的模板会读取它们。
 - **改主题基础样式/JS**：基础 CSS 源在 `src/assets/css/index.css`，基础 JS 在 `src/assets/js/`；纯净版备份仍在 Hexo 备份分支里。
 - **页脚**：`src/components/Footer.astro`，框架展示为 `Astro`（`https://astro.build`），主题保留 `Butterfly` 署名。

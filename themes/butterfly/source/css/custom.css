@@ -160,11 +160,11 @@
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
-/* 侧栏卡片里的 Follow Me 按钮：默认半透明白胶囊（同目录悬停态），悬停/聚焦时变为透黑胶囊（选中态） */
+/* 侧栏卡片里的 Follow Me 按钮：默认透黑胶囊（同旧版选中态），悬停/聚焦时变为半透明白胶囊 */
 #card-info-btn {
-  background: rgba(255, 255, 255, .10) !important;
-  background-color: rgba(255, 255, 255, .10) !important;
-  border: 1px solid rgba(255, 255, 255, .10) !important;
+  background: rgba(16, 18, 24, .58) !important;
+  background-color: rgba(16, 18, 24, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
   border-radius: 8px !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -173,24 +173,24 @@
   transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease !important;
 }
 
-/* 光标悬停 / 键盘聚焦（选中态）：透黑圆角底 + 白色描边 + 轻微上浮，图标同步放大 */
+/* 光标悬停 / 键盘聚焦（选中态）：半透明白胶囊 + 轻微上浮，图标同步放大 */
 #card-info-btn:hover,
 #card-info-btn:focus-visible {
-  background: rgba(16, 18, 24, .58) !important;
-  background-color: rgba(16, 18, 24, .58) !important;
-  border-color: rgba(255, 255, 255, .22) !important;
+  background: rgba(255, 255, 255, .10) !important;
+  background-color: rgba(255, 255, 255, .10) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .22) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18) !important;
   transform: translateY(-1px) scale(1.03);
 }
 
-/* 按下：更深一点的透黑 + 轻微内陷，像“点中”状态 */
+/* 按下：更亮一点的半透明白 + 轻微内陷，像“点中”状态 */
 #card-info-btn:active {
-  background: rgba(16, 18, 24, .75) !important;
-  background-color: rgba(16, 18, 24, .75) !important;
-  border-color: rgba(255, 255, 255, .35) !important;
+  background: rgba(255, 255, 255, .18) !important;
+  background-color: rgba(255, 255, 255, .18) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
   color: #ffffff !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .25) !important;
   transform: translateY(0) scale(.97);
 }
 
