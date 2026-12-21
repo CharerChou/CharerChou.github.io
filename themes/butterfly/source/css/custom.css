@@ -160,12 +160,19 @@
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
-/* 侧栏卡片里的 Follow Me 按钮：去掉蓝底（卡片是白底，文字用深色） */
-#card-info-btn {
+/* 侧栏卡片里的 Follow Me 按钮：始终透明（只保留白色图标和文字），
+   悬停/按下也不出现透黑底色（原来鼠标停在侧栏或触屏点过后，透黑底会一直显示） */
+#card-info-btn,
+#card-info-btn:hover,
+#card-info-btn:active,
+#card-info-btn:focus,
+#card-info-btn:focus-visible {
   background: transparent !important;
   background-color: transparent !important;
+  background-image: none !important;
   box-shadow: none !important;
   border: 0 !important;
+  border-radius: 0 !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   text-shadow: none !important;
@@ -220,14 +227,7 @@ html:not([data-theme='dark']) {
   box-shadow: none !important;
 }
 
-/* 个人名片 Follow Me：悬停/按下给半透明白底 + 主题色文字 */
-#card-info-btn:hover,
-#card-info-btn:active {
-  border-radius: 8px !important;
-  background: rgba(16, 18, 24, .58) !important;
-  border: 1px solid rgba(255, 255, 255, .22) !important;
-  color: #ffffff !important;
-}
+/* 个人名片 Follow Me 不再做悬停底色（见上方 #card-info-btn 规则：任何状态都透明） */
 
 
 /* 右下角浮动控件悬停/键盘聚焦/按下 */
