@@ -727,3 +727,10 @@ html:not([data-theme='dark']) {
 .article-sort-item-time time {
   color: rgba(255, 255, 255, .92) !important;
 }
+
+/* ---------- 29. 首页中间的大标题 CharerChou：放大，更醒目（手机/平板/电脑自适应） ---------- */
+#page-header.full_page #site-title {
+  font-size: clamp(2.8rem, 11vw, 5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: 1px !important;
+}
