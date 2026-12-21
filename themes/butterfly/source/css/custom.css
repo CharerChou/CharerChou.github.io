@@ -160,11 +160,11 @@
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
-/* 侧栏卡片里的 Follow Me 按钮：常显透黑圆角底 + 白字白图标（所有页面都显示） */
+/* 侧栏卡片里的 Follow Me 按钮：默认半透明白胶囊（同目录悬停态），悬停/聚焦时变为透黑胶囊（选中态） */
 #card-info-btn {
-  background: rgba(16, 18, 24, .58) !important;
-  background-color: rgba(16, 18, 24, .58) !important;
-  border: 1px solid rgba(255, 255, 255, .22) !important;
+  background: rgba(255, 255, 255, .10) !important;
+  background-color: rgba(255, 255, 255, .10) !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
   border-radius: 8px !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -173,24 +173,24 @@
   transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease !important;
 }
 
-/* 光标悬停 / 键盘聚焦：蓝色“选中”高亮 + 外圈光晕 + 轻微上浮 */
+/* 光标悬停 / 键盘聚焦（选中态）：透黑圆角底 + 白色描边 + 轻微上浮，图标同步放大 */
 #card-info-btn:hover,
 #card-info-btn:focus-visible {
-  background: rgba(73, 177, 245, .92) !important;
-  background-color: rgba(73, 177, 245, .92) !important;
-  border-color: rgba(255, 255, 255, .78) !important;
+  background: rgba(16, 18, 24, .58) !important;
+  background-color: rgba(16, 18, 24, .58) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .28), 0 0 16px rgba(73, 177, 245, .65), 0 6px 16px rgba(0, 0, 0, .28) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22) !important;
   transform: translateY(-1px) scale(1.03);
 }
 
-/* 按下：更亮的实色 + 轻微内陷，像“点中”状态 */
+/* 按下：更深一点的透黑 + 轻微内陷，像“点中”状态 */
 #card-info-btn:active {
-  background: #49b1f5 !important;
-  background-color: #49b1f5 !important;
-  border-color: #ffffff !important;
+  background: rgba(16, 18, 24, .75) !important;
+  background-color: rgba(16, 18, 24, .75) !important;
+  border-color: rgba(255, 255, 255, .35) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .45), inset 0 2px 6px rgba(0, 0, 0, .25) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35) !important;
   transform: translateY(0) scale(.97);
 }
 
