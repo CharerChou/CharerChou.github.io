@@ -160,22 +160,20 @@
   border: 1px solid rgba(255, 255, 255, .22) !important;
 }
 
-/* 侧栏卡片里的 Follow Me 按钮：始终透明（只保留白色图标和文字），
-   悬停/按下也不出现透黑底色（原来鼠标停在侧栏或触屏点过后，透黑底会一直显示） */
+/* 侧栏卡片里的 Follow Me 按钮：常显透黑圆角底 + 白字白图标（所有页面、所有状态都显示） */
 #card-info-btn,
 #card-info-btn:hover,
 #card-info-btn:active,
 #card-info-btn:focus,
 #card-info-btn:focus-visible {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+  background: rgba(16, 18, 24, .58) !important;
+  background-color: rgba(16, 18, 24, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  border-radius: 8px !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   text-shadow: none !important;
+  box-shadow: none !important;
 }
 
 /* ---------- 7. 首页中间的大标题改成黑色 ---------- */
@@ -227,7 +225,7 @@ html:not([data-theme='dark']) {
   box-shadow: none !important;
 }
 
-/* 个人名片 Follow Me 不再做悬停底色（见上方 #card-info-btn 规则：任何状态都透明） */
+/* 个人名片 Follow Me 的常显透黑底已在上面 #card-info-btn 规则里统一处理（悬停/按下保持同样样式） */
 
 
 /* 右下角浮动控件悬停/键盘聚焦/按下 */
