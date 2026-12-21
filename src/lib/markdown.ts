@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module';
 import { siteConfig } from './config';
+import { slugize, stripHTML, escapeHTML, encodeURL, tocObj, highlight } from './vendor/hexo-util/index.js';
 
 const require = createRequire(import.meta.url);
 const { marked, Renderer: MarkedRenderer, Tokenizer: MarkedTokenizer } = require('marked');
-const { slugize, stripHTML, escapeHTML, encodeURL, tocObj, highlight } = require('hexo-util');
 
 // ---------------------------------------------------------------------------
 // 1. 代码块高亮（对应 Hexo 的 before_post_render: backtick_code_block）

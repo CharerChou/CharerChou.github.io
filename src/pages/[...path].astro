@@ -1,14 +1,11 @@
 ---
-import { createRequire } from 'node:module';
 import Layout from '../components/Layout.astro';
 import Pagination from '../components/Pagination.astro';
 import { themeConfig, site, t, urlFor } from '../lib/config';
 import { buildSeo } from '../lib/seo';
 import { formatDate, dateXml, fullDate } from '../lib/date';
 import { posts, postsByDateDesc, relatedPosts, tagPath, type Post } from '../lib/posts';
-
-const require = createRequire(import.meta.url);
-const { escapeHTML } = require('hexo-util');
+import { escapeHTML } from '../lib/vendor/hexo-util/index.js';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { path: post.route }, props: { post } }));

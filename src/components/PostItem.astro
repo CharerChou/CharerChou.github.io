@@ -1,11 +1,8 @@
 ---
-import { createRequire } from 'node:module';
 import { themeConfig, site, t, urlFor } from '../lib/config';
 import { formatDate, dateXml, fullDate } from '../lib/date';
+import { stripHTML } from '../lib/vendor/hexo-util/index.js';
 import type { Post } from '../lib/posts';
-
-const require = createRequire(import.meta.url);
-const { stripHTML } = require('hexo-util');
 
 interface Props {
   post: Post;

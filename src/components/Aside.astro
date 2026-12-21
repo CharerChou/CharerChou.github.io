@@ -1,11 +1,8 @@
 ---
-import { createRequire } from 'node:module';
 import { themeConfig, siteConfig, site, menuItems, socialItems, urlFor, t } from '../lib/config';
 import { formatDate, dateXml, fullDate, parts } from '../lib/date';
 import { tags, tagPostCount, postsByDateDesc, posts, tagPath, archivePages } from '../lib/posts';
-
-const require = createRequire(import.meta.url);
-const { Color, stripHTML } = require('hexo-util');
+import { Color } from '../lib/vendor/hexo-util/index.js';
 
 interface Props {
   isPost: boolean;

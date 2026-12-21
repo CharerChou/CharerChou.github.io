@@ -857,7 +857,7 @@ css_prefix: true
 # 插入代码到头部 </head> 之前 和 底部 </body> 之前
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261221c">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261221d">
   bottom:
     # 这里不再引用外部 CDN（jsdelivr 在国内经常不可达，会阻塞页面渲染导致白屏）
 

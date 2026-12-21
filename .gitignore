@@ -16,7 +16,7 @@ bed/
 
 # Astro
 node_modules/
-dist/
+/dist/
 .astro/
 # build-time copied assets (来自 themes/butterfly/source/css/custom.css、source/admin、source/images)
 public/css/custom.css
@@ -27,4 +27,5 @@ public/20??/
 
 # local dev tooling/temp
 tool/
+
 

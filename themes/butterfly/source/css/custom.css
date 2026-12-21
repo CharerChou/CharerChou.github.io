@@ -734,3 +734,20 @@ html:not([data-theme='dark']) {
   line-height: 1.12 !important;
   letter-spacing: 1px !important;
 }
+
+/* ---------- 30. 跨文档 View Transitions（渐进增强：支持的浏览器切页时轻微淡入淡出，旧浏览器自动忽略） ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

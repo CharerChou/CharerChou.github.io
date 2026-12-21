@@ -4,12 +4,18 @@ import path from 'node:path';
 import { renderMarkdown, renderToc } from './markdown';
 import { parseDateValue, yearOf, monthOf, dayOf } from './date';
 import { siteConfig, themeConfig, site, t, urlFor } from './config';
+import { stripHTML, escapeHTML, slugize } from './vendor/hexo-util/index.js';
 
 const require = createRequire(import.meta.url);
 const yaml = require('js-yaml');
-const frontMatterPkg = require('hexo-front-matter');
-const { stripHTML, escapeHTML, slugize } = require('hexo-util');
-const { split } = frontMatterPkg as any;
+
+// 与 hexo-front-matter@3 的 split() 对旧式 front matter 的行为一致（--- 开头）
+const rFrontMatter = /^(-{3,}|;{3,})\n([\s\S]+?)\n\1\n?([\s\S]*)/;
+function split(str: string): { data?: string; content: string } {
+  const match = str.match(rFrontMatter);
+  if (match) return { data: match[2], content: match[3] || '' };
+  return { content: str };
+}
 
 const root = process.cwd();
 const POSTS_DIR = path.join(root, 'source/_posts');

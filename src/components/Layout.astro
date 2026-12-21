@@ -10,6 +10,11 @@ import Aside from './Aside.astro';
 import Footer from './Footer.astro';
 import RightSide from './RightSide.astro';
 import SearchDialog from './SearchDialog.astro';
+// 构建期资源：由 Vite 处理并输出带内容哈希的文件名（旧版是 public/css、public/js 固定路径）
+import indexCssUrl from '../assets/css/index.css?url';
+import utilsUrl from '../assets/js/utils.js?url';
+import mainUrl from '../assets/js/main.js?url';
+import localSearchUrl from '../assets/js/search/local-search.js?url';
 
 interface Props {
   seo: SeoResult;
@@ -88,7 +93,7 @@ const themeColor = themeConfig?.display_mode === 'dark' ? '#0d0d0d' : '#ffffff';
     <link rel="canonical" href={seo.canonical} />
     <link rel="preconnect" href="//cdn.jsdelivr.net" />
     <link rel="preconnect" href="//busuanzi.ibruce.info" />
-    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href={indexCssUrl} />
     <link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/pluginsSrc/@fancyapps/ui/dist/fancybox.css" media="print" onload="this.media='all'" />
     <script set:html={GLOBAL_CONFIG_JS} />
@@ -150,10 +155,10 @@ const themeColor = themeConfig?.display_mode === 'dark' ? '#0d0d0d' : '#ffffff';
     {localSearch && <SearchDialog />}
 
     <div>
-      <script src="/js/utils.js" is:inline />
-      <script src="/js/main.js" is:inline />
+      <script src={utilsUrl} is:inline />
+      <script src={mainUrl} is:inline />
       <script src="/pluginsSrc/@fancyapps/ui/dist/fancybox.umd.js" is:inline />
-      {localSearch && <script src="/js/search/local-search.js" is:inline />}
+      {localSearch && <script src={localSearchUrl} is:inline />}
       <div class="js-pjax" />
       <script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" is:inline />
     </div>

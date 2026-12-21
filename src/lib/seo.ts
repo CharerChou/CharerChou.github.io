@@ -1,10 +1,7 @@
-import { createRequire } from 'node:module';
 import { site, siteConfig, themeConfig, t, urlFor } from './config';
 import { dateXml, formatDate, fullDate } from './date';
 import { ogDescription } from './posts';
-
-const require = createRequire(import.meta.url);
-const { escapeHTML, encodeURL } = require('hexo-util');
+import { escapeHTML, encodeURL } from './vendor/hexo-util/index.js';
 
 function metaTag(name: string, content: string, escape = true): string {
   if (escape && typeof content === 'string') content = escapeHTML(content);
