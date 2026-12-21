@@ -342,3 +342,5 @@ sticky: 2
 ![无骨炸鸡](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261221_111802.jpg)
 
 这会在上课。准备再看看之前的实验报告，明天找他看看论文怎么写。
+
+博客让AI用新框架Astro构建，据说优化了性能。试试看怎么样。
