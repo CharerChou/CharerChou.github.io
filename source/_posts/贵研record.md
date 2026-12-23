@@ -352,3 +352,7 @@ sticky: 2
 今天冬至，不过没吃饺子。
 
 ![中午吃的面](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261223_002111.jpg)
+
+# 2026.12.24
+
+昨天上午11点突然给我们方向相近的三个人说要写汇报书，下午结束前就要交，那只好AI大人启动了。。
