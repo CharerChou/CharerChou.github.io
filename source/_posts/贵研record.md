@@ -356,3 +356,11 @@ sticky: 2
 # 2026.12.24
 
 昨天上午11点突然给我们方向相近的三个人说要写汇报书，下午结束前就要交，那只好AI大人启动了。。
+
+# 2026.12.27
+
+今天去开了一个学术会议。会议听不懂，午餐算是大型自选餐🤷
+
+![学术会议](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261228_001018.jpg)
+
+![午餐](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261228_001037.jpg)
