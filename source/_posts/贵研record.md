@@ -364,3 +364,13 @@ sticky: 2
 ![学术会议](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261228_001018.jpg)
 
 ![午餐](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20261228_001037.jpg)
+
+2027.1.1
+
+晚上跨年和室友一起吃了排骨锅，还有麻酱蘸料😋
+
+![排骨锅](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20270101_001100.jpg)
+
+![麻酱](https://charerchou-imgbed.s3.bitiful.net/cms-uploads/flutter_20270101_001122.jpg)
+
+这几天都是白天九点到工位，晚上六点多回宿舍。这样挺舒服的，和他们在工位的时间一样长。而且白天在工位有事也不怕，晚上一般没事。
